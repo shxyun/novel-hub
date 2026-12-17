@@ -1,0 +1,184 @@
+{
+  "books": [
+    {
+      "slug": "the-silent-vow",
+      "title": "The Silent Vow",
+      "author": "Sample Author",
+      "genre": "romance",
+      "genre_label": "Romance",
+      "hook": "She married him to save her father's company. He married her to end a family war.",
+      "blurb": "A contract marriage turns into something neither of them planned. Slow burn, sharp dialogue, and a secret that lands in the last ten chapters.",
+      "why": [
+        "Slow-burn tension without unnecessary drama",
+        "Both leads have real work and real problems",
+        "The reveal is earned, not tacked on"
+      ],
+      "tags": ["contract marriage", "slow burn", "enemies to lovers"],
+      "rating": 4.7,
+      "chapters": 214,
+      "similar": ["the-billionaires-contract", "married-to-my-exs-brother", "the-last-heiress"]
+    },
+    {
+      "slug": "alphas-broken-luna",
+      "title": "Alpha's Broken Luna",
+      "author": "Sample Author",
+      "genre": "werewolf",
+      "genre_label": "Werewolf",
+      "hook": "Rejected at eighteen. Returned at twenty-five with a pack of her own.",
+      "blurb": "The rejection trope, but the heroine does not spend 80 chapters crying. She builds something. The revenge is quiet and complete.",
+      "why": [
+        "Heroine has agency from chapter three",
+        "Pack politics are actually coherent",
+        "No cliffhanger-only chapters"
+      ],
+      "tags": ["rejected mate", "second chance", "strong heroine"],
+      "rating": 4.6,
+      "chapters": 180,
+      "similar": ["the-dragon-kings-captive", "my-vampire-roommate", "reborn-as-the-villains-wife"]
+    },
+    {
+      "slug": "the-billionaires-contract",
+      "title": "The Billionaire's Contract",
+      "author": "Sample Author",
+      "genre": "billionaire",
+      "genre_label": "Billionaire",
+      "hook": "One year. One apartment. One rule: never ask where he goes at night.",
+      "blurb": "Classic setup, unusually grounded execution. The money is a setting, not a personality. The conflict is about trust, not shopping.",
+      "why": [
+        "The male lead is not a walking credit card",
+        "Domestic scenes carry the romance",
+        "Side characters get real arcs"
+      ],
+      "tags": ["contract", "forced proximity", "slow burn"],
+      "rating": 4.4,
+      "chapters": 260,
+      "similar": ["the-silent-vow", "the-last-heiress", "married-to-my-exs-brother"]
+    },
+    {
+      "slug": "reborn-as-the-villains-wife",
+      "title": "Reborn as the Villain's Wife",
+      "author": "Sample Author",
+      "genre": "rebirth",
+      "genre_label": "Rebirth",
+      "hook": "She read the novel. She knew how it ended. She married the villain anyway.",
+      "blurb": "Meta-aware heroine, tight plotting, and a villain who is genuinely dangerous. The fun is watching her rewrite the script without breaking it.",
+      "why": [
+        "Clever use of the transmigration premise",
+        "Pacing stays tight after chapter 50",
+        "The villain stays a villain"
+      ],
+      "tags": ["transmigration", "villain romance", "scheming"],
+      "rating": 4.8,
+      "chapters": 320,
+      "similar": ["alphas-broken-luna", "whisper-of-the-tide", "the-dragon-kings-captive"]
+    },
+    {
+      "slug": "my-vampire-roommate",
+      "title": "My Vampire Roommate",
+      "author": "Sample Author",
+      "genre": "paranormal",
+      "genre_label": "Paranormal",
+      "hook": "He pays half the rent, never eats, and is home before sunrise. Every time.",
+      "blurb": "Light, funny, and surprisingly tender. A roommate comedy that slowly becomes a romance without losing its humor.",
+      "why": [
+        "Genuinely funny dialogue",
+        "Low-stakes comfort read",
+        "The romance builds from friendship"
+      ],
+      "tags": ["vampire", "roommates", "cozy"],
+      "rating": 4.3,
+      "chapters": 150,
+      "similar": ["alphas-broken-luna", "the-dragon-kings-captive", "the-silent-vow"]
+    },
+    {
+      "slug": "the-last-heiress",
+      "title": "The Last Heiress",
+      "author": "Sample Author",
+      "genre": "drama",
+      "genre_label": "Family Drama",
+      "hook": "Her father's will had one condition: marry within ninety days or lose everything.",
+      "blurb": "A family saga with a marriage-of-convenience spine. Boardroom scenes are as tense as the bedroom ones.",
+      "why": [
+        "Family conflict that makes sense",
+        "Female lead grows into the role",
+        "Satisfying, non-rushed ending"
+      ],
+      "tags": ["inheritance", "marriage of convenience", "family saga"],
+      "rating": 4.5,
+      "chapters": 198,
+      "similar": ["the-silent-vow", "the-billionaires-contract", "married-to-my-exs-brother"]
+    },
+    {
+      "slug": "married-to-my-exs-brother",
+      "title": "Married to My Ex's Brother",
+      "author": "Sample Author",
+      "genre": "romance",
+      "genre_label": "Romance",
+      "hook": "The wedding was supposed to be revenge. The marriage was not supposed to be real.",
+      "blurb": "A second-chance romance with a sharp sense of humor. The ex is not cartoonish, which makes the choice actually mean something.",
+      "why": [
+        "Mature handling of a messy premise",
+        "Great banter",
+        "No unnecessary love triangle"
+      ],
+      "tags": ["second chance", "revenge", "banter"],
+      "rating": 4.2,
+      "chapters": 176,
+      "similar": ["the-silent-vow", "the-billionaires-contract", "the-last-heiress"]
+    },
+    {
+      "slug": "the-dragon-kings-captive",
+      "title": "The Dragon King's Captive",
+      "author": "Sample Author",
+      "genre": "fantasy",
+      "genre_label": "Fantasy Romance",
+      "hook": "Taken as tribute. Kept as a hostage. Trusted with a kingdom.",
+      "blurb": "High fantasy romance with actual worldbuilding. The political plot holds up even if you skip the romance.",
+      "why": [
+        "Coherent magic system",
+        "Slow-burn enemies to allies",
+        "Strong supporting cast"
+      ],
+      "tags": ["captive", "high fantasy", "enemies to lovers"],
+      "rating": 4.6,
+      "chapters": 240,
+      "similar": ["alphas-broken-luna", "reborn-as-the-villains-wife", "my-vampire-roommate"]
+    },
+    {
+      "slug": "whisper-of-the-tide",
+      "title": "Whisper of the Tide",
+      "author": "Sample Author",
+      "genre": "mystery",
+      "genre_label": "Mystery Romance",
+      "hook": "Every low tide reveals something the town buried.",
+      "blurb": "A coastal mystery with a romance at its center. Slow, atmospheric, and genuinely surprising in the final third.",
+      "why": [
+        "Atmosphere you can feel",
+        "Clues are fair to the reader",
+        "Romance does not derail the mystery"
+      ],
+      "tags": ["small town", "secrets", "slow burn"],
+      "rating": 4.5,
+      "chapters": 165,
+      "similar": ["reborn-as-the-villains-wife", "the-last-heiress", "the-silent-vow"]
+    },
+    {
+      "slug": "ceos-hidden-bride",
+      "title": "CEO's Hidden Bride",
+      "author": "Sample Author",
+      "genre": "billionaire",
+      "genre_label": "Billionaire",
+      "hook": "The whole company knows he is married. Nobody knows to whom.",
+      "blurb": "Office romance with a secret-marriage twist. Lighter than it sounds, and the workplace dynamics are better than average.",
+      "why": [
+        "Fun premise, executed cleanly",
+        "Workplace conflict is realistic",
+        "Quick, bingeable chapters"
+      ],
+      "tags": ["secret marriage", "office romance", "CEO"],
+      "rating": 4.1,
+      "chapters": 210,
+      "similar": ["the-billionaires-contract", "the-silent-vow", "married-to-my-exs-brother"]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "site_name": "NovelCompass",
+  "site_url": "https://novel.shenlijun.cn",
+  "cname": "novel.shenlijun.cn",
+  "brand_accent": "Compass",
+  "tagline": "Find your next obsession in 60 seconds.",
+  "description": "Hand-picked web novels and short dramas worth your night. Honest picks, no spoilers.",
+  "promo": {
+    "goodnovel": "REPLACE_WITH_GOODNOVEL_PROMO_LINK",
+    "novelmate": "REPLACE_WITH_NOVELMATE_PROMO_LINK",
+    "pinedrama": "REPLACE_WITH_PINEDRAMA_PROMO_LINK"
+  },
+  "contact_email": "hello@example.com",
+  "lang": "en"
+}
