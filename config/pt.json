@@ -1,0 +1,15 @@
+{
+  "site_name": "NovelCompass BR",
+  "site_url": "https://br.novel.shenlijun.cn",
+  "cname": "br.novel.shenlijun.cn",
+  "brand_accent": "Compass",
+  "tagline": "Encontre sua próxima obsessão em 60 segundos.",
+  "description": "Romances e séries curtas escolhidos a dedo. Sem spoilers, sem enrolação.",
+  "promo": {
+    "goodnovel": "REPLACE_WITH_GOODNOVEL_PROMO_LINK",
+    "novelmate": "REPLACE_WITH_NOVELMATE_PROMO_LINK",
+    "pinedrama": "REPLACE_WITH_PINEDRAMA_PROMO_LINK"
+  },
+  "contact_email": "hello@example.com",
+  "lang": "pt"
+}

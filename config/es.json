@@ -1,0 +1,15 @@
+{
+  "site_name": "NovelCompass LATAM",
+  "site_url": "https://mx.novel.shenlijun.cn",
+  "cname": "mx.novel.shenlijun.cn",
+  "brand_accent": "Compass",
+  "tagline": "Encuentra tu próxima obsesión en 60 segundos.",
+  "description": "Novelas y series cortas elegidas a mano. Sin spoilers, sin relleno.",
+  "promo": {
+    "goodnovel": "REPLACE_WITH_GOODNOVEL_PROMO_LINK",
+    "novelmate": "REPLACE_WITH_NOVELMATE_PROMO_LINK",
+    "pinedrama": "REPLACE_WITH_PINEDRAMA_PROMO_LINK"
+  },
+  "contact_email": "hello@example.com",
+  "lang": "es"
+}

@@ -2,12 +2,14 @@
 AIGC:
     Label: "1"
     ContentProducer: 001191440300708461136T1XGW3
-    ProduceID: 44b815de896be78fc2b736fd36cebe18_5c8418c8f9eb11f1a94f525400de85a5
-    ReservedCode1: JOiJyo1REspUGx9DpONB7glHB+AyqACeJhvwt9EMudWlo5njXxvuGOhh3JLtHRdTfTqXJzJE2DeZ+/YxHRvf5F8aI9fWFboSUdBoVzeudK+2EKmwquqe4mlGEDL1dqt+TySNOt+E/7mHWGq8F8FmVQb9HXMr/MrJSGq0XbHsXKkJ9salHwq7sqKc3/U=
+    ProduceID: 44b815de896be78fc2b736fd36cebe18_3737f1fcf9ee11f1a94f525400de85a5
+    ReservedCode1: ryOcvmG8ZWZflWadYuUcdDD13aAa8eIPJfCXiZ9WSjBe+iFnClkOk9WUcqmQXwRq8QlxYERLg3d65NL5QAM5EecS1j15kxpz9jvV8dNQVBe6iG012r14nvyhVlMPvNl58s8rfKE9mMfBBG4Grr4uGdSfMhEOfppSjcdCrvYFpoQSWB3t+z3n3a1GKDo=
     ContentPropagator: 001191440300708461136T1XGW3
-    PropagateID: 44b815de896be78fc2b736fd36cebe18_5c8418c8f9eb11f1a94f525400de85a5
-    ReservedCode2: JOiJyo1REspUGx9DpONB7glHB+AyqACeJhvwt9EMudWlo5njXxvuGOhh3JLtHRdTfTqXJzJE2DeZ+/YxHRvf5F8aI9fWFboSUdBoVzeudK+2EKmwquqe4mlGEDL1dqt+TySNOt+E/7mHWGq8F8FmVQb9HXMr/MrJSGq0XbHsXKkJ9salHwq7sqKc3/U=
+    PropagateID: 44b815de896be78fc2b736fd36cebe18_3737f1fcf9ee11f1a94f525400de85a5
+    ReservedCode2: ryOcvmG8ZWZflWadYuUcdDD13aAa8eIPJfCXiZ9WSjBe+iFnClkOk9WUcqmQXwRq8QlxYERLg3d65NL5QAM5EecS1j15kxpz9jvV8dNQVBe6iG012r14nvyhVlMPvNl58s8rfKE9mMfBBG4Grr4uGdSfMhEOfppSjcdCrvYFpoQSWB3t+z3n3a1GKDo=
 ---
+
+
 
 
 # 部署方案：英文站 GitHub Pages，葡语/西语站 Netlify
@@ -138,4 +140,5 @@ grep -rn "REPLACE_WITH\|example.com" config/ && echo "仍有占位项，勿上�
 | 构建报 `FileNotFoundError` | 缺 `config/<lang>.json` 或 `data/books.<lang>.json` | 补齐文件 |
 | sitemap 域名不对 | `site_url` 与 `cname` 不一致 | 改后重新构建部署 |
 
+*（内容由AI生成，仅供参考）*
 *（内容由AI生成，仅供参考）*
