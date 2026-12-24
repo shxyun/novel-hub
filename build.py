@@ -427,6 +427,7 @@ def read_redirect():
     return f"""<!doctype html><html lang="{esc(CFG['lang'])}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(heading)}</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23b4392f'/><text x='50' y='68' font-size='54' text-anchor='middle' fill='white' font-family='Georgia'>N</text></svg>">
 <link rel="canonical" href="{esc(SITE + target)}">
 <meta http-equiv="refresh" content="0;url={esc(target)}">
 <meta name="robots" content="noindex">
