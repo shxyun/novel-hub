@@ -479,7 +479,7 @@ def main():
     ]
     privacy = [
         "We do not ask for an account, an email address or a phone number to read these pages.",
-        "We use a privacy-friendly page counter to see which pages are read. We do not sell or share personal data.",
+        "These pages set no advertising cookies and we do not track individual readers. We do not sell or share personal data.",
         f"When you tap through to {BRAND}, that platform's own privacy policy applies to everything you do inside the app.",
     ]
 
