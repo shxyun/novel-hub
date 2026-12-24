@@ -105,7 +105,7 @@ nav a:hover{color:var(--ink)}
 .sticky .btn{padding:9px 16px;font-size:14px}
 .books{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px;margin-top:6px}
 .book{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
-.book .cover{width:100%;aspect-ratio:2/3;object-fit:cover;background:#eceff3;display:block}
+.book .cover{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;background:#eceff3;display:block}
 .book .body{padding:15px 15px 17px;display:flex;flex-direction:column;gap:8px;flex:1}
 .book h3{font-family:Georgia,serif;font-size:17.5px;line-height:1.32;margin:0}
 .book .meta{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);font-weight:700}
@@ -277,10 +277,11 @@ document.querySelectorAll('.copy').forEach(function(b){{
 </body></html>"""
 
 
-def book_card(entry):
+def book_card(entry, eager=False):
     m, st = entry["meta"], entry["story"]
     cu = cover_url(m)
-    img = f'<img class="cover" src="{esc(cu)}" alt="{esc(m["title"])}" loading="lazy" width="600" height="900">' if cu else ""
+    priority = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
+    img = f'<img class="cover" src="{esc(cu)}" alt="{esc(m["title"])}" {priority} width="600" height="900">' if cu else ""
     if st:
         blurb = st.get("hook") or st.get("subtitle") or ""
         meta_line = "Free opening" if len(st["chapters"]) == 1 else f"{len(st['chapters'])} chapters"
@@ -301,7 +302,7 @@ def book_card(entry):
 
 
 def index_page():
-    ready_cards = "".join(book_card(e) for e in READY)
+    ready_cards = "".join(book_card(e, eager=(i < 2)) for i, e in enumerate(READY))
     soon_cards = "".join(book_card(e) for e in SHELF if not e["story"])
     soon_block = f"""
 <section class="section"><div class="wrap">
