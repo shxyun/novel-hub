@@ -1,0 +1,51 @@
+{
+  "title": "I'm Done Living on Leftovers",
+  "subtitle": "",
+  "hook": "",
+  "genre_label": "",
+  "tags": [],
+  "notes": [
+    "正文为用户提供的英文原文，逐段照录，未改写、未续写、未润色。",
+    "第 2 章章标题在原文中显示为 \"Another Luc\"，明显被截断；按可见内容记录，段落为空：章标题被截断，待用户补全。",
+    "subtitle、hook、genre_label、tags 用户未提供，留空待补；正式分类以推广后台核对为准（对应 data/promo-map.json 第 62 条，口令 G23301）。"
+  ],
+  "chapters": [
+    {
+      "id": "chapter-1",
+      "title": "Chapter 1",
+      "paragraphs": [
+        "I had always lived on other people's castoffs from childhood.",
+        "When my older sister, Jacqueline Lefevre, craved cherries, our mother, Isabel Ramirez, bought her an entire box. Jacqueline picked out only the biggest, reddest ones, leaving me with whatever was starting to go bad.",
+        "I would mix them with yogurt and scrape the bowl clean, not wanting to waste a single drop.",
+        "Jacqueline would wear a new dress only a few times before deciding it was out of style and tossing it aside. I would retrieve it, wash it, and hang it carefully in my closet.",
+        "Every morning before school, I would admire it, saving it for the spring field trip.",
+        "Isabel always said I was lucky. \"You're not as good as Jacqueline at anything, but you've done pretty well for yourself living off what she leaves behind.\"",
+        "Then Jacqueline's fiancé was involved in a car accident. The doctors said he might never walk again.",
+        "Jacqueline was a ballerina, and the last thing she wanted was for people to say she had married a cripple. She cried all night, then left the country the next morning.",
+        "My parents could not bear to let the engagement fall through, so they pushed me into taking her place.",
+        "\"If Jacqueline won't marry him, you can take her place.\"",
+        "I secretly could not have been happier.",
+        "Atlas Callahan was handsome and gentle. Whenever he had visited our home, he had even brought a separate gift just for me.",
+        "Someone as wonderful as him had only suffered a leg injury, yet Jacqueline had rejected him.",
+        "I had found myself another incredible bargain.",
+        "After we married, I stayed by his side through rehabilitation, carefully memorizing every exercise his doctors taught him. When the pain kept him awake at night, I would show him videos of the ocean.",
+        "\"Once you're better, we'll go there together.\"",
+        "When he learned I had never seen the ocean, he took my hand and promised, \"Once I'm back on my feet, I'll take you to see the ocean. We'll have the honeymoon we never got, too.\"",
+        "I held on to that promise.",
+        "When he was finally able to walk long distances, I took time off work and carefully packed and repacked our suitcases.",
+        "But just then, Jacqueline returned home and invited him to attend one of her most important performances.",
+        "It happened to fall on the very day we were supposed to leave.",
+        "He apologized and asked if we could postpone our trip. \"She only has one performance like this. We can always see the ocean another time.\"",
+        "I agreed and slowly took my dresses back out of the suitcase.",
+        "But Isabel came to see me privately and told me to get a divorce. \"Jacqueline didn't want him back then, so you got to snatch up a real bargain. Now Atlas has recovered, and you've had a good few years with him. It's time to give him back to Jacqueline.\"",
+        "I asked, \"Is that what Atlas wants?\"",
+        "Isabel sighed. \"He feels indebted to you for staying by his side through all those difficult years, so he can't bring himself to say it. But look at what happened. He was willing to postpone even your honeymoon for Jacqueline. Isn't it obvious who he really has on his mind?\""
+      ]
+    },
+    {
+      "id": "chapter-2",
+      "title": "Another Luc",
+      "paragraphs": []
+    }
+  ]
+}

@@ -2,14 +2,17 @@
   "site_name": "NovelCompass",
   "site_url": "https://novel.shenlijun.cn",
   "cname": "novel.shenlijun.cn",
+  "lang": "en",
   "brand_accent": "Compass",
-  "tagline": "Find your next obsession in 60 seconds.",
-  "description": "Hand-picked web novels and short dramas worth your night. Honest picks, no spoilers.",
+  "default_slug": "i-went-blind-so-she-could-shine",
+  "story_hold": ["im-done-living-on-leftovers"],
+  "tagline": "Free openings. One code per book. Continue in the app.",
+  "description": "Read free opening chapters from a shelf of full-length stories, then continue in the Goodnovel app with the code shown on that book's page.",
   "promo": {
-    "goodnovel": "REPLACE_WITH_GOODNOVEL_PROMO_LINK",
-    "novelmate": "REPLACE_WITH_NOVELMATE_PROMO_LINK",
-    "pinedrama": "REPLACE_WITH_PINEDRAMA_PROMO_LINK"
+    "brand": "Goodnovel",
+    "code": "G19088",
+    "download_url": "https://www.goodnovelclub.com/goodnovel/koc?cd=GNKOC00001&code=G19088&pc=1&type=KOC",
+    "locale": "US"
   },
-  "contact_email": "hello@example.com",
-  "lang": "en"
+  "contact_email": ""
 }
