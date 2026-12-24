@@ -84,6 +84,8 @@ nav a:hover{color:var(--ink)}
 .prose{max-width:720px}
 .prose p{color:#22262e;margin:0 0 18px}
 .article-head{padding:46px 0 26px;border-bottom:1px solid var(--line)}
+.article-head .head-grid{display:grid;grid-template-columns:196px 1fr;gap:30px;align-items:start}
+.article-head .head-cover{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:10px;background:#eceff3;display:block}
 .article-head h1{font-family:Georgia,serif;font-size:40px;line-height:1.14;margin:6px 0 10px}
 .article-head .meta{font-size:13px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
 .chapter{padding:34px 0 8px;border-bottom:1px solid var(--line)}
@@ -98,8 +100,10 @@ nav a:hover{color:var(--ink)}
 .footer a{margin-right:14px}
 .sticky{position:fixed;left:0;right:0;bottom:0;background:rgba(20,22,26,.96);color:#fff;z-index:30;display:none}
 .sticky .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
-.sticky .lbl{font-size:13px;color:#cfd3da}
+.sticky .lbl{font-size:13px;color:#cfd3da;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sticky .copy,.sticky .btn{white-space:nowrap;flex:0 0 auto}
 .sticky .lbl b{color:#fff;letter-spacing:.12em;font-family:ui-monospace,Menlo,monospace}
+@media(max-width:480px){.sticky .lbl-brand{display:none}}
 .sticky .copy{color:#cfd3da;border-color:rgba(255,255,255,.26);padding:8px 12px;font-size:13px}
 .sticky .copy:hover{color:#fff;border-color:#fff}
 .sticky .btn{padding:9px 16px;font-size:14px}
@@ -119,6 +123,8 @@ nav a:hover{color:var(--ink)}
 .also span{font-size:12.5px;color:var(--muted)}
 @media(max-width:640px){
  .hero h1{font-size:31px}.hero{padding:36px 0 24px}.article-head h1{font-size:29px}
+ .article-head .head-grid{grid-template-columns:132px 1fr;gap:18px}
+ .article-head .head-cover{border-radius:8px}
  nav a{margin-left:12px}.code{font-size:26px;letter-spacing:.14em}
  .sticky{display:block}.footer{padding-bottom:96px}
 }
@@ -127,6 +133,21 @@ nav a:hover{color:var(--ink)}
 
 def esc(s):
     return html.escape(str(s), quote=True)
+
+
+def clip(s, n):
+    """Truncate on a word boundary so meta/blurbs never end mid-word."""
+    s = " ".join(str(s or "").split())
+    if len(s) <= n:
+        return s
+    cut = s[:n].rstrip()
+    if " " in cut:
+        cut = cut.rsplit(" ", 1)[0]
+    return cut.rstrip(" ,.;:—-") + "…"
+
+
+def chapters_label(n):
+    return "Free opening" if n == 1 else f"{n} chapters"
 
 
 def load_cfg(lang):
@@ -205,7 +226,7 @@ def code_card(heading, blurb, code, download):
 <h3>{esc(heading)}</h3>
 <p>{esc(blurb)}</p>
 <div class="codebox">
-<span class="code" id="promo-code">{esc(code)}</span>
+<span class="code js-promo-code">{esc(code)}</span>
 <button class="copy" data-copy="{esc(code)}">Copy code</button>
 <a class="btn" href="{esc(download)}" rel="sponsored nofollow noopener" target="_blank">Get the {esc(BRAND)} app</a>
 </div>
@@ -222,17 +243,27 @@ def steps_html(code):
 
 def sticky_html(code, download):
     return f"""<div class="sticky"><div class="wrap">
-<div class="lbl">{esc(BRAND)} · code <b>{esc(code)}</b></div>
+<div class="lbl"><span class="lbl-brand">{esc(BRAND)} · </span>code <b>{esc(code)}</b></div>
 <button class="copy" data-copy="{esc(code)}">Copy</button>
 <a class="btn" href="{esc(download)}" rel="sponsored nofollow noopener" target="_blank">Get the app</a>
 </div></div>"""
 
 
-def layout(title, desc, path, body, jsonld=None, code=None, download=None, noindex=False):
+def layout(title, desc, path, body, jsonld=None, code=None, download=None, noindex=False,
+           image=None, og_type="article"):
     canonical = SITE + path
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
     robots = '<meta name="robots" content="noindex">' if noindex else ""
     sticky = sticky_html(code, download) if code and download else ""
+    og_image = ""
+    if image:
+        og_image = (
+            f'<meta property="og:image" content="{esc(image)}">\n'
+            '<meta property="og:image:width" content="600">\n'
+            '<meta property="og:image:height" content="900">\n'
+            '<meta property="og:image:alt" content="' + esc(title) + '">\n'
+            f'<meta name="twitter:image" content="{esc(image)}">\n'
+        )
     return f"""<!doctype html>
 <html lang="{esc(CFG['lang'])}">
 <head>
@@ -242,12 +273,14 @@ def layout(title, desc, path, body, jsonld=None, code=None, download=None, noind
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{esc(canonical)}">
 {robots}
-<meta property="og:type" content="article">
+<meta property="og:type" content="{esc(og_type)}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{esc(canonical)}">
 <meta property="og:site_name" content="{esc(SITE_NAME)}">
-<meta name="twitter:card" content="summary_large_image">
+{og_image}<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:description" content="{esc(desc)}">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23b4392f'/><text x='50' y='68' font-size='54' text-anchor='middle' fill='white' font-family='Georgia'>N</text></svg>">
 <style>{CSS}</style>
 {ld}
@@ -284,7 +317,7 @@ def book_card(entry, eager=False):
     img = f'<img class="cover" src="{esc(cu)}" alt="{esc(m["title"])}" {priority} width="600" height="900">' if cu else ""
     if st:
         blurb = st.get("hook") or st.get("subtitle") or ""
-        meta_line = "Free opening" if len(st["chapters"]) == 1 else f"{len(st['chapters'])} chapters"
+        meta_line = chapters_label(len(st["chapters"]))
         action = f'<a class="btn" href="{esc(book_path(m["slug"]))}">Read the opening</a>'
         cls = "book"
     else:
@@ -296,7 +329,7 @@ def book_card(entry, eager=False):
 <div class="body">
 <div class="meta">{esc(meta_line)}</div>
 <h3>{esc(m["title"])}</h3>
-<p class="blurb">{esc(blurb[:150])}</p>
+<p class="blurb">{esc(clip(blurb, 150))}</p>
 {action}
 </div></article>"""
 
@@ -346,14 +379,16 @@ def index_page():
         ],
     }
     desc = f"Read free opening chapters of {len(READY)} " + ("story" if len(READY) == 1 else "stories") + f", then continue in the {BRAND} app with that book's own code."
-    return layout(f"{SITE_NAME} — Read the opening, continue in the app", desc, "/", body, jsonld)
+    home_img = (SITE + cover_url(READY[0]["meta"])) if READY and cover_url(READY[0]["meta"]) else None
+    return layout(f"{SITE_NAME} — Read the opening, continue in the app", desc, "/", body, jsonld,
+                  image=home_img, og_type="website")
 
 
 def book_page(entry):
     m, st = entry["meta"], entry["story"]
     code, download = m["code"], m["promo_url"]
     chs = st["chapters"]
-    chapter_label = "Free opening" if len(chs) == 1 else f"{len(chs)} chapters"
+    chapter_label = chapters_label(len(chs))
     parts = []
     for idx, c in enumerate(chs):
         paras = "".join(f"<p>{esc(x)}</p>" for x in c["paragraphs"])
@@ -373,24 +408,32 @@ def book_page(entry):
     others = [e for e in READY if e["meta"]["slug"] != m["slug"]][:4]
     also = "".join(
         f'<a href="{esc(book_path(e["meta"]["slug"]))}"><b>{esc(e["meta"]["title"])}</b>'
-        f'<span>{len(e["story"]["chapters"])} chapters</span></a>' for e in others
+        f'<span>{chapters_label(len(e["story"]["chapters"]))}</span></a>' for e in others
     )
     also_block = f"""
 <section class="section"><div class="wrap">
 <h2>More books</h2><p class="sub">Same pattern: free opening here, own code in the app.</p>
 <div class="also">{also}</div>
 </div></section>""" if also else ""
+    cu = cover_url(m)
+    cover_html = (
+        f'<img class="head-cover" src="{esc(cu)}" alt="{esc(m["title"])} cover" '
+        'width="600" height="900" loading="eager" fetchpriority="high">'
+    ) if cu else ""
     body = f"""
-<section class="article-head"><div class="wrap">
+<section class="article-head"><div class="wrap"><div class="head-grid">
+{cover_html}
+<div>
 <div class="kicker">{esc(st.get('genre_label') or 'Story')}</div>
 <h1>{esc(m['title'])}</h1>
-<p style="color:var(--muted);max-width:700px">{esc(st.get('subtitle',''))}</p>
+<p style="color:var(--muted);max-width:700px;margin:0 0 14px">{esc(st.get('subtitle',''))}</p>
 <div class="meta"><span>{chapter_label}</span><span>Code: {esc(code)}</span><span>Updated {TODAY}</span></div>
 <div class="actions" style="margin-top:18px">
 <a class="btn" href="{esc(download)}" rel="sponsored nofollow noopener" target="_blank">Get the {esc(BRAND)} app</a>
 <button class="pill copy" data-copy="{esc(code)}" title="Copy this book's code">Code {esc(code)} · tap to copy</button>
 </div>
-</div></section>
+</div>
+</div></div></section>
 {chapters_html}
 {also_block}
 <section class="section"><div class="wrap prose">
@@ -405,7 +448,7 @@ def book_page(entry):
         "@context": "https://schema.org",
         "@type": "Book",
         "name": m["title"],
-        "description": (st.get("hook") or st.get("subtitle") or "")[:300],
+        "description": clip(st.get("hook") or st.get("subtitle") or "", 300),
         "inLanguage": CFG["lang"],
         "genre": st.get("genre_label", ""),
         "image": (SITE + cover_url(m)) if cover_url(m) else "",
@@ -413,8 +456,9 @@ def book_page(entry):
         "hasPart": [{"@type": "Chapter", "name": c["title"],
                      "url": SITE + book_path(m["slug"]) + "#" + c["id"]} for c in chs],
     }
-    desc = (st.get("hook") or st.get("subtitle") or m["title"])[:155]
-    return layout(f"{m['title']} — Read the Opening", desc, book_path(m["slug"]), body, jsonld, code, download)
+    desc = clip(st.get("hook") or st.get("subtitle") or m["title"], 155)
+    return layout(f"{m['title']} — Read the Opening", desc, book_path(m["slug"]), body, jsonld,
+                  code, download, image=(SITE + cu) if cu else None)
 
 
 def read_redirect():
@@ -441,7 +485,7 @@ def static_page(slug, title, paragraphs):
     ps = "".join(f"<p>{esc(p)}</p>" for p in paragraphs)
     body = f"""<section class="article-head"><div class="wrap"><h1>{esc(title)}</h1></div></section>
 <section class="section"><div class="wrap prose">{ps}</div></section>"""
-    return layout(f"{title} — {SITE_NAME}", paragraphs[0][:150], f"/{slug}.html", body)
+    return layout(f"{title} — {SITE_NAME}", clip(paragraphs[0], 150), f"/{slug}.html", body)
 
 
 def sitemap(paths):
