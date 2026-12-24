@@ -46,5 +46,10 @@
         "Then a pair of shoes stopped on the other side of the curtain, near enough that I could see the shadow of them under the hem, and a voice I could pick out of a burning building said, \"Wait. Which Jonas Merriman?\""
       ]
     }
-  ]
+  ],
+  "audio": {
+    "src": "/assets/audio/want-me-gone-then-ill-go-for-good.mp3",
+    "label": "Audio teaser · 26 seconds",
+    "note": "A short spoken teaser, written for this page. The full book is in the app."
+  }
 }

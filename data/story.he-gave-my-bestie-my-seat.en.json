@@ -57,5 +57,10 @@
         "I counted the keys to that closet in my head. There were two."
       ]
     }
-  ]
+  ],
+  "audio": {
+    "src": "/assets/audio/he-gave-my-bestie-my-seat.mp3",
+    "label": "Audio teaser · 26 seconds",
+    "note": "A short spoken teaser, written for this page. The full book is in the app."
+  }
 }

@@ -53,5 +53,10 @@
         "So I asked her the only question I had left. \"What did he look like?\""
       ]
     }
-  ]
+  ],
+  "audio": {
+    "src": "/assets/audio/she-signed-our-daughter-away-for-her-ex.mp3",
+    "label": "Audio teaser · 27 seconds",
+    "note": "A short spoken teaser, written for this page. The full book is in the app."
+  }
 }

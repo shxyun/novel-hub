@@ -59,5 +59,10 @@
         "Behind her, my father was still explaining to the room that the company had his name on it, and neither of us was listening."
       ]
     }
-  ]
+  ],
+  "audio": {
+    "src": "/assets/audio/the-nanny-told-my-dad-to-disown-me.mp3",
+    "label": "Audio teaser · 27 seconds",
+    "note": "A short spoken teaser, written for this page. The full book is in the app."
+  }
 }

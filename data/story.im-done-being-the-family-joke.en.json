@@ -50,5 +50,10 @@
         "The needle touched my spine at 11:47. The bell over the door rang a minute later, boots on the tile, snow dripping off a coat, and then Ethan's voice, low and careful, the voice he uses when he is genuinely angry. \"Georgia. What are you doing?\""
       ]
     }
-  ]
+  ],
+  "audio": {
+    "src": "/assets/audio/im-done-being-the-family-joke.mp3",
+    "label": "Audio teaser · 25 seconds",
+    "note": "A short spoken teaser, written for this page. The full book is in the app."
+  }
 }
