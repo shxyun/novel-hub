@@ -124,5 +124,10 @@
         "\"Give me the phone, Barbara,\" Samuel said."
       ]
     }
-  ]
+  ],
+  "audio": {
+    "src": "/assets/audio/i-went-blind-so-she-could-shine.mp3",
+    "label": "Audio teaser · 33 seconds",
+    "note": "A short spoken teaser, written for this page. The full book is in the app."
+  }
 }

@@ -58,6 +58,10 @@ nav a:hover{color:var(--ink)}
 .hero .hook{font-size:16px;color:#2c3038;max-width:700px;margin:0 0 24px}
 @media(max-width:640px){.hero .hook{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:18px}}
 .actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.audio-box{margin:20px 0 0;max-width:460px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.audio-box .audio-label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px}
+.audio-box audio{width:100%;height:38px;display:block}
+.audio-box .audio-note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
 .btn{display:inline-block;background:var(--accent);color:#fff;padding:12px 22px;border-radius:7px;font-size:15px;font-weight:600;border:0}
 .btn:hover{background:var(--accent-2)}
 .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
@@ -423,6 +427,14 @@ def book_page(entry):
         f'<img class="head-cover" src="{esc(cu)}" alt="{esc(m["title"])} cover" '
         'width="600" height="900" loading="eager" fetchpriority="high">'
     ) if cu else ""
+    au = st.get("audio") or {}
+    au_src = (au.get("src") or "").strip()
+    audio_html = f"""
+<div class="audio-box">
+<div class="audio-label">{esc(au.get('label') or 'Audio teaser')}</div>
+<audio controls preload="none" src="{esc(au_src)}"></audio>
+<p class="audio-note">{esc(au.get('note') or 'A short spoken teaser for this book. The full story is in the app.')}</p>
+</div>""" if au_src else ""
     body = f"""
 <section class="article-head"><div class="wrap"><div class="head-grid">
 {cover_html}
@@ -435,6 +447,7 @@ def book_page(entry):
 <a class="btn" href="{esc(download)}" rel="sponsored nofollow noopener" target="_blank">Get the {esc(BRAND)} app</a>
 <button class="pill copy" data-copy="{esc(code)}" title="Copy this book's code">Code {esc(code)} · tap to copy</button>
 </div>
+{audio_html}
 </div>
 </div></div></section>
 {chapters_html}
@@ -537,6 +550,14 @@ def main():
                 dest = OUT / "assets" / "covers" / img.relative_to(covers)
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(img, dest)
+
+    audio = BASE / "assets" / "audio"
+    if audio.is_dir():
+        for f in audio.rglob("*"):
+            if f.is_file() and f.suffix.lower() in {".mp3", ".m4a", ".ogg"}:
+                dest = OUT / "assets" / "audio" / f.relative_to(audio)
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(f, dest)
 
     write("index.html", index_page())
     for e in READY:
