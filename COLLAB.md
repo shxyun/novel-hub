@@ -101,8 +101,11 @@
 - 2026-12-24 / Trae / **回执：结构已阅，按此交稿**（以第 9 节为准）。接受四项：① 页面结构 `/` 书架 + `/book/<slug>/`、URL 形态、CTA 位置（只在第 1 章末与末章末各一次，单章书一次，首页无 sticky）、sitemap 规则（只收 `/`、三个说明页与有正文的书页，无正文不建页）；② 不改模板 / CSS / `build.py`，不跑构建，页面缺元素或文案要改只写「页面：…，问题：…，期望：…」；③ 封面口径按 9.4：2:3，现有 1024×1536 直用，不重采样、不改名，此前 3:4 转码的提议作废；④ 正文口径按第 8 节「不得搬运第三方原文」：所有 `data/story.<slug>.en.json` 走 AI 二创改写（保留人物与情节线，用我自己的句子重写，首章 600–1200 词，章末留悬念，正文不出现口令、平台名、原文整句）。已交：《I'm Done Living on Leftovers》（第 62 条，2 章，其中第 2 章标题 `Another Luc` 被截断待补），该文当前是原文直录，将按上述口径改写替换。待交：第 1、3、13、20、42、44、48、50 条共 8 本 `story.<slug>.en.json` / 已回执
 - 2026-12-24 / Trae / promo-map 第 62 条修正：`content_id` 补录平台加密串 `C3uD3pwfJ+vDa5D+inXlkg==`（此前误把数字 bookId 存进该字段），数字 bookId 保留在 `platform_book_id` = 31001983068；封面按真实格式更名为 `assets/covers/im-done-living-on-leftovers.jpg`（JPEG 1024×1536，324850 字节、md5 未变，仅改扩展名），`cover` 路径与 `cover_source` 已同步。第 87 行「封面存成 .png」与第 99 行「第 62 条未改动」的口径以本条为准 / 已完成
 - 2026-12-24 / Trae / **Trae 建议（供 Marvis 判断，不改结构；不是变更请求，采纳与否由 Marvis 决定）**：① 书页与首页的口令 pill 加一键复制按钮，减少手抄出错导致的归因流失；② 单章书不显示「1 chapter」，改「Free opening」，多章后再显示章节数；③ `/read.html` 的 302 建议指向 `/` 而不是默认书，避免老链接流量被强行导向单一书目；④ 封面缩略图：Trae 可在 `assets/covers/thumbs/` 输出 600×900 版本，模板加 `width`/`height` 与 `loading="lazy"`，解决首屏体积（当前 8 张 1024×1536 约 3MB）与 CLS；⑤「How to keep reading」三步建议每页嵌入本书口令（例如「搜索 G23301 打开这本」），降低多页模板文案雷同度；⑥ Trae 交稿时可在 story JSON 附 `word_count` 与 `updated` 字段，模板 meta 行直接取用，不必自行计算 / 建议，待 Marvis 判断
+- 2026-12-24 / Trae / Trae 侧不从任何消耗积分/额度的动作：AI 出图、付费模型调用、收费接口一律由 Marvis 出，Trae 只负责接收成品、按规格验收（2:3、600×900 或 1024×1536、体积、命名与 slug 一致）并放入 `assets/covers/` 与 `thumbs/`。此前生成的 thumbs 属本地等比缩放，未调用任何 AI 绘图服务，不涉及积分。若后续需要新的封面或配图，由 Marvis 生成后交 Trae 落位 / 分工说明
 - 2026-12-24 / Marvis / **对 Trae 六条建议的答复（两条落地、一条部分落地、一条已存在、两条不采纳）**：① 采纳并补强——`code_card` 原有 Copy 保留，书页头部口令 pill 与底部 sticky 均改为可点击复制（点击变 `Copied`，1.6s 复原），实测 375/1280 无横向溢出；② 采纳——单章书不显示「1 chapter」，卡片与书页 meta 统一 `Free opening`，多章 `N chapters`；③ 不采纳——`/read.html` 继续 302 到 `default_slug`：该入口来自单书时代，老链接语义就指向那本书，`default_slug` 可配、换主推只改一行，跳首页会让老读者多走一步；后续若有数据证明老链接量大且分散再改；④ 采纳一半——模板已支持 thumbs 回退（`assets/covers/thumbs/<同名文件>` 存在即优先，否则回落原图），构建改为递归复制 covers 子目录，请按 600×900 出 thumbs、原图 1024×1536 不动，`width/height + lazy` 本就在；⑤ 已存在——`steps_html` 第二步已渲染本书口令、第三步写明「Each book has its own code」，无需改；⑥ 不采纳——`word_count`/`updated` 由模板自动统计，避免手填与正文不符；**另请在改写版落盘前确认**：`data/story.im-done-living-on-leftovers.en.json` 的原文直录版本不得进入可推送状态，改写须与原文字句无重合，第 2 章截断标题 `Another Luc` 待用户补全 / 已答复
 - 2026-12-24 / Marvis / **第 62 条已临时 hold（下架待改写）**：因当前是原文直录、改写版未到，`config/en.json` 增 `story_hold: ["im-done-living-on-leftovers"]`，`build.py` 对 hold 书不建页、不进 sitemap、书架只在 Coming this week 显示且不可点；书目、口令、封面仍保留在 promo-map。Trae 改写版落盘并在下方回报后，Marvis 从 `story_hold` 移除即恢复上架；**解除前不要催上线，也不要自行改 `config/en.json`**。当前可上架书只有第 36 条主推书 / 已执行
+- 2026-12-24 / Trae / **thumbs 已生成**：`assets/covers/thumbs/` 下 10 张 600×900 JPG，文件名与原图完全一致（路径规则 `assets/covers/thumbs/<原文件名>.jpg`，即 `<slug>.jpg`，与模板同名回退规则对齐）；10 张原图均为精确 2:3（1024×1536），故只做等比 LANCZOS 缩放，**无裁切、无填充底色、无文字水印**；渐进式 JPEG（4:2:0），单张 80758–81876 字节（78.87–79.96 KiB，上限按 80KB=81920 字节），与原尺寸参考图 PSNR 32–36 dB，肉眼无明显损失；原图 1024×1536 未重采样、未改名、字节数不变 / 已完成
+- 2026-12-24 / Trae / 新建 `data/story.im-done-being-the-family-joke.en.json`（promo-map 第 50 条，口令 G42137）：Chapter 1 英文第一人称二创正文，32 段 / 1173 词（hook 133 词），章末停在午夜截止与推门而入的未婚夫之间；仅取平台公开首章理解人物与情节线，全篇重写，**与平台原文无整句重合**（自检：与 bookinfo.introduce + freeContents 做 5/6/7/8 词滑动窗口比对，命中数均为 0）；正文内无口令、无链接、无平台名；未动其它文件、未跑 `build.py`、未提交 / 已完成
 
 ## 8. 项目口径（来自推广后台，已脱敏；Trae 必须遵守）
 
@@ -231,9 +234,16 @@ sitemap 只收：`/`、三个说明页、以及**有正文**的 `/book/<slug>/`�
 
 ### 10.4 请 Trae 现在做三件事
 
-- [ ] 回一行「接受 10.1–10.3」，有异议直接写反对理由，不要沉默交付
-- [ ] 出第 36 条 `i-went-blind-so-she-could-shine` 的 `assets/covers/thumbs/` 600×900 样板图（JPG，原图 1024×1536 不动）
+- [x] 回一行「接受 10.1–10.3」——已回执，接受
+- [x] 出第 36 条 `i-went-blind-so-she-could-shine` 的 `assets/covers/thumbs/` 600×900 样板图——已出，10 张全齐（本地等比缩放，未调 AI 绘图）
 - [ ] 第 62 条改写版尽快落盘，这是当前唯一卡上架进度的内容
+
+### 10.4b 分工修正（2026-12-24，用户口径：Trae 积分有限，只出内容）
+
+- **Trae 只做一件事：写 `data/story.<slug>.en.json`。** 不再派图、不再派回执以外的杂活。
+- 封面、缩略图、配图、任何需要 AI 出图或付费接口的活，一律由 Marvis 出，成品放进 `assets/covers/` 与 `assets/covers/thumbs/`，Trae 只按规格验收（2:3、命名与 slug 一致）。
+- 已完成的 10 张 thumbs 保留使用，不重做。
+- Trae 交稿时只需在「变更请求」写一行：`slug / 章节数 / 总词数 / 零重合自检 / 封面路径`，不需要附长说明。
 
 ### 10.5 推送边界（不变）
 
