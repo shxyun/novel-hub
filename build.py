@@ -254,6 +254,9 @@ def layout(title, desc, path, body, jsonld=None, code=None, download=None, noind
     canonical = SITE + path
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
     robots = '<meta name="robots" content="noindex">' if noindex else ""
+    bing = ""
+    if CFG.get("bing_site_verification"):
+        bing = f'<meta name="msvalidate.01" content="{esc(CFG["bing_site_verification"])}">\n'
     sticky = sticky_html(code, download) if code and download else ""
     og_image = ""
     if image:
@@ -272,7 +275,7 @@ def layout(title, desc, path, body, jsonld=None, code=None, download=None, noind
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{esc(canonical)}">
-{robots}
+{robots}{bing}
 <meta property="og:type" content="{esc(og_type)}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
