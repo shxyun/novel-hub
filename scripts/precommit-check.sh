@@ -6,7 +6,7 @@ META="AI""GC"
 PROD="Content""Producer"
 RES="Reserved""Code"
 echo "[1] metadata labels"
-grep -rn "$META\|$PROD\|$RES" . --exclude-dir=.git --exclude-dir=dist --exclude=precommit-check.sh || echo "  clean"
+grep -rn "$META\|$PROD\|$RES" . --exclude-dir=.git --exclude-dir=dist --exclude-dir=sources --exclude=precommit-check.sh || echo "  clean"
 echo "[2] phone numbers"
 grep -rnE "1[3-9][0-9]{9}" . --exclude-dir=.git --exclude-dir=dist \
   | grep -vE 'platform_book_id|aicover/' || echo "  clean"
@@ -31,4 +31,13 @@ fi
 if [ "$FAILED" -ne 0 ]; then
   echo "  FAIL: Chinese AI-generated spoken disclosure detected (or check error). Strip it before commit."
   exit 1
+fi
+echo "[5] source overlap (verbatim reuse vs original platform text)"
+if command -v python3 >/dev/null 2>&1; then
+  python3 scripts/source-overlap-check.py --strict || {
+    echo "  FAIL: verbatim reuse of source text detected. Rewrite before commit."
+    exit 1
+  }
+else
+  echo "  WARN: python3 missing, skipped"
 fi

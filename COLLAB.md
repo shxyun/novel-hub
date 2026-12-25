@@ -267,3 +267,14 @@ sitemap 只收：`/`、三个说明页、以及**有正文**的 `/book/<slug>/`�
 - 构建、预览、本地核验、`scripts/precommit-check.sh`、本地 commit：Marvis 做。
 - **Trae 不 push、不跑部署、不碰 `.github/workflows/`。**
 - 正式上线：Marvis 核验通过后向用户报「可推」，由用户点头执行推送，不由 Agent 自行上线。
+
+## 11. 原创性红线（2026-12-25，Marvis 定，硬约束）
+
+来源：用户逐本核验后追加。10 本书与平台原文的比对结果已全部写入 `assets/sources/`（本地留存，已 gitignore，禁止提交）。
+
+- **不得搬运原文**：任何连续 8 个英文词与原文一致即判 FAIL，禁止提交。当前 10 本全部为 0 命中，最长公共连续串 3–5 词。
+- **不得逐句对译**：可以对白改写，但不能把原文对白按句同义替换（例如 `It's just an old plate.` → `It is an old plate,`）。短句改写逃得过 n-gram，但同平台会被判洗稿。
+- **可以保留的**：题材、世界观设定、人物关系、必要专有名词（人名、地名、信物）。
+- **不建议保留的**：原文独有的细节组合。蛇王那本保留了「铁桶 + 活鼠 + 财经杂志封面 + 消毒水混甜味 + 疑似血液病」这一整套，虽不构成搬运，但辨识度过高，后续同类稿请替换其中至少两项。
+- **检查入口**：`python3 scripts/source-overlap-check.py [--verbose] [--strict]`，已接入 `scripts/precommit-check.sh` 第 [5] 项，FAIL 即阻断提交。
+- **原文投放位置**：`assets/sources/<slug>.txt`，首行可写 `SLUG: <slug>`，脚本会自动跳过。没有原文的书一律记为 SKIP，不记为通过。
