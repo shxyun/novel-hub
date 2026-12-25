@@ -21,3 +21,14 @@ if [ -f "$PAGE" ]; then
 else
   echo "  build not found"
 fi
+echo "[4] spoken audio disclosure (Chinese)"
+FAILED=0
+if command -v python3 >/dev/null 2>&1; then
+  python3 scripts/audio-disclosure-check.py || FAILED=1
+else
+  echo "  WARN: python3 missing, skipped"
+fi
+if [ "$FAILED" -ne 0 ]; then
+  echo "  FAIL: Chinese AI-generated spoken disclosure detected (or check error). Strip it before commit."
+  exit 1
+fi
