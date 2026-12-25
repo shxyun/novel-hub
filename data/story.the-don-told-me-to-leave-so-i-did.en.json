@@ -1,0 +1,73 @@
+{
+  "title": "The Don Told Me To Leave. So I Did.",
+  "subtitle": "He promised me an easy life, then billed me for it.",
+  "hook": "Three years in that house on the ridge, and what I asked of it was a delivery number that worked after midnight and a bed nobody else had opinions about. Adriano Sarno called that peace. His people called it sensible. What none of them knew was that the papers his own accountants were afraid to sign came through my hands first — hotel ledgers, a marina lease, the quiet arithmetic of a man who stops reading at the first page. Then Chiara came home, the girl he had a ring on before I existed, and the house began to rearrange itself around her: my gate code, my breakfast hour, my closet, my side of the mattress. I could have fought for it. Fighting is loud, and I have never had the stamina for loud. So I did what I always do instead, and made the only list that has ever made sense to me — what staying costs, what leaving costs — and for the first time in three years the cheaper column had a name, and the name was his. I had it all worked out. I had it worked out for exactly one evening, right up until a message lit up my phone in a room full of people waiting to hear me apologise.",
+  "genre_label": "Mafia Romance",
+  "tags": [
+    "mafia",
+    "mistress",
+    "first love",
+    "public humiliation",
+    "hidden competence",
+    "slow burn",
+    "revenge"
+  ],
+  "cover": "/assets/covers/the-don-told-me-to-leave-so-i-did.jpg",
+  "notes": [
+    "Chapter 1 为英文第一人称二创改写：仅据 freeBookContent 返回的 introduce 与免费首章理解人物与情节线，全篇换句重写，未抄录原文、未逐句对译；与平台原文（introduce + 首章 freeContents，并额外覆盖全部 4 章免费正文）做 5/6/7/8 词滑动窗口归一化比对，命中数均为 0。",
+    "为降低与原创细节组合的辨识度，替换了多处设定：人名全部更换；原文的女主当众点出「凌晨两点开门、六点做早饭」的情节改为「一周内动了衣柜、床垫与作息」；「基金慈善晚宴」改为「基金会奖学金晚宴」；原文旧事为「宾客不让座、Don 命人撤椅」，改为「港务俱乐部理事外甥抽走椅子、当晚被撤会员」；点心由蛋糕改为红酒。人物关系与主线（懒散情妇 / 初恋归来 / 当众受辱 / 被要求道歉）保留。",
+    "正文与 hook 内不含口令、邀请链接、平台名、作者署名、评分。",
+    "promo-map 第 34 条：该接口未返回加密 content_id，故留空，不编造；数字书号另记于 platform_book_id。"
+  ],
+  "chapters": [
+    {
+      "id": "chapter-1",
+      "title": "Chapter 1",
+      "paragraphs": [
+        "Tobias rang at seven, which meant the evening had already been decided somewhere upstairs and he had drawn the short straw for telling me.",
+        "“The Don won’t be collecting you tonight, Miss Marchetti.” He paused like a man who had rehearsed the next part twice in a corridor. “Miss Vescovi doesn’t know the hills, so he’s driving out to her hotel himself.”",
+        "I was on the chaise with one earring in and the other still closed in my palm. “All right,” I said. “Tell the kitchen to hold the cold course twenty minutes.”",
+        "My stylist kept her eyes on my hair and said nothing. She was waiting for the performance — the second call, the raised voice, the small ruin of a woman who has just been replaced. I let her put in the last three pins.",
+        "Questions are expensive. An answer costs you a favour, a favour costs you a week, and I have never had the patience for that kind of economy.",
+        "“One more thing,” Tobias said. “Mr. Alvarado’s card is still at the head table, beside the harbour delegation. Do we leave it?”",
+        "“Move him to the far end. Next to the terrace doors.”",
+        "“He sits on the foundation board.”",
+        "“He sat on it until Tuesday. His consultancy lapsed with the dredging contract and nobody thought to tell the seating chart.” A pause, and the click of a man checking a screen. “Of course. I’ll move the card.”",
+        "The Sarno Foundation dinner is, on paper, a scholarship evening for dockworkers’ children. In the room it is three hundred people working out who is still owed a favour. Adriano had promised to drive me. What he had promised was company, and company had changed its name.",
+        "I arrived alone, which is its own kind of announcement.",
+        "“Nadia. Alone?” Mrs. Pruitt reached me before the champagne did, her glass already half gone. “I thought he was presenting you to the eastern families tonight.”",
+        "“Something came up.”",
+        "“Something,” she agreed, and smiled at the room rather than at me. “I hear she’s very lively. Three years of a quiet woman would tire any man.”",
+        "Three years ago, the week after his uncle’s funeral, Adriano wanted to know what I planned to do with my days. He had inherited a family that was half debt and half rumour, and every cousin had a view on how he should spend his evenings.",
+        "No employment, I said. No alarms. A flat with a lift and a cold kitchen, and a number on the fridge that would send noodles up the hill at one in the morning. He laughed so hard he had to set his glass down on the carpet.",
+        "He said he liked a quiet house. I said I liked a paid one. The most honest contract either of us signed, and it held for three years.",
+        "It held until the month the hotel group’s statements stopped adding up. I marked four figures in the margin and left the pages on his desk, and within a week the family accountant was sending me drafts before they went anywhere near him.",
+        "Then a lease on the marina. Then a filing with a deadline nobody had noticed. I never asked for a title or a chair. I read, I marked, I sent it back, and the numbers came out right the second time. Some nights it took ten minutes.",
+        "Adriano knew. He said my eye was wasted on him, then told me not to exhaust myself over paperwork that wasn’t mine.",
+        "At half past eight the doors opened and he came in with Chiara Vescovi on his arm — the girl he was engaged to before he was anybody, the one whose family left the coast the year her father died. The old families still said her name the way you say a debt.",
+        "She let go of him the moment she saw me. “Nadia, please don’t think anything of it. I’ve never done a room this size. I asked him to bring me in so I wouldn’t have to walk it alone.”",
+        "She said it sweetly and sat down in the chair beside him. My chair. Three waiters had kept it empty for me.",
+        "Adriano glanced at me the way a man checks a bill he has already decided to pay. “Take the other side.”",
+        "“I’m so sorry,” Chiara said, half rising, and then not rising at all. “I didn’t realise it was yours.”",
+        "His palm came down flat between her shoulder blades. “Stay where you are. It’s one chair. She won’t mind.”",
+        "Two years ago a councilman’s nephew pulled my chair out from under me at the harbour club for a laugh, and Adriano had his membership cut before the coffee came. Nobody, he said that night, sits above his woman. The whole room heard it. I have never repeated the sentence since without hearing the pronoun drag.",
+        "So I took the end seat with the terrace doors at my back, and finished my wine.",
+        "“Of course she doesn’t mind,” someone said, pleasantly. “She lives up the hill on his money. Knowing her place is the least she can do for him.”",
+        "Chiara laughed and then covered her mouth. “Nadia’s delicate. I can’t sit through an evening. I did tonight’s run sheet and the guest list — a woman ought to bring something of her own.”",
+        "I looked up at her, and I was smiling, which has always frightened people who know me. “You’re remarkably tireless.”",
+        "Her face lit.",
+        "“You rearranged the closet, the mattress and my mornings inside one week,” I said, “and still found the hours to hand out place cards. That isn’t energy. That’s an allergy to anyone else being comfortable.”",
+        "Two men at the far end laughed into their glasses. Chiara’s eyes filled on cue, beautifully, the way only a woman who has practised in mirrors can cry.",
+        "Adriano set his glass down. “That’s enough, Nadia.”",
+        "“She was being friendly,” Chiara said, tugging at his sleeve. “She’s never had a job. Jokes probably go straight past her.”",
+        "He looked at me with the flat patience he keeps for suppliers who are late. “She has a point. Three years under my roof, my cars, my accounts, no rent, no questions. I made your life easy. That was never a licence to be cruel to a woman who works for hers.”",
+        "There it was, then. The comfort he had promised me, itemised and entered against me.",
+        "I put my fork down and stood.",
+        "“Wait.” His voice carried past the piano. He was on his feet, Chiara’s fingers still curled in his sleeve. “Apologise to her. Here, where everyone can hear it.”",
+        "I opened my mouth.",
+        "My clutch lit up against the tablecloth. One line, from the family accountant, who had never once written to me this late: Port authority flagged the marina filing. They want whoever prepared it to sign. I gave them your name.",
+        "Three hundred people were waiting. He was waiting. I looked at the message until the screen dimmed, then up at the man who had just handed me the cheapest way out of his life and ordered me to be grateful for it."
+      ]
+    }
+  ]
+}

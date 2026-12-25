@@ -34,6 +34,12 @@ if [ "$FAILED" -ne 0 ]; then
 fi
 echo "[5] source overlap (verbatim reuse vs original platform text)"
 if command -v python3 >/dev/null 2>&1; then
+  # Backfill missing source text from the KOC promo pages, so new stories are
+  # actually checked instead of silently skipped. Network failures never block.
+  if [ "${SKIP_FETCH_SOURCES:-0}" != "1" ]; then
+    python3 scripts/fetch-sources.py >/tmp/novel-hub-fetch-sources.log 2>&1 \
+      || echo "  WARN: source auto-fetch incomplete (see /tmp/novel-hub-fetch-sources.log)"
+  fi
   python3 scripts/source-overlap-check.py --strict || {
     echo "  FAIL: verbatim reuse of source text detected. Rewrite before commit."
     exit 1

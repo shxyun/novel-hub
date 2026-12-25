@@ -105,18 +105,21 @@
     },
     {
       "index": 5,
-      "title": "The Underboss's Deadliest Mistake",
+      "title": "The Underboss’s Deadliest Mistake",
+      "title_zh": "",
       "slug": "the-underbosss-deadliest-mistake",
       "platform": "goodnovel",
       "content_id": "",
-      "platform_book_id": "",
-      "promo_url": "",
-      "code": "",
-      "apply_status": "pending",
-      "apply_date": "",
+      "platform_book_id": "31001945697",
+      "promo_url": "https://www.goodnovelclub.com/goodnovel/koc?cd=GNKOC00001&code=F74201&pc=1&type=KOC",
+      "code": "F74201",
+      "apply_status": "applied",
+      "apply_date": "2026-12-25",
       "genre": "",
       "genre_guess": "Mafia Romance",
-      "notes": ""
+      "cover": "assets/covers/the-underbosss-deadliest-mistake.jpg",
+      "cover_source": "2026-12-25 抓取 KOC 推广页（promo_url，goodnovelclub.com）内嵌 window.__NUXT__.data[0].bookinfo：platform_book_id 取 bookId，cover 取 bookCover（https://x.getokm.com/aicover/31001945697/cover_d1_1794557226705.png）原图直存，未转码、未裁剪、未生成 thumbs；bookinfo.language 为 ENGLISH、novelType 为 TRANSLATION。封面原始图实为 JPEG（1024×1536，精确 2:3，365903 字节，md5 cc2422eb1042a509354f5be86f3ccd3a），CDN 地址虽以 .png 结尾，真实格式为 JPEG，故按真实格式存为 .jpg。",
+      "notes": "2026-12-25 回填：bookinfo.bookName 为 The Underboss’s Deadliest Mistake（弯撇号 ’），清单原记直撇号 The Underboss's Deadliest Mistake，仅撇号写法不同，已按平台正式标题改写；slug 不含撇号，未变。bookinfo.bookNameZh 返回空串，title_zh 留空待后台核对。bookinfo 未返回加密内容ID，content_id 留空；platform_book_id 是数字书号 31001945697，两者不混用。封面 1024×1536 为精确 2:3，可直接由 Marvis 出 600×900 thumbs（本侧未生成）。"
     },
     {
       "index": 6,
@@ -136,17 +139,20 @@
     {
       "index": 7,
       "title": "Trapped Behind the Door",
+      "title_zh": "婚礼彩排被妈妈反锁在花粉房窒息后，她悔疯了",
       "slug": "trapped-behind-the-door",
       "platform": "goodnovel",
       "content_id": "",
-      "platform_book_id": "",
-      "promo_url": "",
-      "code": "",
-      "apply_status": "pending",
-      "apply_date": "",
+      "platform_book_id": "31001963938",
+      "promo_url": "https://www.goodnovelclub.com/goodnovel/koc?cd=GNKOC00001&code=F86063&pc=1&type=KOC",
+      "code": "F86063",
+      "apply_status": "applied",
+      "apply_date": "2026-12-25",
       "genre": "",
       "genre_guess": "Suspense",
-      "notes": ""
+      "cover": "assets/covers/trapped-behind-the-door.jpg",
+      "cover_source": "2026-12-25 抓取 KOC 推广页（promo_url，goodnovelclub.com）内嵌 window.__NUXT__ 的 data[0].bookinfo：platform_book_id 取 bookId，title_zh 取 bookNameZh，cover 取 bookCover（https://x.getokm.com/aicover/31001963938/cover_d1_1797585952814.png）原图直存；bookinfo.language 为 ENGLISH。封面原始图实为 JPEG（1024×1536，精确 2:3，370746 字节，md5 01c85af0ff7a642a822f3d2308c0f491），未转码、未裁剪、未生成 thumbs。",
+      "notes": "2026-12-25 抓取时 bookinfo 返回 bookId / bookName / bookNameZh / bookCover / language=ENGLISH / ctime 2026-11-17 / utime 2026-12-25，并含 introduce 与 freeContents（5 章免费正文）。该页面未返回加密 content_id，故 content_id 留空，不编造。该书正文已按二创口径另存 data/story.trapped-behind-the-door.en.json（1 章，1190 词，与平台原文 5/6/7/8 词窗口零重合）。"
     },
     {
       "index": 8,
@@ -442,17 +448,20 @@
     {
       "index": 27,
       "title": "Choking on My Alpha's Sweet Lies",
+      "title_zh": "迟来的忏悔",
       "slug": "choking-on-my-alphas-sweet-lies",
       "platform": "goodnovel",
       "content_id": "",
-      "platform_book_id": "",
-      "promo_url": "",
-      "code": "",
-      "apply_status": "pending",
-      "apply_date": "",
+      "platform_book_id": "31001894057",
+      "promo_url": "https://www.goodnovelclub.com/goodnovel/koc?cd=GNKOC00001&code=F11539&pc=1&type=KOC",
+      "code": "F11539",
+      "apply_status": "applied",
+      "apply_date": "2026-12-25",
       "genre": "",
       "genre_guess": "Werewolf",
-      "notes": ""
+      "cover": "assets/covers/choking-on-my-alphas-sweet-lies.jpg",
+      "cover_source": "2026-12-25 POST https://www.goodnovelclub.com/creek/chapter/freeBookContent（body {\"code\":\"F11539\",\"plineCode\":1}，status=0，message=success）返回 data：platform_book_id 取 bookId，title_zh 取 bookNameZh，cover 取 bookCover（https://x.getokm.com/aicover/31001894057/cover_d1_1794455719761.png）原图直存；data.language 为 ENGLISH，ctime 2026-10-28，utime 2026-12-25。封面原始图实为 JPEG（1024×1536，精确 2:3，363926 字节，md5 8a4361812d112913b51319c09c5acbbd），未转码、未裁剪、未生成 thumbs。",
+      "notes": "2026-12-25 通过 freeBookContent（code=F11539 / plineCode=1）取数：bookId 31001894057、bookName 与清单一致、bookNameZh 迟来的忏悔、bookCover 见 cover_source、freeContents 共 4 章（Chapter 1–4）。**加密串需后台提供，页面不返回**：该接口未返回加密 content_id，故 content_id 留空，不编造，与数字 platform_book_id 分开记。正文已按二创口径另存 data/story.choking-on-my-alphas-sweet-lies.en.json（1 章，866 词，与平台原文 5/6/7/8 词窗口零重合）。"
     },
     {
       "index": 28,
@@ -502,17 +511,20 @@
     {
       "index": 31,
       "title": "The Don's Lost Love Was Me All Along",
+      "title_zh": "",
       "slug": "the-dons-lost-love-was-me-all-along",
       "platform": "goodnovel",
       "content_id": "",
-      "platform_book_id": "",
-      "promo_url": "",
-      "code": "",
-      "apply_status": "pending",
-      "apply_date": "",
+      "platform_book_id": "31001945997",
+      "promo_url": "https://www.goodnovelhub.com/goodnovel/koc?cd=GNKOC00001&code=F93605&pc=1&type=KOC",
+      "code": "F93605",
+      "apply_status": "applied",
+      "apply_date": "2026-12-25",
       "genre": "",
       "genre_guess": "Mafia Romance",
-      "notes": ""
+      "notes": "2026-12-25 通过 freeBookContent（code=F93605 / plineCode=1，打 www.goodnovelhub.com）取数：status=0 / message=success，bookId 31001945997，bookName 与清单记录逐字一致（直撇号，无大小写或标点差异），bookNameZh 返回空串故 title_zh 留空，freeContents 共 4 章（Chapter 1–4）。**加密串需后台提供，页面不返回**：该接口未返回加密 content_id，故 content_id 留空，不编造，与数字 platform_book_id 分开记。正文已按二创口径另存 data/story.the-dons-lost-love-was-me-all-along.en.json（1 章 1195 词 / 47 段，与平台原文 5/6/7/8 词窗口零重合）。",
+      "cover": "assets/covers/the-dons-lost-love-was-me-all-along.jpg",
+      "cover_source": "2026-12-25 POST https://www.goodnovelhub.com/creek/chapter/freeBookContent（body {\"code\":\"F93605\",\"plineCode\":1}，status=0，message=success）返回 data：platform_book_id 取 bookId，title_zh 取 bookNameZh，cover 取 bookCover（https://x.getokm.com/aicover/31001945997/cover_d1_1794561293413.png）原图直存；data.language 为 ENGLISH，ctime 2026-11-09，utime 2026-12-25。封面原始图实为 JPEG（1024×1536，精确 2:3，354519 字节，md5 0e3214f57bf11ccaeb2cfc11f63f8f73），未转码、未裁剪、未生成 thumbs。"
     },
     {
       "index": 32,
@@ -546,33 +558,39 @@
     },
     {
       "index": 34,
-      "title": "The Don Told Me to Leave, So I Did",
+      "title": "The Don Told Me To Leave. So I Did.",
+      "title_zh": "",
       "slug": "the-don-told-me-to-leave-so-i-did",
       "platform": "goodnovel",
       "content_id": "",
-      "platform_book_id": "",
-      "promo_url": "",
-      "code": "",
-      "apply_status": "pending",
-      "apply_date": "",
+      "platform_book_id": "31001952781",
+      "promo_url": "https://www.goodnovelclub.com/goodnovel/koc?cd=GNKOC00001&code=F31420&pc=1&type=KOC",
+      "code": "F31420",
+      "apply_status": "applied",
+      "apply_date": "2026-12-25",
       "genre": "",
       "genre_guess": "Mafia Romance",
-      "notes": ""
+      "cover": "assets/covers/the-don-told-me-to-leave-so-i-did.jpg",
+      "cover_source": "2026-12-25 POST https://www.goodnovelclub.com/creek/chapter/freeBookContent（body {\"code\":\"F31420\",\"plineCode\":1}，status=0，message=success）返回 data：platform_book_id 取 bookId，title_zh 取 bookNameZh（空串），cover 取 bookCover（https://x.getokm.com/aicover/31001952781/cover_d2_1794546305184.png）原图直存；data.language 为 ENGLISH，novelType 为 TRANSLATION，ctime 2026-11-12，utime 2026-12-25。封面原始图实为 JPEG（1024×1536，精确 2:3，333309 字节，md5 cd76b296828b27df18b75745d2dfebcd），CDN 地址虽以 .png 结尾，真实格式为 JPEG，故按真实格式存为 .jpg；未转码、未裁剪、未生成 thumbs。",
+      "notes": "2026-12-25 回填：书名按平台 bookName 改为 The Don Told Me To Leave. So I Did.（句号断句、To 大写），清单原记为 The Don Told Me to Leave, So I Did（逗号 + 小写 to），旧写法记录于此。按 field_legend 的 slug 规则（小写、去撇号与标点、空格转连字符）重算后仍为 the-don-told-me-to-leave-so-i-did——句号与逗号同属标点一并去除，故 slug 未变，无旧 slug 需要迁移或保留重定向；data/story.the-don-told-me-to-leave-so-i-did.en.json 与 assets/covers 的同名文件均按此 slug 命名。bookNameZh 返回空串，title_zh 留空待后台核对。**加密串需后台提供，接口不返回**：freeBookContent 未返回加密 content_id，故 content_id 留空，不编造，与数字 platform_book_id 31001952781 分开记。freeContents 共 4 章（Chapter 1–4）。正文已按二创口径另存 data/story.the-don-told-me-to-leave-so-i-did.en.json（1 章 1197 词 / 43 段，与平台原文 5/6/7/8 词窗口零重合）。"
     },
     {
       "index": 35,
       "title": "Rejected, Forgotten, Gone",
+      "title_zh": "",
       "slug": "rejected-forgotten-gone",
       "platform": "goodnovel",
       "content_id": "",
-      "platform_book_id": "",
-      "promo_url": "",
-      "code": "",
-      "apply_status": "pending",
-      "apply_date": "",
+      "platform_book_id": "31001953358",
+      "promo_url": "https://www.goodnovelzone.com/goodnovel/koc?cd=GNKOC00001&code=F99503&pc=1&type=KOC",
+      "code": "F99503",
+      "apply_status": "applied",
+      "apply_date": "2026-12-25",
       "genre": "",
       "genre_guess": "Werewolf",
-      "notes": ""
+      "cover": "assets/covers/rejected-forgotten-gone.jpg",
+      "cover_source": "2026-12-25 POST https://www.goodnovelzone.com/creek/chapter/freeBookContent（body {\"code\":\"F99503\",\"plineCode\":1}，status=0，message=success）返回 data：platform_book_id 取 bookId，title_zh 取 bookNameZh（空串），cover 取 bookCover（https://x.getokm.com/aicover/31001953358/cover_d2_1794546344443.png）原图直存；data.language 为 ENGLISH，novelType 为 TRANSLATION，ctime 2026-11-12，utime 2026-12-25。封面原始图实为 JPEG（1024×1536，精确 2:3，397178 字节，md5 e5d108d8c27d8755e2886f85ef222693），CDN 地址虽以 .png 结尾，真实格式为 JPEG，故按真实格式存为 .jpg；未转码、未裁剪、未生成 thumbs。",
+      "notes": "2026-12-25 回填：书名与平台 bookName 逐字一致（大小写与标点均无差异），未改名。bookNameZh 返回空串，title_zh 留空待后台核对。**加密串需后台提供，接口不返回**：freeBookContent 未返回加密 content_id，故 content_id 留空，不编造，与数字 platform_book_id 31001953358 分开记。freeContents 共 4 章（Chapter 1–4），已据此写二创正文 data/story.rejected-forgotten-gone.en.json（1 章 1194 词 / 30 段，与平台原文 5/6/7/8 词滑动窗口零重合）。promo_url 为用户提供的邀请链接原文（zone 域名，照录），未拼装任何商店或下载链接。"
     },
     {
       "index": 36,
@@ -688,17 +706,20 @@
     {
       "index": 43,
       "title": "Trapped in the Hour Before My Family Dies",
+      "title_zh": "全家惨死后，我陷入了死亡循环",
       "slug": "trapped-in-the-hour-before-my-family-dies",
       "platform": "goodnovel",
       "content_id": "",
-      "platform_book_id": "",
-      "promo_url": "",
-      "code": "",
-      "apply_status": "pending",
-      "apply_date": "",
+      "platform_book_id": "31002005236",
+      "promo_url": "https://www.goodnovelzone.com/goodnovel/koc?cd=GNKOC00001&code=F92451&pc=1&type=KOC",
+      "code": "F92451",
+      "apply_status": "applied",
+      "apply_date": "2026-12-25",
       "genre": "",
       "genre_guess": "Suspense",
-      "notes": ""
+      "cover": "assets/covers/trapped-in-the-hour-before-my-family-dies.jpg",
+      "cover_source": "2026-12-25 取数走 POST https://www.goodnovelzone.com/creek/chapter/freeBookContent（body {\"code\":\"F92451\",\"plineCode\":1}，返回 status=0 / success）内嵌 bookinfo：platform_book_id 取 bookId，title_zh 取 bookNameZh，cover 取 bookCover（https://x.getokm.com/aicover/31002005236/cover_d1_1797492325403.png）原图直存；bookinfo.language 为 ENGLISH，novelType 为 TRANSLATION。封面原始图实为 JPEG（1024×1536，精确 2:3，363349 字节，md5 1549de26d00f3157d1c25f9adeb78bee），未转码、未裁剪、未生成 thumbs。",
+      "notes": "书名与平台 bookName 逐字一致，未改名。content_id 留空：该接口不返回平台加密内容串，需后台提供，未编造（与 platform_book_id 分开记）。接口返回 freeContents 共 4 章。"
     },
     {
       "index": 44,
@@ -832,32 +853,38 @@
     {
       "index": 52,
       "title": "Too Old for My Alpha, Worth the Wait for His Rival",
+      "title_zh": "",
       "slug": "too-old-for-my-alpha-worth-the-wait-for-his-rival",
       "platform": "goodnovel",
       "content_id": "",
-      "platform_book_id": "",
-      "promo_url": "",
-      "code": "",
-      "apply_status": "pending",
-      "apply_date": "",
+      "platform_book_id": "31001813061",
+      "promo_url": "https://www.goodnovelclub.com/goodnovel/koc?cd=GNKOC00001&code=F87041&pc=1&type=KOC",
+      "code": "F87041",
+      "apply_status": "applied",
+      "apply_date": "2026-12-25",
       "genre": "",
       "genre_guess": "Werewolf",
-      "notes": ""
+      "cover": "assets/covers/too-old-for-my-alpha-worth-the-wait-for-his-rival.jpg",
+      "cover_source": "2026-12-25 取数走 POST https://www.goodnovelclub.com/creek/chapter/freeBookContent（body {\"code\":\"F87041\",\"plineCode\":1}，返回 status=0 / message=success）内嵌 data：platform_book_id 取 bookId，title_zh 取 bookNameZh（空串），cover 取 bookCover（https://x.getokm.com/aicover/31001813061/cover_d3_1790760903895.png）原图直存；data.language 为 ENGLISH，novelType 为 TRANSLATION，novelSubType 为 0，oneLinkShortUrl 未采用（按口径不拼装任何下载链接）。封面原始图实为 JPEG（1024×1536，精确 2:3，360384 字节，md5 bfa098c7e31627ea2c923aee5c220e6e），CDN 地址虽以 .png 结尾，真实格式为 JPEG，故按真实格式存为 .jpg；未转码、未裁剪、未生成 thumbs。",
+      "notes": "2026-12-25 回填：书名与平台 bookName 逐字一致，未改名。bookNameZh 返回空串，title_zh 留空待后台核对。**加密串需后台提供，接口不返回**：freeBookContent 未返回加密 content_id，故 content_id 留空，不编造，与数字 platform_book_id 31001813061 分开记。freeContents 共 3 章（Chapter 1–3），已据此写二创正文 data/story.too-old-for-my-alpha-worth-the-wait-for-his-rival.en.json（1 章 1193 词 / 50 段，与平台原文 5/6/7/8 词滑动窗口零重合）。promo_url 为用户提供的邀请链接原文（club 域名，照录），未拼装任何商店或下载链接。"
     },
     {
       "index": 53,
       "title": "I Vanished, the Don Unraveled",
+      "title_zh": "销毁身份后，教父悔疯了",
       "slug": "i-vanished-the-don-unraveled",
       "platform": "goodnovel",
       "content_id": "",
-      "platform_book_id": "",
-      "promo_url": "",
-      "code": "",
-      "apply_status": "pending",
-      "apply_date": "",
+      "platform_book_id": "31001932822",
+      "promo_url": "https://www.goodnovelzone.com/goodnovel/koc?cd=GNKOC00001&code=F98938&pc=1&type=KOC",
+      "code": "F98938",
+      "apply_status": "applied",
+      "apply_date": "2026-12-25",
       "genre": "",
       "genre_guess": "Mafia Romance",
-      "notes": ""
+      "cover": "assets/covers/i-vanished-the-don-unraveled.jpg",
+      "cover_source": "2026-12-25 取数：POST https://www.goodnovelzone.com/creek/chapter/freeBookContent，body {\"code\":\"F98938\",\"plineCode\":1}，status=0；返回 bookId 31001932822、bookName I Vanished, the Don Unraveled、bookNameZh 销毁身份后，教父悔疯了、bookCover https://x.getokm.com/aicover/31001932822/cover_d1_1794992104528.png。封面按该 URL 原图直存，未转码、未裁剪、未生成 thumbs；实际格式为 JPEG（1024×1536，精确 2:3，352405 字节，md5 3f84c1766e53f70b013e01ad8c126929），CDN 地址虽以 .png 结尾但内容不是 PNG，故按真实格式存为 .jpg。",
+      "notes": "2026-12-25 已申请并回填。promo_url 为用户提供的邀请链接原文（照录，未拼装任何商店或下载链接）。书名与清单记录逐字一致，未改名；slug 未变。freeContents 共 4 章。**content_id 留空**：该接口不返回加密内容ID串，需后台提供，未编造，与数字书号 platform_book_id 分开记。"
     },
     {
       "index": 54,
@@ -876,18 +903,21 @@
     },
     {
       "index": 55,
-      "title": "I Married the Mafia Heir, Again to Ruin Him",
+      "title": "I Married the Mafia Heir Again to Ruin Him",
+      "title_zh": "",
       "slug": "i-married-the-mafia-heir-again-to-ruin-him",
       "platform": "goodnovel",
       "content_id": "",
-      "platform_book_id": "",
-      "promo_url": "",
-      "code": "",
-      "apply_status": "pending",
-      "apply_date": "",
+      "platform_book_id": "31001950495",
+      "promo_url": "https://www.goodnovelclub.com/goodnovel/koc?cd=GNKOC00001&code=F86411&pc=1&type=KOC",
+      "code": "F86411",
+      "apply_status": "applied",
+      "apply_date": "2026-12-25",
       "genre": "",
       "genre_guess": "Mafia Romance",
-      "notes": ""
+      "cover": "assets/covers/i-married-the-mafia-heir-again-to-ruin-him.jpg",
+      "cover_source": "2026-12-25 取数：POST https://www.goodnovelclub.com/creek/chapter/freeBookContent，body {\"code\":\"F86411\",\"plineCode\":1}，status=0；返回 bookId 31001950495、bookName I Married the Mafia Heir Again to Ruin Him、bookNameZh 空串、bookCover https://x.getokm.com/aicover/31001950495/cover_d3_1794450175138.png。封面按该 URL 原图直存，未转码、未裁剪、未生成 thumbs；实际格式为 JPEG（1024×1536，精确 2:3，372574 字节，md5 e3098cceadcebf335d11952094bd24e9），CDN 地址虽以 .png 结尾但内容不是 PNG，故按真实格式存为 .jpg。",
+      "notes": "2026-12-25 已申请并回填。**书名改名**：清单原记 `I Married the Mafia Heir, Again to Ruin Him`（带逗号），平台 bookName 为 `I Married the Mafia Heir Again to Ruin Him`（无逗号），已按平台写法回填并在 notes 记原写法；slug 按 field_legend 规则（小写、去标点、空格转连字符）重算后仍为 `i-married-the-mafia-heir-again-to-ruin-him`，与旧值相同，无旧 slug 遗留、无需重定向，story 文件与封面同名。promo_url 为用户提供的邀请链接原文（照录，未拼装任何商店或下载链接）。**title_zh 留空**：bookNameZh 返回空串。**content_id 留空**：该接口不返回加密内容ID串，需后台提供，未编造，与数字书号 platform_book_id 分开记。freeContents 共 5 章。"
     },
     {
       "index": 56,
@@ -1237,26 +1267,126 @@
       }
     ],
     "batch": [
-      { "index": 5, "title": "The Underboss's Deadliest Mistake", "cluster": "mafia-romance", "reason": "黑帮线主推位：标题含 Underboss，题材标签明确" },
-      { "index": 31, "title": "The Don's Lost Love Was Me All Along", "cluster": "mafia-romance", "reason": "Don 视角 + 旧情反转，钩子独立于其他黑帮本" },
-      { "index": 34, "title": "The Don Told Me to Leave, So I Did", "cluster": "mafia-romance", "reason": "反向离场型开头，适合与同系列交叉引流" },
-      { "index": 53, "title": "I Vanished, the Don Unraveled", "cluster": "mafia-romance", "reason": "消失—反噬结构，与家庭背叛题材受众重叠" },
-      { "index": 55, "title": "I Married the Mafia Heir, Again to Ruin Him", "cluster": "mafia-romance", "reason": "嫁入+复仇双钩子，推断为多阶段长篇" },
-      { "index": 1, "title": "I Was Never Their First Choice", "cluster": "family-betrayal-comeuppance", "reason": "被忽视者视角，与现有故事同一情绪基调" },
-      { "index": 3, "title": "Kicking Me Out Cost Them Everything", "cluster": "family-betrayal-comeuppance", "reason": "标题直接给出因果与反噬结果，转化钩子最强" },
-      { "index": 13, "title": "He Gave My Bestie My Seat", "cluster": "family-betrayal-comeuppance", "reason": "具体场景型背叛（座位/位置），画面感强易拍" },
-      { "index": 20, "title": "She Signed Our Daughter Away for Her Ex", "cluster": "family-betrayal-comeuppance", "reason": "亲子题材冲突最重，推断为长线连载" },
-      { "index": 42, "title": "The Nanny Told My Dad to Disown Me", "cluster": "family-betrayal-comeuppance", "reason": "外人介入家庭结构，反派动机清晰" },
-      { "index": 48, "title": "Sold Out by Mom, Spoiled by Delinquents", "cluster": "family-betrayal-comeuppance", "reason": "双段式命运落差，适合做前后对比素材" },
-      { "index": 50, "title": "I'm Done Being the Family Joke", "cluster": "family-betrayal-comeuppance", "reason": "觉醒宣言型标题，与短视频口播开头匹配" },
-      { "index": 62, "title": "I'm Done Living on Leftovers", "cluster": "family-betrayal-comeuppance", "reason": "与第 50 条同构，可做同题材 A/B 对照；首批中唯一已申请（2026-12-24）" },
-      { "index": 44, "title": "Want Me Gone? Then I'll Go for Good", "cluster": "family-betrayal-comeuppance", "reason": "主动离场型爽点，后半程反噬空间大" },
-      { "index": 27, "title": "Choking on My Alpha's Sweet Lies", "cluster": "werewolf-alpha", "reason": "Alpha 标签直白，甜言—谎言反差钩子" },
-      { "index": 35, "title": "Rejected, Forgotten, Gone", "cluster": "werewolf-alpha", "reason": "Rejected mate 经典三连词，标签匹配成本最低" },
-      { "index": 52, "title": "Too Old for My Alpha, Worth the Wait for His Rival", "cluster": "werewolf-alpha", "reason": "年龄差 + 换攻线，差异化于常规 rejected 本" },
-      { "index": 43, "title": "Trapped in the Hour Before My Family Dies", "cluster": "suspense", "reason": "一小时倒计时设定，天然适合悬念型短视频" },
-      { "index": 7, "title": "Trapped Behind the Door", "cluster": "suspense", "reason": "密闭空间悬念，素材可极简（一扇门）" },
-      { "index": 36, "title": "I Went Blind So She Could Shine", "cluster": "video-featured", "reason": "视频静止展示的目标书，与站点正文同书，必选" }
+      {
+        "index": 5,
+        "title": "The Underboss's Deadliest Mistake",
+        "cluster": "mafia-romance",
+        "reason": "黑帮线主推位：标题含 Underboss，题材标签明确"
+      },
+      {
+        "index": 31,
+        "title": "The Don's Lost Love Was Me All Along",
+        "cluster": "mafia-romance",
+        "reason": "Don 视角 + 旧情反转，钩子独立于其他黑帮本"
+      },
+      {
+        "index": 34,
+        "title": "The Don Told Me to Leave, So I Did",
+        "cluster": "mafia-romance",
+        "reason": "反向离场型开头，适合与同系列交叉引流"
+      },
+      {
+        "index": 53,
+        "title": "I Vanished, the Don Unraveled",
+        "cluster": "mafia-romance",
+        "reason": "消失—反噬结构，与家庭背叛题材受众重叠"
+      },
+      {
+        "index": 55,
+        "title": "I Married the Mafia Heir, Again to Ruin Him",
+        "cluster": "mafia-romance",
+        "reason": "嫁入+复仇双钩子，推断为多阶段长篇"
+      },
+      {
+        "index": 1,
+        "title": "I Was Never Their First Choice",
+        "cluster": "family-betrayal-comeuppance",
+        "reason": "被忽视者视角，与现有故事同一情绪基调"
+      },
+      {
+        "index": 3,
+        "title": "Kicking Me Out Cost Them Everything",
+        "cluster": "family-betrayal-comeuppance",
+        "reason": "标题直接给出因果与反噬结果，转化钩子最强"
+      },
+      {
+        "index": 13,
+        "title": "He Gave My Bestie My Seat",
+        "cluster": "family-betrayal-comeuppance",
+        "reason": "具体场景型背叛（座位/位置），画面感强易拍"
+      },
+      {
+        "index": 20,
+        "title": "She Signed Our Daughter Away for Her Ex",
+        "cluster": "family-betrayal-comeuppance",
+        "reason": "亲子题材冲突最重，推断为长线连载"
+      },
+      {
+        "index": 42,
+        "title": "The Nanny Told My Dad to Disown Me",
+        "cluster": "family-betrayal-comeuppance",
+        "reason": "外人介入家庭结构，反派动机清晰"
+      },
+      {
+        "index": 48,
+        "title": "Sold Out by Mom, Spoiled by Delinquents",
+        "cluster": "family-betrayal-comeuppance",
+        "reason": "双段式命运落差，适合做前后对比素材"
+      },
+      {
+        "index": 50,
+        "title": "I'm Done Being the Family Joke",
+        "cluster": "family-betrayal-comeuppance",
+        "reason": "觉醒宣言型标题，与短视频口播开头匹配"
+      },
+      {
+        "index": 62,
+        "title": "I'm Done Living on Leftovers",
+        "cluster": "family-betrayal-comeuppance",
+        "reason": "与第 50 条同构，可做同题材 A/B 对照；首批中唯一已申请（2026-12-24）"
+      },
+      {
+        "index": 44,
+        "title": "Want Me Gone? Then I'll Go for Good",
+        "cluster": "family-betrayal-comeuppance",
+        "reason": "主动离场型爽点，后半程反噬空间大"
+      },
+      {
+        "index": 27,
+        "title": "Choking on My Alpha's Sweet Lies",
+        "cluster": "werewolf-alpha",
+        "reason": "Alpha 标签直白，甜言—谎言反差钩子"
+      },
+      {
+        "index": 35,
+        "title": "Rejected, Forgotten, Gone",
+        "cluster": "werewolf-alpha",
+        "reason": "Rejected mate 经典三连词，标签匹配成本最低"
+      },
+      {
+        "index": 52,
+        "title": "Too Old for My Alpha, Worth the Wait for His Rival",
+        "cluster": "werewolf-alpha",
+        "reason": "年龄差 + 换攻线，差异化于常规 rejected 本"
+      },
+      {
+        "index": 43,
+        "title": "Trapped in the Hour Before My Family Dies",
+        "cluster": "suspense",
+        "reason": "一小时倒计时设定，天然适合悬念型短视频"
+      },
+      {
+        "index": 7,
+        "title": "Trapped Behind the Door",
+        "cluster": "suspense",
+        "reason": "密闭空间悬念，素材可极简（一扇门）"
+      },
+      {
+        "index": 36,
+        "title": "I Went Blind So She Could Shine",
+        "cluster": "video-featured",
+        "reason": "视频静止展示的目标书，与站点正文同书，必选"
+      }
     ]
   }
 }
