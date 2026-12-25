@@ -8,6 +8,14 @@
   "story_hold": [],
   "tagline": "Free openings. One code per book. Continue in the app.",
   "description": "Read free opening chapters from a shelf of full-length stories, then continue in the Goodnovel app with the code shown on that book's page.",
+  "platforms": {
+    "goodnovel": {
+      "brand": "Goodnovel"
+    },
+    "novelmaster": {
+      "brand": "Novel Master"
+    }
+  },
   "promo": {
     "brand": "Goodnovel",
     "code": "G19088",

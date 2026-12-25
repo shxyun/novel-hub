@@ -73,6 +73,7 @@ nav a:hover{color:var(--ink)}
 .codewrap h3{font-family:Georgia,serif;margin:0 0 6px;font-size:21px}
 .codewrap p{color:var(--muted);margin:0 0 16px;font-size:14px}
 .codebox{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.codehint{color:var(--muted);margin:10px 0 0;font-size:13px}
 .code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:30px;letter-spacing:.18em;font-weight:700;background:var(--gold);border:1px dashed #d9c9a8;border-radius:8px;padding:8px 18px;color:#3a2a12}
 .copy{background:transparent;border:1px solid var(--line);border-radius:7px;padding:10px 14px;font-size:14px;cursor:pointer;color:var(--muted)}
 .copy:hover{border-color:var(--accent);color:var(--accent)}
@@ -162,7 +163,18 @@ CFG = load_cfg(LANG)
 SITE = CFG["site_url"].rstrip("/")
 SITE_NAME = CFG["site_name"]
 BRAND = CFG["promo"]["brand"]
+PLATFORMS = CFG.get("platforms", {}) or {}
 DEFAULT_SLUG = CFG.get("default_slug", "") or ""
+
+
+def platform_brand(meta):
+    key = (meta.get("platform") or "goodnovel").strip().lower()
+    return ((PLATFORMS.get(key) or {}).get("brand") or BRAND)
+
+
+def book_download(meta):
+    """Per-book promo link only. Empty means the platform has code-only attribution."""
+    return (meta.get("promo_url") or "").strip()
 HOLD = set(CFG.get("story_hold", []) or [])
 
 PROMO = json.loads((BASE / "data" / "promo-map.json").read_text(encoding="utf-8"))
@@ -197,7 +209,8 @@ SHELF = []
 for _b in ALL_BOOKS:
     if _b.get("apply_status") != "applied":
         continue
-    if not _b.get("code") or not _b.get("promo_url") or not _b.get("title"):
+    # promo_url is optional: some platforms attribute by in-app code only.
+    if not _b.get("code") or not _b.get("title"):
         continue
     story = None if _b["slug"] in HOLD else load_story(_b["slug"])
     SHELF.append({"meta": _b, "story": story})
@@ -206,6 +219,9 @@ SHELF.sort(key=lambda e: e["meta"].get("index", 999))
 SHELF.sort(key=lambda e: e["meta"].get("apply_date", ""), reverse=True)
 SHELF.sort(key=lambda e: e["meta"]["slug"] != DEFAULT_SLUG)
 READY = [e for e in SHELF if e["story"]]
+MULTI_PLATFORM = len({(b.get("platform") or "goodnovel").strip().lower() for b in ALL_BOOKS}) > 1
+HOME_BRAND = (sorted({platform_brand(e["meta"]) for e in READY})[0]
+               if len({platform_brand(e["meta"]) for e in READY}) == 1 else "the reading app")
 OUT = BASE / "dist" / LANG
 
 
@@ -225,43 +241,58 @@ def cover_url(meta):
     return "/" + rel
 
 
-def code_card(heading, blurb, code, download):
+def code_card(heading, blurb, code, download, brand=None):
+    brand = brand or BRAND
+    action = (f'<a class="btn" href="{esc(download)}" rel="sponsored nofollow noopener" '
+              f'target="_blank">Get the {esc(brand)} app</a>') if download else ""
+    hint = "" if download else (
+        f'<p class="codehint">Open the {esc(brand)} app on your phone and search this code.</p>'
+    )
     return f"""<div class="codewrap">
 <h3>{esc(heading)}</h3>
 <p>{esc(blurb)}</p>
 <div class="codebox">
 <span class="code js-promo-code">{esc(code)}</span>
 <button class="copy" data-copy="{esc(code)}">Copy code</button>
-<a class="btn" href="{esc(download)}" rel="sponsored nofollow noopener" target="_blank">Get the {esc(BRAND)} app</a>
+{action}
 </div>
+{hint}
 </div>"""
 
 
-def steps_html(code):
+def steps_html(code, brand=None, has_link=True):
+    brand = brand or BRAND
+    if has_link:
+        first = f'<p>Tap the button and install {esc(brand)} on your phone.</p>'
+    else:
+        first = f'<p>Open your phone\'s app store and install {esc(brand)}.</p>'
     return f"""<div class="steps">
-<div class="step"><div class="n">1</div><h3>Download the app</h3><p>Tap the button and install {esc(BRAND)} on your phone.</p></div>
+<div class="step"><div class="n">1</div><h3>Download the app</h3>{first}</div>
 <div class="step"><div class="n">2</div><h3>Search the code</h3><p>Open the app, tap search, and enter <b>{esc(code)}</b> exactly as shown.</p></div>
 <div class="step"><div class="n">3</div><h3>Open this book</h3><p>Each book has its own code. This code opens this story, in the app.</p></div>
 </div>"""
 
 
-def sticky_html(code, download):
+def sticky_html(code, download, brand=None):
+    brand = brand or BRAND
+    action = (f'<a class="btn" href="{esc(download)}" rel="sponsored nofollow noopener" '
+              f'target="_blank">Get the app</a>') if download else ""
     return f"""<div class="sticky"><div class="wrap">
-<div class="lbl"><span class="lbl-brand">{esc(BRAND)} · </span>code <b>{esc(code)}</b></div>
+<div class="lbl"><span class="lbl-brand">{esc(brand)} · </span>code <b>{esc(code)}</b></div>
 <button class="copy" data-copy="{esc(code)}">Copy</button>
-<a class="btn" href="{esc(download)}" rel="sponsored nofollow noopener" target="_blank">Get the app</a>
+{action}
 </div></div>"""
 
 
 def layout(title, desc, path, body, jsonld=None, code=None, download=None, noindex=False,
-           image=None, og_type="article"):
+           image=None, og_type="article", brand=None):
     canonical = SITE + path
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
     robots = '<meta name="robots" content="noindex">' if noindex else ""
     bing = ""
     if CFG.get("bing_site_verification"):
         bing = f'<meta name="msvalidate.01" content="{esc(CFG["bing_site_verification"])}">\n'
-    sticky = sticky_html(code, download) if code and download else ""
+    sticky = sticky_html(code, download, brand) if code else ""
     og_image = ""
     if image:
         og_image = (
@@ -325,6 +356,8 @@ def book_card(entry, eager=False):
     if st:
         blurb = st.get("hook") or st.get("subtitle") or ""
         meta_line = chapters_label(len(st["chapters"]))
+        if MULTI_PLATFORM:
+            meta_line = f'{meta_line} · {platform_brand(m)}'
         action = f'<a class="btn" href="{esc(book_path(m["slug"]))}">Read the opening</a>'
         cls = "book"
     else:
@@ -360,7 +393,7 @@ def index_page():
 <div class="kicker">{len(READY)} book{'' if len(READY) == 1 else 's'} · one code each</div>
 <h1>Read the opening. Continue in the app.</h1>
 <p class="sub">{esc(CFG.get('tagline',''))}</p>
-<p class="hook">Every book below is free to open here. To keep reading, install {esc(BRAND)} and search the code shown on that book's page. Each book has its own code, so the app opens exactly the one you picked — never a different story.</p>
+<p class="hook">Every book below is free to open here. To keep reading, install {esc(HOME_BRAND)} and search the code shown on that book's page. Each book has its own code, so the app opens exactly the one you picked — never a different story.</p>
 <div class="actions">
 {start_btn}
 <a class="btn ghost big" href="/about.html">How it works</a>
@@ -385,7 +418,7 @@ def index_page():
             for n, e in enumerate(READY, 1)
         ],
     }
-    desc = f"Read free opening chapters of {len(READY)} " + ("story" if len(READY) == 1 else "stories") + f", then continue in the {BRAND} app with that book's own code."
+    desc = f"Read free opening chapters of {len(READY)} " + ("story" if len(READY) == 1 else "stories") + f", then continue in {HOME_BRAND} with that book's own code."
     home_img = (SITE + cover_url(READY[0]["meta"])) if READY and cover_url(READY[0]["meta"]) else None
     return layout(f"{SITE_NAME} — Read the opening, continue in the app", desc, "/", body, jsonld,
                   image=home_img, og_type="website")
@@ -393,7 +426,11 @@ def index_page():
 
 def book_page(entry):
     m, st = entry["meta"], entry["story"]
-    code, download = m["code"], m["promo_url"]
+    code, download = m["code"], book_download(m)
+    brand = platform_brand(m)
+    has_link = bool(download)
+    keep_blurb = ("Download " + brand + ", open it, and search this book's code:") if has_link \
+        else ("The rest of this book is in the app. Search this book's code:")
     chs = st["chapters"]
     chapter_label = chapters_label(len(chs))
     parts = []
@@ -401,9 +438,9 @@ def book_page(entry):
         paras = "".join(f"<p>{esc(x)}</p>" for x in c["paragraphs"])
         cta = ""
         if idx == 0:
-            cta = code_card("Keep reading in the app", "Download " + BRAND + ", open it, and search this book's code:", code, download)
+            cta = code_card("Keep reading in the app", keep_blurb, code, download, brand)
         elif idx == len(chs) - 1:
-            cta = code_card("This is the end of the free opening", "The rest of the book is in the app. Search this code:", code, download)
+            cta = code_card("This is the end of the free opening", "The rest of the book is in the app. Search this code:", code, download, brand)
         parts.append(f"""
 <section class="chapter" id="{esc(c['id'])}"><div class="wrap prose">
 <h2>{esc(c['title'])}</h2>
@@ -435,6 +472,23 @@ def book_page(entry):
 <audio controls preload="none" src="{esc(au_src)}"></audio>
 <p class="audio-note">{esc(au.get('note') or 'A short spoken teaser for this book. The full story is in the app.')}</p>
 </div>""" if au_src else ""
+    if has_link:
+        head_action = (
+            f'<a class="btn" href="{esc(download)}" rel="sponsored nofollow noopener" '
+            f'target="_blank">Get the {esc(brand)} app</a>\n'
+        )
+        howto_open = f"Install {esc(brand)}, then search <b>{esc(code)}</b> inside the app."
+        note = ('Promotional story page. We may earn a commission when you install the app '
+                'through our link and use this code, at no extra cost to you. '
+                '<a href="/disclosure.html">Full disclosure</a>.')
+    else:
+        head_action = ""
+        howto_open = (f"Install {esc(brand)} on your phone, then search <b>{esc(code)}</b> "
+                      "inside the app. This platform has no web landing page, so the code is "
+                      "the only thing you need.")
+        note = ('Promotional story page. This book is hosted on a platform that credits readers '
+                'by the code entered inside the app, so there is no affiliate link for it here. '
+                '<a href="/disclosure.html">Full disclosure</a>.')
     body = f"""
 <section class="article-head"><div class="wrap"><div class="head-grid">
 {cover_html}
@@ -444,8 +498,7 @@ def book_page(entry):
 <p style="color:var(--muted);max-width:700px;margin:0 0 14px">{esc(st.get('subtitle',''))}</p>
 <div class="meta"><span>{chapter_label}</span><span>Code: {esc(code)}</span><span>Updated {TODAY}</span></div>
 <div class="actions" style="margin-top:18px">
-<a class="btn" href="{esc(download)}" rel="sponsored nofollow noopener" target="_blank">Get the {esc(BRAND)} app</a>
-<button class="pill copy" data-copy="{esc(code)}" title="Copy this book's code">Code {esc(code)} · tap to copy</button>
+{head_action}<button class="pill copy" data-copy="{esc(code)}" title="Copy this book's code">Code {esc(code)} · tap to copy</button>
 </div>
 {audio_html}
 </div>
@@ -454,10 +507,10 @@ def book_page(entry):
 {also_block}
 <section class="section"><div class="wrap prose">
 <h2>How to keep reading</h2>
-<p>This page ends where the app begins. Install {esc(BRAND)}, then search <b>{esc(code)}</b> inside the app. This code is tied to this book only — it is how the app knows which story to open for you.</p>
-{steps_html(code)}
+<p>This page ends where the app begins. {howto_open} This code is tied to this book only — it is how the app knows which story to open for you.</p>
+{steps_html(code, brand, has_link)}
 <div>{tags}</div>
-<div class="note">Promotional story page. We may earn a commission when you install the app through our link and use this code, at no extra cost to you. <a href="/disclosure.html">Full disclosure</a>.</div>
+<div class="note">{note}</div>
 </div></section>
 """
     jsonld = {
@@ -474,7 +527,7 @@ def book_page(entry):
     }
     desc = clip(st.get("hook") or st.get("subtitle") or m["title"], 155)
     return layout(f"{m['title']} — Read the Opening", desc, book_path(m["slug"]), body, jsonld,
-                  code, download, image=(SITE + cu) if cu else None)
+                  code, download, image=(SITE + cu) if cu else None, brand=brand)
 
 
 def read_redirect():
@@ -532,15 +585,16 @@ def main():
         "We do not sell personal data, we do not run pop-up ads, and we do not publish fake ratings or invented reviews.",
         "Every page that contains an affiliate link says so, in plain language.",
     ]
+    shelf_brands = " and ".join(sorted({platform_brand(e["meta"]) for e in SHELF})) or BRAND
     disclosure = [
-        f"This page is promotional. If you install {BRAND} through our link and enter the code shown on a book page, we may earn a commission. The price you pay is the same.",
+        f"This site is promotional. For books hosted on {shelf_brands}, if you install the app and enter the code shown on a book page, we may earn a commission. The price you pay is the same. Some book pages carry no link at all, because that platform credits readers only by the code entered inside the app.",
         "Each code is ours and is tied to one book. It is how the platform attributes a new reader to that book. If you install the app without entering the code, we are not credited.",
         "We only promote apps we have opened ourselves. A commission never changes what we publish about a story.",
     ]
     privacy = [
         "We do not ask for an account, an email address or a phone number to read these pages.",
         "These pages set no advertising cookies and we do not track individual readers. We do not sell or share personal data.",
-        f"When you tap through to {BRAND}, that platform's own privacy policy applies to everything you do inside the app.",
+        "When you install or open an app linked from this site, that platform's own privacy policy applies to everything you do inside the app.",
     ]
 
     covers = BASE / "assets" / "covers"

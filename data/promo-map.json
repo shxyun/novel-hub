@@ -1176,6 +1176,24 @@
       "genre": "",
       "genre_guess": "Family Drama",
       "notes": ""
+    },
+    {
+      "index": 75,
+      "title": "The Serpent King’s Heartscale",
+      "title_zh": "",
+      "slug": "the-serpent-kings-heartscale",
+      "platform": "novelmaster",
+      "content_id": "",
+      "platform_book_id": "7027153573",
+      "promo_url": "",
+      "code": "626403",
+      "apply_status": "applied",
+      "apply_date": "2026-12-25",
+      "genre": "",
+      "genre_guess": "Fantasy Romance",
+      "cover": "assets/covers/the-serpent-kings-heartscale.jpg",
+      "cover_source": "2026-12-25 反查：用书名与 id 在 Novel Master 检索接口（POST https://api.novel-master.com/novel/search，参数 q）命中本书，返回 id 7027153573、标题 The Serpent King’s Heartscale，封面 https://img.novel-master.com/img/view/id/86074；原图直存未转码。该图实际为 JPEG 1080×1480（268435 字节，md5 7118b50994da14f72afe9c049b6bbe96），不是 2:3，也不满足 COLLAB 9.4 的 600×900，是否转码待定。",
+      "notes": "平台归属已由用户确认（2026-12-25）为 Novel Master；未选 moto novel，因其需 Facebook/TikTok 投放。反查结果：Novel Master（novel-master.com）确有同名书，id 与用户给的 7027153573 一致，内容侧按 Novel Master 记；但该平台没有可用的公开书详情页路由（h5.novel-master.com 已改作 Sungai 工作台，/book/<id> 等路径均 404），检索接口只返回首章正文片段、也没有中文书名字段，故简介与中文名均未取得，按 COLLAB 第 8 节「不搬运第三方原文」未抄录正文。用户明确没有推广链接，promo_url 留空；该平台归因方式为 App 内输入口令。用户提供时间 2026-12-25 12:38:54。"
     }
   ],
   "first_batch_note": {
