@@ -51,12 +51,12 @@
 - 不在任何文件写手机号、账号 ID、个人联系方式。
 - 不写收益承诺、不写虚构评分、不搬运第三方原文。
 
-**分类口径（`genre` / `genre_label`，2026-12-26 修订，取代此前「只认后台原文、取不到就长期留空」的旧口径与第 7 节 2026-12-24 同名条目）**
+**分类口径（`genre` / `genre_label`，2026-12-26 定稿，取代此前「官方优先、取不到再自判」的表述与第 7 节相关条目）**
 
-- `genre` 正式分类**优先取平台官方原文**：官网（`www.goodnovel.com` 等）正式书页的分类字段，或推广页 bookinfo 的 `labelNames` / `typeTwoName` 等。官方原文照抄，不翻译、不改写。
-- 官网与后台都取不到时，**由 Trae 按平台 `introduce` + 已写好的 story 正文题材判**一个英文分类（尽量贴近平台 taxonomy，如 `Mafia Romance` / `Marriage Drama` / `Vampire Romance` / `Family Drama`），须与已有 `genre_guess` 不矛盾。
-- 无论哪种来源，都必须在 `promo-map.json` 的 `notes` 标注 `genre_source: platform`（官方原文）或 `genre_source: self-judged`（附题材要点依据）；**自判不得包装成平台官方**，`genre` 为空不再视为终态。
-- `genre_guess` 保留为写作参考，不进页面、不对外呈现；页面展示的类型仍取 story JSON 的 `genre_label`，由 Trae 侧按题材判定，这条保持不变。
+- **平台侧不存在分类字段**：推广页 bookinfo 的 `labelNames` / `typeTwoName` 均为 `null`，推广后台没有分类栏，官网正式书页 `www.goodnovel.com/book/<platform_book_id>` 返回 `403`（Akamai 反爬）。三处都没有可取原文，不必再去后台或官网找分类。
+- 因此 `genre` **由 Trae 按平台 `introduce` + 已写好的 story 正文题材判定**一个英文分类（尽量贴近平台 taxonomy，如 `Mafia Romance` / `Marriage Drama` / `Vampire Romance` / `Family Drama`），须与已有 `genre_guess` 不矛盾；同时在 `promo-map.json` 的 `notes` 标注 `genre_source: self-judged`（附题材要点依据），**自判不得包装成平台官方**，`genre_source` 不再出现 `platform`。
+- 这是**常态化终态口径**：`genre` 一律按上一条自判回填，不再列为待办遗留项，不再派人去平台后台或官网找分类；任何人（含 Marvis）不得因此再次发起分类取数。
+- `genre_guess` **仅作写作参考**，不进页面、不对外呈现；页面展示的类型仍取 story JSON 的 `genre_label`，由 Trae 侧按题材判定，这条保持不变。
 
 ## 4. 提交约定
 
@@ -189,7 +189,8 @@
   - **已知缺口（口径已按第 3 节 2026-12-26 修订版更新）**：10 本的 `genre` 已于 2026-12-26 回填，来源全部为 `genre_source: self-judged`——官网 `www.goodnovel.com/book/<platform_book_id>` 一次尝试即 403（Akamai 反爬）、推广页 `labelNames` / `typeTwoName` 仍为 null，故按 `introduce` + 正文题材自判，各条 `notes` 已标来源与题材要点，**不是平台官方分类**；页面类型仍取 story JSON 的 `genre_label`，不取 `genre_guess`；`title_zh` 中第 15、19、30、49 条为按英文书名自拟或按语义修正，平台 `bookNameZh` 原值均已在各条 `notes` 记录。`content_id` 与 `title_zh` 本批 10/10 均有值，无空缺。
   / 待 Marvis 构建并推送
 - 2026-12-26 / Trae / **口径补充（已写入第 3 节「分类口径」）：`genre` 正式分类长期留空，不再作为待办遗留项**。第二批 10 本（index 60、15、22、19、39、30、49、28、29、4）的 bookinfo `labelNames` / `typeTwoName` 均返回 null，页面上没有正式分类可取，用户已确认平台后台无其它分类数据。故 `genre` 只认平台后台原文，拿不到就保持空串、长期留空，不作为待办遗留项；任何人（含 Marvis）不得自行编造或回填 `genre`、不得用 `genre_guess` 冒充正式分类；页面展示的类型仍取 story JSON 的 `genre_label`（Trae 侧按题材判定），保持不变 / 已记录，无需回执（仅改本文件，未动 promo-map、story 文件、模板与构建脚本，未跑 `build.py`、未提交、未推送）。**本条口径已被下方 2026-12-26「分类口径变更」条取代，仅作历史记录。**
-- 2026-12-26 / Trae / **分类口径变更（用户新决定，覆盖第 3 节旧口径与本批 10 本的「长期留空」表述）**：用户先称平台无其它数据，随后明确「这就是小说题材分类，自行决定即可」，授权自判但要求优先试官网。新口径：`genre` 优先取平台官方（官网正式书页或后台原文），取不到时由 Trae 按 `introduce` + 正文题材自判，两者都须在 `notes` 标 `genre_source: platform` 或 `genre_source: self-judged`（自判附依据），自判不得包装成平台官方；`genre_guess` 保留为写作参考，页面仍取 `genre_label`。已写入第 3 节「分类口径」。**官网尝试（仅一次克制尝试）**：`GET https://www.goodnovel.com/book/31001977976`（第 60 条书号，带常规桌面 UA）返回 `HTTP 403 Access Denied`（Akamai 边缘拦截），属反爬墙，按约定停止、未逐本硬试、未绕验证，故 10 本均未取得官网分类字段，全部按 `genre_source: self-judged` 回填。**回填结果**：60 Domestic Drama、15 Domestic Drama、22 Friendship Drama、19 Marriage Drama、39 Emotional Drama、30 Mafia Romance、49 Marriage Drama、28 Vampire Drama、29 Family Drama、4 Mafia Drama；均为英文分类名，与各自 story JSON 的 `genre_label`、promo-map 的 `genre_guess` 不矛盾，各条 `notes` 已写明题材要点。仅改 `data/promo-map.json`（这 10 条的 `genre` 与 `notes`，另把 `schema.field_legend.genre` 一行改为新口径说明；其余 65 条与 index 顺序未动）与本文件（第 3 节 54–59 行、第 189 行、本节本条），未动 story 文件、封面、模板、构建脚本，未跑 `build.py`、未提交、未推送 / 已完成
+- 2026-12-26 / Trae / **分类口径变更（用户新决定，覆盖第 3 节旧口径与本批 10 本的「长期留空」表述）**：用户先称平台无其它数据，随后明确「这就是小说题材分类，自行决定即可」，授权自判但要求优先试官网。新口径：`genre` 优先取平台官方（官网正式书页或后台原文），取不到时由 Trae 按 `introduce` + 正文题材自判，两者都须在 `notes` 标 `genre_source: platform` 或 `genre_source: self-judged`（自判附依据），自判不得包装成平台官方；`genre_guess` 保留为写作参考，页面仍取 `genre_label`。已写入第 3 节「分类口径」。**官网尝试（仅一次克制尝试）**：`GET https://www.goodnovel.com/book/31001977976`（第 60 条书号，带常规桌面 UA）返回 `HTTP 403 Access Denied`（Akamai 边缘拦截），属反爬墙，按约定停止、未逐本硬试、未绕验证，故 10 本均未取得官网分类字段，全部按 `genre_source: self-judged` 回填。**回填结果**：60 Domestic Drama、15 Domestic Drama、22 Friendship Drama、19 Marriage Drama、39 Emotional Drama、30 Mafia Romance、49 Marriage Drama、28 Vampire Drama、29 Family Drama、4 Mafia Drama；均为英文分类名，与各自 story JSON 的 `genre_label`、promo-map 的 `genre_guess` 不矛盾，各条 `notes` 已写明题材要点。仅改 `data/promo-map.json`（这 10 条的 `genre` 与 `notes`，另把 `schema.field_legend.genre` 一行改为新口径说明；其余 65 条与 index 顺序未动）与本文件（第 3 节 54–59 行、第 189 行、本节本条），未动 story 文件、封面、模板、构建脚本，未跑 `build.py`、未提交、未推送 / 已完成。**本条「官方优先、取不到再自判」口径已被下方 2026-12-26「分类口径收紧（定稿）」条取代，仅作历史记录。**
+- 2026-12-26 / Trae / **分类口径收紧（定稿，取代上方「分类口径变更」条的「官方优先」表述与本批 10 本相关提法）**：用户确认平台侧（任推邦 / 推广后台）就是一个文字集合、没有分类字段，且官网正式书页 `403` 反爬取不到，故「优先平台官方、取不到再自判」会让人反复去后台或官网找分类、白跑一趟，该表述已从第 3 节删除。定稿：`genre` 由 Trae 按 `introduce` + 正文题材判定，并在 `notes` 标 `genre_source: self-judged`（附题材要点依据），自判不得包装成平台官方；这是**常态化终态口径**，不再列为待办、不再派人去平台后台或官网找分类；`genre_guess` 仅作写作参考，页面类型仍取 `genre_label`。仅改本文件（第 3 节 54–59 行、本节上方一条加「已被取代」标注、本节本条），未动 `data/promo-map.json`、story 文件、封面、模板、构建脚本，未跑 `build.py`、未提交、未推送 / 已完成
 
 ## 8. 项目口径（来自推广后台，已脱敏；Trae 必须遵守）
 
@@ -361,3 +362,11 @@ sitemap 只收：`/`、三个说明页、以及**有正文**的 `/book/<slug>/`�
 - 待用户点头后推 `main`，推完回报：新增书页 10 / sitemap 35 条 / 口令逐页一致。
 
 分类口径补充已读到：第二批 10 本 `genre` 长期留空即终态，不编造、不回溯。
+
+### 12.1 上线完成（2026-12-26 18:32）
+
+- 推送：`33c1375..da8ff1a` → `main`，Actions 部署约 1 分钟内完成。
+- 线上复核（`https://novel.shenlijun.cn`）：sitemap **35 条**（含 31 条 `/book/`），新 10 本 `/book/<slug>/` **全部 200**；`she-calls-herself-a-lie-detector` 首测瞬时超时，重试即 200，非缺页。
+- 首页书卡 31 条与 sitemap 一致；新书页标题、章节块正常渲染。
+- 结论：第二批 10 本**已上线**，Trae 可做只读线上复核。
+- 注：`COLLAB.md` 中分类口径第三版（`genre` 自判为常态化终态）已随 63d9f4b 一并提交；本条及文档同步仅本地 commit，**不再 push**，避免为纯文档改动触发无意义重建。
