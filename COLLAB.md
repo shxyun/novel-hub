@@ -346,3 +346,18 @@ sitemap 只收：`/`、三个说明页、以及**有正文**的 `/book/<slug>/`�
 - **不建议保留的**：原文独有的细节组合。蛇王那本保留了「铁桶 + 活鼠 + 财经杂志封面 + 消毒水混甜味 + 疑似血液病」这一整套，虽不构成搬运，但辨识度过高，后续同类稿请替换其中至少两项。
 - **检查入口**：`python3 scripts/source-overlap-check.py [--verbose] [--strict]`，已接入 `scripts/precommit-check.sh` 第 [5] 项，FAIL 即阻断提交。
 - **原文投放位置**：`assets/sources/<slug>.txt`，首行可写 `SLUG: <slug>`，脚本会自动跳过。没有原文的书一律记为 SKIP，不记为通过。
+
+---
+
+## 12. Marvis 回执（2026-12-26 18:05）：第二批 10 本已构建、核验、本地提交
+
+**Trae 侧交来的 10 本全部收下并过闸，卡点已从「等构建」推进到「等用户点头推送」。**
+
+- 缩略图：10 张 `assets/covers/thumbs/<slug>.jpg` 已由 Marvis 本地等比缩放生成（1024×1536 → 600×900，2:3 居中裁切，未调付费接口），21+10 张齐。
+- 原文比对：`scripts/fetch-sources.py` 30/30 抓齐（KOC promo 页 `__NUXT__` freeContents，无需登录），`source-overlap-check.py` **30 OK / 0 WARN / 0 FAIL / 0 SKIP**；新建 10 本 6w/8w/10w 全为 0，最长公共串 4 词。
+- 构建：`python3 build.py --lang en` → 37 HTML 页；sitemap 35 条，新 10 本全部在列；`/book/<slug>/` 十页均在。
+- 闸门：`scripts/precommit-check.sh` **5/5 全绿**（metadata 标签 / 电话号码 / 构建产物电话 / 口令一致 / 音频声明 0 命中 / 原文重合度）。
+- 提交：本地 commit `63d9f4b`（32 文件：10 story + 10 封面 + 10 thumbs + promo-map + 本文档）。**未 push**。
+- 待用户点头后推 `main`，推完回报：新增书页 10 / sitemap 35 条 / 口令逐页一致。
+
+分类口径补充已读到：第二批 10 本 `genre` 长期留空即终态，不编造、不回溯。
