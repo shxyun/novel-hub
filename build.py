@@ -388,23 +388,36 @@ def index_page():
         start_btn = f'<a class="btn big" href="{esc(book_path(first["slug"]))}">Start with {esc(first["title"][:34])}</a>'
     else:
         start_btn = '<a class="btn big" href="/about.html">How it works</a>'
+    if READY:
+        kicker = f"{len(READY)} book{'' if len(READY) == 1 else 's'} · one code each"
+        hero_h1 = "Read the opening. Continue in the app."
+        hook = (f"Every book below is free to open here. To keep reading, install {esc(HOME_BRAND)} "
+                "and search the code shown on that book's page. Each book has its own code, so the app "
+                "opens exactly the one you picked — never a different story.")
+        shelf_block = f"""
+<section class="section"><div class="wrap">
+<h2>Available now</h2>
+<p class="sub">Free opening chapters. A different code unlocks each book in the app.</p>
+<div class="books">{ready_cards}</div>
+</div></section>"""
+    else:
+        kicker = "New titles in preparation"
+        hero_h1 = "A new shelf is being written."
+        hook = ("The earlier titles have been withdrawn from the platform. New original stories are "
+                "in preparation and will appear here as they are finished.")
+        shelf_block = ""
     body = f"""
 <section class="hero"><div class="wrap">
-<div class="kicker">{len(READY)} book{'' if len(READY) == 1 else 's'} · one code each</div>
-<h1>Read the opening. Continue in the app.</h1>
+<div class="kicker">{kicker}</div>
+<h1>{hero_h1}</h1>
 <p class="sub">{esc(CFG.get('tagline',''))}</p>
-<p class="hook">Every book below is free to open here. To keep reading, install {esc(HOME_BRAND)} and search the code shown on that book's page. Each book has its own code, so the app opens exactly the one you picked — never a different story.</p>
+<p class="hook">{hook}</p>
 <div class="actions">
 {start_btn}
 <a class="btn ghost big" href="/about.html">How it works</a>
 </div>
 </div></section>
-
-<section class="section"><div class="wrap">
-<h2>Available now</h2>
-<p class="sub">Free opening chapters. A different code unlocks each book in the app.</p>
-<div class="books">{ready_cards}</div>
-</div></section>
+{shelf_block}
 {soon_block}
 """
     jsonld = {
@@ -418,9 +431,16 @@ def index_page():
             for n, e in enumerate(READY, 1)
         ],
     }
-    desc = f"Read free opening chapters of {len(READY)} " + ("story" if len(READY) == 1 else "stories") + f", then continue in {HOME_BRAND} with that book's own code."
+    if READY:
+        desc = (f"Read free opening chapters of {len(READY)} "
+                + ("story" if len(READY) == 1 else "stories")
+                + f", then continue in {HOME_BRAND} with that book's own code.")
+        page_title = f"{SITE_NAME} — Read the opening, continue in the app"
+    else:
+        desc = f"{SITE_NAME}: new original serial fiction is in preparation. The earlier titles have been withdrawn."
+        page_title = f"{SITE_NAME} — New titles in preparation"
     home_img = (SITE + cover_url(READY[0]["meta"])) if READY and cover_url(READY[0]["meta"]) else None
-    return layout(f"{SITE_NAME} — Read the opening, continue in the app", desc, "/", body, jsonld,
+    return layout(page_title, desc, "/", body, jsonld,
                   image=home_img, og_type="website")
 
 
@@ -579,18 +599,31 @@ def main():
                 child.rmdir()
     OUT.mkdir(parents=True, exist_ok=True)
 
-    about = [
-        f"{SITE_NAME} is a reading shelf for full-length serial fiction. For each book we publish the opening chapters here, free, then point readers to the app that hosts the complete book.",
-        "Every book has its own code. The code is what tells the app which story to open, so a reader who picks one book never lands inside another.",
-        "We do not sell personal data, we do not run pop-up ads, and we do not publish fake ratings or invented reviews.",
-        "Every page that contains an affiliate link says so, in plain language.",
-    ]
-    shelf_brands = " and ".join(sorted({platform_brand(e["meta"]) for e in SHELF})) or BRAND
-    disclosure = [
-        f"This site is promotional. For books hosted on {shelf_brands}, if you install the app and enter the code shown on a book page, we may earn a commission. The price you pay is the same. Some book pages carry no link at all, because that platform credits readers only by the code entered inside the app.",
-        "Each code is ours and is tied to one book. It is how the platform attributes a new reader to that book. If you install the app without entering the code, we are not credited.",
-        "We only promote apps we have opened ourselves. A commission never changes what we publish about a story.",
-    ]
+    if READY:
+        about = [
+            f"{SITE_NAME} is a reading shelf for full-length serial fiction. For each book we publish the opening chapters here, free, then point readers to the app that hosts the complete book.",
+            "Every book has its own code. The code is what tells the app which story to open, so a reader who picks one book never lands inside another.",
+            "We do not sell personal data, we do not run pop-up ads, and we do not publish fake ratings or invented reviews.",
+            "Every page that contains an affiliate link says so, in plain language.",
+        ]
+        shelf_brands = " and ".join(sorted({platform_brand(e["meta"]) for e in SHELF})) or BRAND
+        disclosure = [
+            f"This site is promotional. For books hosted on {shelf_brands}, if you install the app and enter the code shown on a book page, we may earn a commission. The price you pay is the same. Some book pages carry no link at all, because that platform credits readers only by the code entered inside the app.",
+            "Each code is ours and is tied to one book. It is how the platform attributes a new reader to that book. If you install the app without entering the code, we are not credited.",
+            "We only promote apps we have opened ourselves. A commission never changes what we publish about a story.",
+        ]
+    else:
+        about = [
+            f"{SITE_NAME} publishes original serial fiction. We are building a new shelf of stories written for this site.",
+            "Stories will be published here in full, chapter by chapter, and read in the browser. No app install is required to finish a book.",
+            "We do not sell personal data, we do not run pop-up ads, and we do not publish fake ratings or invented reviews.",
+            "If a page ever contains an affiliate link, it says so in plain language.",
+        ]
+        disclosure = [
+            "This site currently carries no affiliate links. The earlier promotional titles have been withdrawn from the platform and removed from this site.",
+            "If affiliate links are added in future, every page that contains one will say so in plain language, next to the link.",
+            "A commission would never change what we publish about a story.",
+        ]
     privacy = [
         "We do not ask for an account, an email address or a phone number to read these pages.",
         "These pages set no advertising cookies and we do not track individual readers. We do not sell or share personal data.",

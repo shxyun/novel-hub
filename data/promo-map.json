@@ -4,7 +4,14 @@
     "platform": "goodnovel",
     "source": "/home/debian/Downloads/goodnovel-74-titles.txt（74 本，按视频出现顺序）",
     "purpose": "Goodnovel 74 本书目的唯一数据源：书名、slug、平台、推广链接、申请状态。",
-    "table_columns": ["content_id", "code", "title", "promo_url", "apply_status", "apply_date"],
+    "table_columns": [
+      "content_id",
+      "code",
+      "title",
+      "promo_url",
+      "apply_status",
+      "apply_date"
+    ],
     "table_columns_note": "对外表格以这 6 列为准：内容ID / 口令码 / 小说名 / 邀请链接 / 申请状态 / 申请日期。其余字段为内部辅助，不展示。",
     "field_legend": {
       "index": "视频出现顺序号，1-74，固定不改",
@@ -47,13 +54,15 @@
       "platform_book_id": "31001812769",
       "promo_url": "https://www.goodnovelzone.com/goodnovel/koc?cd=GNKOC00001&code=G76640&pc=1&type=KOC",
       "code": "G76640",
-      "apply_status": "applied",
+      "apply_status": "removed",
       "apply_date": "2026-12-24",
       "genre": "",
       "genre_guess": "Family Drama",
       "cover": "assets/covers/i-was-never-their-first-choice.jpg",
       "cover_source": "2026-12-24 抓取 KOC 推广页（promo_url，goodnovelzone.com）内嵌 window.__NUXT__ 的 data.bookinfo：platform_book_id 取 bookId，cover 取 bookCover（https://x.getokm.com/aicover/31001812769/cover_d3_1790671136093.png）原图直存；bookinfo.bookNameZh 返回空串，故 title_zh 留空；bookinfo.language 为 ENGLISH。封面原始图实为 JPEG（1024×1536，357958 字节，md5 54df21ae2c129e9f1ae16f7a93d9901），未做任何转码或重采样。",
-      "notes": "2026-12-24 首次抓取：平台 bookinfo 未返回中文书名（bookNameZh 为空串），title_zh 留空待后台核对。"
+      "notes": "2026-12-24 首次抓取：平台 bookinfo 未返回中文书名（bookNameZh 为空串），title_zh 留空待后台核对。",
+      "removed_date": "2026-12-31",
+      "removed_reason": "platform delisted (Goodnovel backend)"
     },
     {
       "index": 2,
@@ -80,13 +89,15 @@
       "platform_book_id": "31001865174",
       "promo_url": "https://www.goodnovelclub.com/goodnovel/koc?cd=GNKOC00001&code=G48347&pc=1&type=KOC",
       "code": "G48347",
-      "apply_status": "applied",
+      "apply_status": "removed",
       "apply_date": "2026-12-24",
       "genre": "",
       "genre_guess": "Family Drama",
       "cover": "assets/covers/kicking-me-out-cost-them-everything.jpg",
       "cover_source": "2026-12-24 抓取 KOC 推广页（promo_url，goodnovelclub.com）内嵌 window.__NUXT__ 的 data.bookinfo：platform_book_id 取 bookId，title_zh 取 bookNameZh，cover 取 bookCover（https://x.getokm.com/aicover/31001865174/cover_d1_1794392499128.png）原图直存；bookinfo.language 为 ENGLISH。封面原始图实为 JPEG（1024×1536，371448 字节，md5 add0f63721cced1465809764908b45de），未做任何转码或重采样。",
-      "notes": ""
+      "notes": "",
+      "removed_date": "2026-12-31",
+      "removed_reason": "platform delisted (Goodnovel backend)"
     },
     {
       "index": 4,
@@ -98,13 +109,15 @@
       "platform_book_id": "31001943786",
       "promo_url": "https://www.goodnovelclub.com/goodnovel/koc?cd=GNKOC00001&code=G94362&pc=1&type=KOC",
       "code": "G94362",
-      "apply_status": "applied",
+      "apply_status": "removed",
       "apply_date": "2026-12-26",
       "genre": "Mafia Drama",
       "genre_guess": "Mafia Drama",
       "cover": "assets/covers/dead-at-twenty-four.jpg",
       "cover_source": "2026-12-26 16:51（北京时间）抓取 KOC 推广页（GET https://www.goodnovelclub.com/goodnovel/koc?cd=GNKOC00001&code=G94362&pc=1&type=KOC）内嵌 window.__NUXT__.data[0].bookinfo（17 个字段）：platform_book_id 取 bookId，title_zh 取 bookNameZh，cover 取 bookCover（https://x.getokm.com/aicover/31001943786/cover_d1_1795497241758.png）；并用 POST https://www.goodnovelclub.com/creek/chapter/freeBookContent（body {\"code\":\"G94362\",\"plineCode\":1}，status=0，message=success）核对同一组字段。封面原图直存，未转码、未裁剪、未生成 thumbs；实际格式 JPEG（不是 CDN 文件名与 Content-Type 所报的 PNG），1024×1536、精确 2:3、383716 字节、md5 945637921a164591985b4fffc20b3934。",
-      "notes": "2026-12-26 已申请并回填。content_id 为用户提供的平台加密内容ID `5wUsA3SMB3/1t9GdAC1IKQ==`（与数字书号 31001943786 分开记，不混用；免费章节接口不返回该字段）。promo_url 为用户提供的邀请链接原文（照录，未改域名、未追加子渠道参数）。title 与平台 bookName `Dead At Twenty-Four` 逐字一致，清单原写法也相同，无大小写或标点差异需另记；slug 未变。title_zh 取平台 bookNameZh 原值「生日当天，我死在了养妹的脱敏训练里」，与英文书名同指一事（二十四岁生日当天死于养妹安排的那场「治疗」），故未自拟。bookinfo 的 labelNames / typeTwoName / rank / showStatus / exclusiveType 均为 null，novelType 为 TRANSLATION、novelSubType 为 0、language 为 ENGLISH，genre 原留空，本次按新口径自判回填；genre_guess 由 Suspense 更正为 Mafia Drama（黑道家族 + 死后灵魂视角，不是悬疑推理）。freeContents 共 4 章（Chapter 1–4，分别 4652 / 4645 / 4047 / 5975 字符）并随页返回 introduce（1851 字符），具备正文入口；原文未写入仓库。封面按第 124 行约束原图直存：1024×1536 精确 2:3，383716 字节，md5 945637921a164591985b4fffc20b3934。正文另存 data/story.dead-at-twenty-four.en.json（1 章 43 段 1199 词，hook 210 词，与 introduce + 4 章免费正文做 5/6/7/8 词窗口比对命中 0/0/0/0）。【2026-12-26 分类回填】genre_source: self-judged（官网正式书页 403 反爬未取到、推广页 labelNames/typeTwoName 为 null）。依据平台 introduce 与本文正文题材自判 genre = \"Mafia Drama\"：黑道家族 + 死后灵魂视角，不是悬疑推理；与 story JSON 的 genre_label、genre_guess 均不矛盾，非平台官方分类。"
+      "notes": "2026-12-26 已申请并回填。content_id 为用户提供的平台加密内容ID `5wUsA3SMB3/1t9GdAC1IKQ==`（与数字书号 31001943786 分开记，不混用；免费章节接口不返回该字段）。promo_url 为用户提供的邀请链接原文（照录，未改域名、未追加子渠道参数）。title 与平台 bookName `Dead At Twenty-Four` 逐字一致，清单原写法也相同，无大小写或标点差异需另记；slug 未变。title_zh 取平台 bookNameZh 原值「生日当天，我死在了养妹的脱敏训练里」，与英文书名同指一事（二十四岁生日当天死于养妹安排的那场「治疗」），故未自拟。bookinfo 的 labelNames / typeTwoName / rank / showStatus / exclusiveType 均为 null，novelType 为 TRANSLATION、novelSubType 为 0、language 为 ENGLISH，genre 原留空，本次按新口径自判回填；genre_guess 由 Suspense 更正为 Mafia Drama（黑道家族 + 死后灵魂视角，不是悬疑推理）。freeContents 共 4 章（Chapter 1–4，分别 4652 / 4645 / 4047 / 5975 字符）并随页返回 introduce（1851 字符），具备正文入口；原文未写入仓库。封面按第 124 行约束原图直存：1024×1536 精确 2:3，383716 字节，md5 945637921a164591985b4fffc20b3934。正文另存 data/story.dead-at-twenty-four.en.json（1 章 43 段 1199 词，hook 210 词，与 introduce + 4 章免费正文做 5/6/7/8 词窗口比对命中 0/0/0/0）。【2026-12-26 分类回填】genre_source: self-judged（官网正式书页 403 反爬未取到、推广页 labelNames/typeTwoName 为 null）。依据平台 introduce 与本文正文题材自判 genre = \"Mafia Drama\"：黑道家族 + 死后灵魂视角，不是悬疑推理；与 story JSON 的 genre_label、genre_guess 均不矛盾，非平台官方分类。",
+      "removed_date": "2026-12-31",
+      "removed_reason": "platform delisted (Goodnovel backend)"
     },
     {
       "index": 5,
@@ -116,13 +129,15 @@
       "platform_book_id": "31001945697",
       "promo_url": "https://www.goodnovelclub.com/goodnovel/koc?cd=GNKOC00001&code=F74201&pc=1&type=KOC",
       "code": "F74201",
-      "apply_status": "applied",
+      "apply_status": "removed",
       "apply_date": "2026-12-25",
       "genre": "",
       "genre_guess": "Mafia Romance",
       "cover": "assets/covers/the-underbosss-deadliest-mistake.jpg",
       "cover_source": "2026-12-25 抓取 KOC 推广页（promo_url，goodnovelclub.com）内嵌 window.__NUXT__.data[0].bookinfo：platform_book_id 取 bookId，cover 取 bookCover（https://x.getokm.com/aicover/31001945697/cover_d1_1794557226705.png）原图直存，未转码、未裁剪、未生成 thumbs；bookinfo.language 为 ENGLISH、novelType 为 TRANSLATION。封面原始图实为 JPEG（1024×1536，精确 2:3，365903 字节，md5 cc2422eb1042a509354f5be86f3ccd3a），CDN 地址虽以 .png 结尾，真实格式为 JPEG，故按真实格式存为 .jpg。",
-      "notes": "2026-12-25 回填：bookinfo.bookName 为 The Underboss’s Deadliest Mistake（弯撇号 ’），清单原记直撇号 The Underboss's Deadliest Mistake，仅撇号写法不同，已按平台正式标题改写；slug 不含撇号，未变。bookinfo.bookNameZh 返回空串，title_zh 留空待后台核对。bookinfo 未返回加密内容ID，content_id 留空；platform_book_id 是数字书号 31001945697，两者不混用。封面 1024×1536 为精确 2:3，可直接由 Marvis 出 600×900 thumbs（本侧未生成）。"
+      "notes": "2026-12-25 回填：bookinfo.bookName 为 The Underboss’s Deadliest Mistake（弯撇号 ’），清单原记直撇号 The Underboss's Deadliest Mistake，仅撇号写法不同，已按平台正式标题改写；slug 不含撇号，未变。bookinfo.bookNameZh 返回空串，title_zh 留空待后台核对。bookinfo 未返回加密内容ID，content_id 留空；platform_book_id 是数字书号 31001945697，两者不混用。封面 1024×1536 为精确 2:3，可直接由 Marvis 出 600×900 thumbs（本侧未生成）。",
+      "removed_date": "2026-12-31",
+      "removed_reason": "platform delisted (Goodnovel backend)"
     },
     {
       "index": 6,
@@ -149,13 +164,15 @@
       "platform_book_id": "31001963938",
       "promo_url": "https://www.goodnovelclub.com/goodnovel/koc?cd=GNKOC00001&code=F86063&pc=1&type=KOC",
       "code": "F86063",
-      "apply_status": "applied",
+      "apply_status": "removed",
       "apply_date": "2026-12-25",
       "genre": "",
       "genre_guess": "Suspense",
       "cover": "assets/covers/trapped-behind-the-door.jpg",
       "cover_source": "2026-12-25 抓取 KOC 推广页（promo_url，goodnovelclub.com）内嵌 window.__NUXT__ 的 data[0].bookinfo：platform_book_id 取 bookId，title_zh 取 bookNameZh，cover 取 bookCover（https://x.getokm.com/aicover/31001963938/cover_d1_1797585952814.png）原图直存；bookinfo.language 为 ENGLISH。封面原始图实为 JPEG（1024×1536，精确 2:3，370746 字节，md5 01c85af0ff7a642a822f3d2308c0f491），未转码、未裁剪、未生成 thumbs。",
-      "notes": "2026-12-25 抓取时 bookinfo 返回 bookId / bookName / bookNameZh / bookCover / language=ENGLISH / ctime 2026-11-17 / utime 2026-12-25，并含 introduce 与 freeContents（5 章免费正文）。该页面未返回加密 content_id，故 content_id 留空，不编造。该书正文已按二创口径另存 data/story.trapped-behind-the-door.en.json（1 章，1190 词，与平台原文 5/6/7/8 词窗口零重合）。"
+      "notes": "2026-12-25 抓取时 bookinfo 返回 bookId / bookName / bookNameZh / bookCover / language=ENGLISH / ctime 2026-11-17 / utime 2026-12-25，并含 introduce 与 freeContents（5 章免费正文）。该页面未返回加密 content_id，故 content_id 留空，不编造。该书正文已按二创口径另存 data/story.trapped-behind-the-door.en.json（1 章，1190 词，与平台原文 5/6/7/8 词窗口零重合）。",
+      "removed_date": "2026-12-31",
+      "removed_reason": "platform delisted (Goodnovel backend)"
     },
     {
       "index": 8,
@@ -242,13 +259,15 @@
       "platform_book_id": "31001984555",
       "promo_url": "https://www.goodnovelhub.com/goodnovel/koc?cd=GNKOC00001&code=G67076&pc=1&type=KOC",
       "code": "G67076",
-      "apply_status": "applied",
+      "apply_status": "removed",
       "apply_date": "2026-12-24",
       "genre": "",
       "genre_guess": "Family Drama",
       "cover": "assets/covers/he-gave-my-bestie-my-seat.jpg",
       "cover_source": "2026-12-24 抓取 KOC 推广页（promo_url，goodnovelhub.com）内嵌 window.__NUXT__ 的 data.bookinfo：platform_book_id 取 bookId，title_zh 取 bookNameZh，cover 取 bookCover（https://x.getokm.com/aicover/31001984555/cover_d3_1797587103097.png）原图直存；bookinfo.language 为 ENGLISH。封面原始图实为 JPEG（1024×1536，373459 字节，md5 3aeec9c68c6905d17ddefd174b552d8b），未做任何转码或重采样。",
-      "notes": ""
+      "notes": "",
+      "removed_date": "2026-12-31",
+      "removed_reason": "platform delisted (Goodnovel backend)"
     },
     {
       "index": 14,
@@ -275,13 +294,15 @@
       "platform_book_id": "31001990358",
       "promo_url": "https://www.goodnovelzone.com/goodnovel/koc?cd=GNKOC00001&code=F44297&pc=1&type=KOC",
       "code": "F44297",
-      "apply_status": "applied",
+      "apply_status": "removed",
       "apply_date": "2026-12-26",
       "genre": "Domestic Drama",
       "genre_guess": "Romance Drama",
       "cover": "assets/covers/everyone-knew-about-them-but-me.jpg",
       "cover_source": "2026-12-26 取数：GET 邀请链接（goodnovelzone.com）内嵌 window.__NUXT__.data[0].bookinfo，并用 POST https://www.goodnovelzone.com/creek/chapter/freeBookContent（body {\"code\":\"F44297\",\"plineCode\":1}，status=0）核对；bookId 31001990358、bookName Everyone Knew About Them but Me、bookNameZh 风马旗吹散了我们许下的诺言、bookCover https://x.getokm.com/aicover/31001990358/cover_d1_1797326701272.png。封面按该 URL 原图直存，未转码、未裁剪、未生成 thumbs；实际格式 JPEG、1024×1536、精确 2:3、378425 字节、md5 6548cba9182db39c9e59dd7fafdab3cf，CDN 文件名与 Content-Type 均报 image/png，故按真实格式存为 .jpg。",
-      "notes": "2026-12-26 已申请并回填。content_id = 用户提供的平台加密内容ID `3eJKSZ25sedemkldXsKSeg==`（不是数字 bookId；数字书号另记 platform_book_id）。promo_url 为用户提供的邀请链接原文（照录，未改域名、未追加子渠道参数）。书名与平台 bookName 逐字一致，未改名、slug 未变。title_zh 用简洁中文名 `所有人都知道，只有我不知道`；平台 bookNameZh 为 `风马旗吹散了我们许下的诺言`，一并记录备查。freeContents 共 4 章（Chapter 1–4），页面同时返回 introduce，具备正文入口。封面字节数与 md5 已核对。genre 原留空，本次按新口径自判回填；genre_guess 仅按书名与简介推断、不作分类使用。【2026-12-26 分类回填】genre_source: self-judged（官网正式书页 403 反爬未取到、推广页 labelNames/typeTwoName 为 null）。依据平台 introduce 与本文正文题材自判 genre = \"Domestic Drama\"：雪山小镇四年订婚承诺被未婚夫与好友共同隐瞒，属亲密关系背叛，无家庭血缘或犯罪线；与 story JSON 的 genre_label、genre_guess 均不矛盾，非平台官方分类。"
+      "notes": "2026-12-26 已申请并回填。content_id = 用户提供的平台加密内容ID `3eJKSZ25sedemkldXsKSeg==`（不是数字 bookId；数字书号另记 platform_book_id）。promo_url 为用户提供的邀请链接原文（照录，未改域名、未追加子渠道参数）。书名与平台 bookName 逐字一致，未改名、slug 未变。title_zh 用简洁中文名 `所有人都知道，只有我不知道`；平台 bookNameZh 为 `风马旗吹散了我们许下的诺言`，一并记录备查。freeContents 共 4 章（Chapter 1–4），页面同时返回 introduce，具备正文入口。封面字节数与 md5 已核对。genre 原留空，本次按新口径自判回填；genre_guess 仅按书名与简介推断、不作分类使用。【2026-12-26 分类回填】genre_source: self-judged（官网正式书页 403 反爬未取到、推广页 labelNames/typeTwoName 为 null）。依据平台 introduce 与本文正文题材自判 genre = \"Domestic Drama\"：雪山小镇四年订婚承诺被未婚夫与好友共同隐瞒，属亲密关系背叛，无家庭血缘或犯罪线；与 story JSON 的 genre_label、genre_guess 均不矛盾，非平台官方分类。",
+      "removed_date": "2026-12-31",
+      "removed_reason": "platform delisted (Goodnovel backend)"
     },
     {
       "index": 16,
@@ -338,13 +359,15 @@
       "platform_book_id": "31002005253",
       "promo_url": "https://www.goodnovelhub.com/goodnovel/koc?cd=GNKOC00001&code=F17678&pc=1&type=KOC",
       "code": "F17678",
-      "apply_status": "applied",
+      "apply_status": "removed",
       "apply_date": "2026-12-26",
       "genre": "Marriage Drama",
       "genre_guess": "Marriage Drama",
       "cover": "assets/covers/blind-to-betrayal.jpg",
       "cover_source": "2026-12-26 16:00（北京时间）取数：GET 邀请链接（goodnovelhub.com）内嵌 window.__NUXT__.data[0].bookinfo（17 个字段），并用 POST https://www.goodnovelhub.com/creek/chapter/freeBookContent（body {\"code\":\"F17678\",\"plineCode\":1}，status=0，freeContents 4 章）核对；bookId 31002005253、bookName Blind to Betrayal、bookCover https://x.getokm.com/aicover/31002005253/cover_d1_1797578919356.png。封面按该 URL 原图直存，未转码、未裁剪、未生成 thumbs；实际格式 JPEG、1024×1536、精确 2:3、358765 字节、md5 888eb94da67d55351892a9818cc59030，CDN 文件名与 Content-Type 均报 image/png，故按真实格式存为 .jpg。",
-      "notes": "2026-12-26 已申请并回填。content_id 为用户提供的平台加密内容ID `uDNDCkll/57qrDR4OiU87Q==`（不是数字书号；数字书号另记 platform_book_id）。promo_url 为用户提供的邀请链接原文（照录，未改域名、未追加子渠道参数）。书名与平台 bookName 逐字一致（大小写、标点均无差异），slug 未变（无旧 slug 遗留、无需重定向），story 文件与封面同名。freeContents 共 4 章（Chapter 1–4），页面同时返回 introduce，具备正文入口。title_zh 未采用平台 bookNameZh 原值「看不见的未来，我不要你了」（英文书名指对背叛视而不见，平台中文改说「看不见的未来 / 我不要你了」，语义明显不符），故自拟「看不见的背叛」并在此记录原值。genre_guess 由 Family Drama 改为 Marriage Drama：主线是婚姻内的照护关系与背叛，不是父母子女家庭线；genre 原留空，本次按新口径自判回填。封面字节数与 md5 已核对。【2026-12-26 分类回填】genre_source: self-judged（官网正式书页 403 反爬未取到、推广页 labelNames/typeTwoName 为 null）。依据平台 introduce 与本文正文题材自判 genre = \"Marriage Drama\"：婚姻内失明后被妻子与合伙人合谋掏空，属婚姻线照护关系与背叛；与 story JSON 的 genre_label、genre_guess 均不矛盾，非平台官方分类。"
+      "notes": "2026-12-26 已申请并回填。content_id 为用户提供的平台加密内容ID `uDNDCkll/57qrDR4OiU87Q==`（不是数字书号；数字书号另记 platform_book_id）。promo_url 为用户提供的邀请链接原文（照录，未改域名、未追加子渠道参数）。书名与平台 bookName 逐字一致（大小写、标点均无差异），slug 未变（无旧 slug 遗留、无需重定向），story 文件与封面同名。freeContents 共 4 章（Chapter 1–4），页面同时返回 introduce，具备正文入口。title_zh 未采用平台 bookNameZh 原值「看不见的未来，我不要你了」（英文书名指对背叛视而不见，平台中文改说「看不见的未来 / 我不要你了」，语义明显不符），故自拟「看不见的背叛」并在此记录原值。genre_guess 由 Family Drama 改为 Marriage Drama：主线是婚姻内的照护关系与背叛，不是父母子女家庭线；genre 原留空，本次按新口径自判回填。封面字节数与 md5 已核对。【2026-12-26 分类回填】genre_source: self-judged（官网正式书页 403 反爬未取到、推广页 labelNames/typeTwoName 为 null）。依据平台 introduce 与本文正文题材自判 genre = \"Marriage Drama\"：婚姻内失明后被妻子与合伙人合谋掏空，属婚姻线照护关系与背叛；与 story JSON 的 genre_label、genre_guess 均不矛盾，非平台官方分类。",
+      "removed_date": "2026-12-31",
+      "removed_reason": "platform delisted (Goodnovel backend)"
     },
     {
       "index": 20,
@@ -356,13 +379,15 @@
       "platform_book_id": "31002005267",
       "promo_url": "https://www.goodnovelzone.com/goodnovel/koc?cd=GNKOC00001&code=G50097&pc=1&type=KOC",
       "code": "G50097",
-      "apply_status": "applied",
+      "apply_status": "removed",
       "apply_date": "2026-12-24",
       "genre": "",
       "genre_guess": "Family Drama",
       "cover": "assets/covers/she-signed-our-daughter-away-for-her-ex.jpg",
       "cover_source": "2026-12-24 抓取 KOC 推广页（promo_url，goodnovelzone.com）内嵌 window.__NUXT__ 的 data.bookinfo：platform_book_id 取 bookId，title_zh 取 bookNameZh，cover 取 bookCover（https://x.getokm.com/aicover/31002005267/cover_d1_1797578216925.png）原图直存；bookinfo.language 为 ENGLISH。封面原始图实为 JPEG（1024×1536，307215 字节，md5 0582f9558a5b2ddab447929e3d698b23），未做任何转码或重采样。",
-      "notes": ""
+      "notes": "",
+      "removed_date": "2026-12-31",
+      "removed_reason": "platform delisted (Goodnovel backend)"
     },
     {
       "index": 21,
@@ -389,13 +414,15 @@
       "platform_book_id": "31002005285",
       "promo_url": "https://www.goodnovelzone.com/goodnovel/koc?cd=GNKOC00001&code=F74117&pc=1&type=KOC",
       "code": "F74117",
-      "apply_status": "applied",
+      "apply_status": "removed",
       "apply_date": "2026-12-26",
       "genre": "Friendship Drama",
       "genre_guess": "Friendship Drama",
       "cover": "assets/covers/the-fifth-wheel-forgets.jpg",
       "cover_source": "2026-12-26 15:46（北京时间）取数：GET 邀请链接（goodnovelzone.com）内嵌 window.__NUXT__.data[0].bookinfo，并用 POST https://www.goodnovelzone.com/creek/chapter/freeBookContent（body {\"code\":\"F74117\",\"plineCode\":1}，status=0，freeContents 6 章）核对；bookId 31002005285、bookName The Fifth Wheel Forgets、bookNameZh 融不进去的五人团，我选择彻底忘掉他们、bookCover https://x.getokm.com/aicover/31002005285/cover_d1_1797578387864.png。封面按该 URL 原图直存，未转码、未裁剪、未生成 thumbs；实际格式 JPEG、1024×1536、精确 2:3、328543 字节、md5 d89a7dafe38b17e7956ba042b26b9f9d，CDN 文件名与 Content-Type 均报 image/png，故按真实格式存为 .jpg。",
-      "notes": "2026-12-26 已申请并回填。content_id 为用户提供的平台加密内容ID `wk7JQKJaMPK7+2/wt+bzXA==`（不是数字 bookId；数字书号另记 platform_book_id）。promo_url 为用户提供的邀请链接原文（照录，未改域名、未追加子渠道参数）。书名与平台 bookName 逐字一致，未改名；slug 未变（无旧 slug 遗留、无需重定向），story 文件与封面同名。freeContents 共 6 章（Chapter 1–6），页面同时返回 introduce，具备正文入口。title_zh 采用平台 bookNameZh（与英文书名贴合，未改写）。genre_guess 由 Family Drama 改为 Friendship Drama：主线是五人小圈子排挤，不是家庭线；genre 原留空，本次按新口径自判回填。封面字节数与 md5 已核对。【2026-12-26 分类回填】genre_source: self-judged（官网正式书页 403 反爬未取到、推广页 labelNames/typeTwoName 为 null）。依据平台 introduce 与本文正文题材自判 genre = \"Friendship Drama\"：五人小圈子长期排挤 + 记忆凭证被逐个兑现，纯友情线，无家庭血缘主线；与 story JSON 的 genre_label、genre_guess 均不矛盾，非平台官方分类。"
+      "notes": "2026-12-26 已申请并回填。content_id 为用户提供的平台加密内容ID `wk7JQKJaMPK7+2/wt+bzXA==`（不是数字 bookId；数字书号另记 platform_book_id）。promo_url 为用户提供的邀请链接原文（照录，未改域名、未追加子渠道参数）。书名与平台 bookName 逐字一致，未改名；slug 未变（无旧 slug 遗留、无需重定向），story 文件与封面同名。freeContents 共 6 章（Chapter 1–6），页面同时返回 introduce，具备正文入口。title_zh 采用平台 bookNameZh（与英文书名贴合，未改写）。genre_guess 由 Family Drama 改为 Friendship Drama：主线是五人小圈子排挤，不是家庭线；genre 原留空，本次按新口径自判回填。封面字节数与 md5 已核对。【2026-12-26 分类回填】genre_source: self-judged（官网正式书页 403 反爬未取到、推广页 labelNames/typeTwoName 为 null）。依据平台 introduce 与本文正文题材自判 genre = \"Friendship Drama\"：五人小圈子长期排挤 + 记忆凭证被逐个兑现，纯友情线，无家庭血缘主线；与 story JSON 的 genre_label、genre_guess 均不矛盾，非平台官方分类。",
+      "removed_date": "2026-12-31",
+      "removed_reason": "platform delisted (Goodnovel backend)"
     },
     {
       "index": 23,
@@ -467,13 +494,15 @@
       "platform_book_id": "31001894057",
       "promo_url": "https://www.goodnovelclub.com/goodnovel/koc?cd=GNKOC00001&code=F11539&pc=1&type=KOC",
       "code": "F11539",
-      "apply_status": "applied",
+      "apply_status": "removed",
       "apply_date": "2026-12-25",
       "genre": "",
       "genre_guess": "Werewolf",
       "cover": "assets/covers/choking-on-my-alphas-sweet-lies.jpg",
       "cover_source": "2026-12-25 POST https://www.goodnovelclub.com/creek/chapter/freeBookContent（body {\"code\":\"F11539\",\"plineCode\":1}，status=0，message=success）返回 data：platform_book_id 取 bookId，title_zh 取 bookNameZh，cover 取 bookCover（https://x.getokm.com/aicover/31001894057/cover_d1_1794455719761.png）原图直存；data.language 为 ENGLISH，ctime 2026-10-28，utime 2026-12-25。封面原始图实为 JPEG（1024×1536，精确 2:3，363926 字节，md5 8a4361812d112913b51319c09c5acbbd），未转码、未裁剪、未生成 thumbs。",
-      "notes": "2026-12-25 通过 freeBookContent（code=F11539 / plineCode=1）取数：bookId 31001894057、bookName 与清单一致、bookNameZh 迟来的忏悔、bookCover 见 cover_source、freeContents 共 4 章（Chapter 1–4）。**加密串需后台提供，页面不返回**：该接口未返回加密 content_id，故 content_id 留空，不编造，与数字 platform_book_id 分开记。正文已按二创口径另存 data/story.choking-on-my-alphas-sweet-lies.en.json（1 章，866 词，与平台原文 5/6/7/8 词窗口零重合）。"
+      "notes": "2026-12-25 通过 freeBookContent（code=F11539 / plineCode=1）取数：bookId 31001894057、bookName 与清单一致、bookNameZh 迟来的忏悔、bookCover 见 cover_source、freeContents 共 4 章（Chapter 1–4）。**加密串需后台提供，页面不返回**：该接口未返回加密 content_id，故 content_id 留空，不编造，与数字 platform_book_id 分开记。正文已按二创口径另存 data/story.choking-on-my-alphas-sweet-lies.en.json（1 章，866 词，与平台原文 5/6/7/8 词窗口零重合）。",
+      "removed_date": "2026-12-31",
+      "removed_reason": "platform delisted (Goodnovel backend)"
     },
     {
       "index": 28,
@@ -485,13 +514,15 @@
       "platform_book_id": "31001935373",
       "promo_url": "https://www.goodnovelzone.com/goodnovel/koc?cd=GNKOC00001&code=F94782&pc=1&type=KOC",
       "code": "F94782",
-      "apply_status": "applied",
+      "apply_status": "removed",
       "apply_date": "2026-12-26",
       "genre": "Vampire Drama",
       "genre_guess": "Vampire Drama",
       "cover": "assets/covers/my-ninth-clue-proved-everyone-was-lying.jpg",
       "cover_source": "2026-12-26 16:34（北京时间）抓取 KOC 推广页（GET https://www.goodnovelzone.com/goodnovel/koc?cd=GNKOC00001&code=F94782&pc=1&type=KOC）内嵌 window.__NUXT__.data[0].bookinfo（17 个字段）：platform_book_id 取 bookId，title_zh 取 bookNameZh，cover 取 bookCover（https://x.getokm.com/aicover/31001935373/cover_d3_1794480516659.png）；并用 POST https://www.goodnovelzone.com/creek/chapter/freeBookContent（body {\"code\":\"F94782\",\"plineCode\":1}，status=0，message=success）核对同一组字段。封面原图直存，未转码、未裁剪、未生成 thumbs；实际格式 JPEG（不是 CDN 文件名与 Content-Type 所报的 PNG），1024×1536、精确 2:3、324456 字节、md5 a7eed2b3f24d191fc49d2b0ef17baa35。",
-      "notes": "2026-12-26 已申请并回填。content_id 为用户提供的平台加密内容ID `TOm6KTpO56jFtOqRSIkhgQ==`（与数字书号分开记，不混用；本次免费章节接口不返回该字段）。promo_url 为用户提供的邀请链接原文（照录，未改域名、未追加子渠道参数）。title 与平台 bookName 逐字一致（大小写与标点均无差异），slug 未变。title_zh 取平台 bookNameZh 原值「带孩子离开后，未婚夫悔疯了」：中文名侧重「携孕离开、未婚夫后悔」，与英文书名「第九条线索」的侧重不同，但与本篇情节方向一致，故未自拟，原值即平台正式中文名。bookinfo 的 labelNames / typeTwoName / rank / showStatus / exclusiveType 均为 null，novelType 为 TRANSLATION，genre 原留空，本次按新口径自判回填；genre_guess 由 Mystery 更正为 Vampire Drama（吸血鬼家族、血族生育、血液研究，非人类悬疑）。freeContents 共 4 章（Chapter 1–4）并随页返回 introduce（1889 字符），具备正文入口。封面按第 124 行约束原图直存：1024×1536 精确 2:3，324456 字节，md5 a7eed2b3f24d191fc49d2b0ef17baa35。正文另存 data/story.my-ninth-clue-proved-everyone-was-lying.en.json（1 章 37 段 1160 词，hook 210 词，与 introduce + 4 章免费正文做 5/6/7/8 词窗口比对命中 0/0/0/0）。【2026-12-26 分类回填】genre_source: self-judged（官网正式书页 403 反爬未取到、推广页 labelNames/typeTwoName 为 null）。依据平台 introduce 与本文正文题材自判 genre = \"Vampire Drama\"：吸血鬼家族、血族生育与血液研究，不是人类悬疑；与 story JSON 的 genre_label、genre_guess 均不矛盾，非平台官方分类。"
+      "notes": "2026-12-26 已申请并回填。content_id 为用户提供的平台加密内容ID `TOm6KTpO56jFtOqRSIkhgQ==`（与数字书号分开记，不混用；本次免费章节接口不返回该字段）。promo_url 为用户提供的邀请链接原文（照录，未改域名、未追加子渠道参数）。title 与平台 bookName 逐字一致（大小写与标点均无差异），slug 未变。title_zh 取平台 bookNameZh 原值「带孩子离开后，未婚夫悔疯了」：中文名侧重「携孕离开、未婚夫后悔」，与英文书名「第九条线索」的侧重不同，但与本篇情节方向一致，故未自拟，原值即平台正式中文名。bookinfo 的 labelNames / typeTwoName / rank / showStatus / exclusiveType 均为 null，novelType 为 TRANSLATION，genre 原留空，本次按新口径自判回填；genre_guess 由 Mystery 更正为 Vampire Drama（吸血鬼家族、血族生育、血液研究，非人类悬疑）。freeContents 共 4 章（Chapter 1–4）并随页返回 introduce（1889 字符），具备正文入口。封面按第 124 行约束原图直存：1024×1536 精确 2:3，324456 字节，md5 a7eed2b3f24d191fc49d2b0ef17baa35。正文另存 data/story.my-ninth-clue-proved-everyone-was-lying.en.json（1 章 37 段 1160 词，hook 210 词，与 introduce + 4 章免费正文做 5/6/7/8 词窗口比对命中 0/0/0/0）。【2026-12-26 分类回填】genre_source: self-judged（官网正式书页 403 反爬未取到、推广页 labelNames/typeTwoName 为 null）。依据平台 introduce 与本文正文题材自判 genre = \"Vampire Drama\"：吸血鬼家族、血族生育与血液研究，不是人类悬疑；与 story JSON 的 genre_label、genre_guess 均不矛盾，非平台官方分类。",
+      "removed_date": "2026-12-31",
+      "removed_reason": "platform delisted (Goodnovel backend)"
     },
     {
       "index": 29,
@@ -503,13 +534,15 @@
       "platform_book_id": "31001937680",
       "promo_url": "https://www.goodnovelclub.com/goodnovel/koc?cd=GNKOC00001&code=G52061&pc=1&type=KOC",
       "code": "G52061",
-      "apply_status": "applied",
+      "apply_status": "removed",
       "apply_date": "2026-12-26",
       "genre": "Family Drama",
       "genre_guess": "Family Drama",
       "cover": "assets/covers/she-calls-herself-a-lie-detector.jpg",
       "cover_source": "2026-12-26 16:44（北京时间）抓取 KOC 推广页（GET https://www.goodnovelclub.com/goodnovel/koc?cd=GNKOC00001&code=G52061&pc=1&type=KOC）内嵌 window.__NUXT__.data[0].bookinfo（17 个字段）：platform_book_id 取 bookId，title_zh 取 bookNameZh，cover 取 bookCover（https://x.getokm.com/aicover/31001937680/cover_d1_1795086541324.png）；并用 POST https://www.goodnovelclub.com/creek/chapter/freeBookContent（body {\"code\":\"G52061\",\"plineCode\":1}，status=0，message=success）核对同一组字段。封面原图直存，未转码、未裁剪、未生成 thumbs；实际格式 JPEG（不是 CDN 文件名与 Content-Type 所报的 PNG），1024×1536、精确 2:3、312973 字节、md5 9a84161c64f5576e52a411675558841f。",
-      "notes": "2026-12-26 已申请并回填。content_id 为用户提供的平台加密内容ID `ZOhfjnF9rLzpmm4wHT2kzQ==`（与数字书号 31001937680 分开记，不混用；本次免费章节接口不返回该字段）。promo_url 为用户提供的邀请链接原文（照录，未改域名、未追加子渠道参数）。title 与平台 bookName 逐字一致（大小写与标点均无差异，无需另记原写法），slug 未变。title_zh 取平台 bookNameZh 原值「老公的养妹自称是人形测谎仪」，与英文书名同指一事，故未自拟。bookinfo 的 labelNames / typeTwoName / rank / showStatus / exclusiveType 均为 null，novelType 为 TRANSLATION，genre 原留空，本次按新口径自判回填；genre_guess 由 Mystery 更正为 Family Drama（夫家偏袒养妹、亲子病危被拒付、婚姻崩塌，不是悬疑推理）。freeContents 共 4 章（Chapter 1–4，分别 3310 / 4292 / 4207 / 3871 字符）并随页返回 introduce（1453 字符），具备正文入口；原文未写入仓库。封面按第 124 行约束原图直存：1024×1536 精确 2:3，312973 字节，md5 9a84161c64f5576e52a411675558841f。正文另存 data/story.she-calls-herself-a-lie-detector.en.json（1 章 40 段 1187 词，hook 211 词，与 introduce + 4 章免费正文做 5/6/7/8 词窗口比对命中 0/0/0/0）。【2026-12-26 分类回填】genre_source: self-judged（官网正式书页 403 反爬未取到、推广页 labelNames/typeTwoName 为 null）。依据平台 introduce 与本文正文题材自判 genre = \"Family Drama\"：夫家偏袒养妹、亲子病危被拒付、婚姻崩塌，属家庭伦理线；与 story JSON 的 genre_label、genre_guess 均不矛盾，非平台官方分类。"
+      "notes": "2026-12-26 已申请并回填。content_id 为用户提供的平台加密内容ID `ZOhfjnF9rLzpmm4wHT2kzQ==`（与数字书号 31001937680 分开记，不混用；本次免费章节接口不返回该字段）。promo_url 为用户提供的邀请链接原文（照录，未改域名、未追加子渠道参数）。title 与平台 bookName 逐字一致（大小写与标点均无差异，无需另记原写法），slug 未变。title_zh 取平台 bookNameZh 原值「老公的养妹自称是人形测谎仪」，与英文书名同指一事，故未自拟。bookinfo 的 labelNames / typeTwoName / rank / showStatus / exclusiveType 均为 null，novelType 为 TRANSLATION，genre 原留空，本次按新口径自判回填；genre_guess 由 Mystery 更正为 Family Drama（夫家偏袒养妹、亲子病危被拒付、婚姻崩塌，不是悬疑推理）。freeContents 共 4 章（Chapter 1–4，分别 3310 / 4292 / 4207 / 3871 字符）并随页返回 introduce（1453 字符），具备正文入口；原文未写入仓库。封面按第 124 行约束原图直存：1024×1536 精确 2:3，312973 字节，md5 9a84161c64f5576e52a411675558841f。正文另存 data/story.she-calls-herself-a-lie-detector.en.json（1 章 40 段 1187 词，hook 211 词，与 introduce + 4 章免费正文做 5/6/7/8 词窗口比对命中 0/0/0/0）。【2026-12-26 分类回填】genre_source: self-judged（官网正式书页 403 反爬未取到、推广页 labelNames/typeTwoName 为 null）。依据平台 introduce 与本文正文题材自判 genre = \"Family Drama\"：夫家偏袒养妹、亲子病危被拒付、婚姻崩塌，属家庭伦理线；与 story JSON 的 genre_label、genre_guess 均不矛盾，非平台官方分类。",
+      "removed_date": "2026-12-31",
+      "removed_reason": "platform delisted (Goodnovel backend)"
     },
     {
       "index": 30,
@@ -521,13 +554,15 @@
       "platform_book_id": "31001945567",
       "promo_url": "https://www.goodnovelclub.com/goodnovel/koc?cd=GNKOC00001&code=F80958&pc=1&type=KOC",
       "code": "F80958",
-      "apply_status": "applied",
+      "apply_status": "removed",
       "apply_date": "2026-12-26",
       "genre": "Mafia Romance",
       "genre_guess": "Mafia Romance",
       "cover": "assets/covers/he-spoiled-my-best-friend-so-i-disappeared.jpg",
       "cover_source": "2026-12-26 16:13（北京时间）取数：GET 邀请链接（goodnovelclub.com）内嵌 window.__NUXT__.data[0].bookinfo（17 个字段），并用 POST https://www.goodnovelclub.com/creek/chapter/freeBookContent（body {\"code\":\"F80958\",\"plineCode\":1}，status=0，freeContents 5 章）核对；bookId 31001945567、bookName He Spoiled My Best Friend, so I Disappeared、bookNameZh 空串、bookCover https://x.getokm.com/aicover/31001945567/cover_d1_1794557170700.png。封面按该 URL 原图直存，未转码、未裁剪、未生成 thumbs；实际格式 JPEG、1024×1536、精确 2:3、385568 字节、md5 ee3f259d2698ef1937458d22afe1698b，CDN 文件名与 Content-Type 均报 image/png，故按真实格式存为 .jpg。",
-      "notes": "2026-12-26 已申请并回填。content_id 为用户提供的平台加密内容ID `BHbBbYJoIeLg1DU5xHbNBQ==`（不是数字书号；数字书号另记 platform_book_id）。promo_url 为用户提供的邀请链接原文（照录，未改域名、未追加子渠道参数）。书名与平台 bookName 逐字一致（大小写与标点均无差异），slug 未变（无旧 slug 遗留、无需重定向），story 文件与封面同名。title_zh 为自拟（平台 bookNameZh 返回空串，无法直用）。bookinfo 的 labelNames / typeTwoName / rank / showStatus / exclusiveType 均为 null，genre 原留空，本次按新口径自判回填；genre_guess 按正文实际题材由 Emotional Drama 更正为 Mafia Romance。freeContents 共 5 章（Chapter 1–5）并随页返回 introduce，具备正文入口。封面为平台原图直存的 JPEG 1024×1536（2:3）、385568 字节、md5 `ee3f259d2698ef1937458d22afe1698b`，已核对。【2026-12-26 分类回填】genre_source: self-judged（官网正式书页 403 反爬未取到、推广页 labelNames/typeTwoName 为 null）。依据平台 introduce 与本文正文题材自判 genre = \"Mafia Romance\"：Don 线（Lorenzo Falco 掌码头与夜店）+ 情感冷落与消失，黑道言情；与 story JSON 的 genre_label、genre_guess 均不矛盾，非平台官方分类。"
+      "notes": "2026-12-26 已申请并回填。content_id 为用户提供的平台加密内容ID `BHbBbYJoIeLg1DU5xHbNBQ==`（不是数字书号；数字书号另记 platform_book_id）。promo_url 为用户提供的邀请链接原文（照录，未改域名、未追加子渠道参数）。书名与平台 bookName 逐字一致（大小写与标点均无差异），slug 未变（无旧 slug 遗留、无需重定向），story 文件与封面同名。title_zh 为自拟（平台 bookNameZh 返回空串，无法直用）。bookinfo 的 labelNames / typeTwoName / rank / showStatus / exclusiveType 均为 null，genre 原留空，本次按新口径自判回填；genre_guess 按正文实际题材由 Emotional Drama 更正为 Mafia Romance。freeContents 共 5 章（Chapter 1–5）并随页返回 introduce，具备正文入口。封面为平台原图直存的 JPEG 1024×1536（2:3）、385568 字节、md5 `ee3f259d2698ef1937458d22afe1698b`，已核对。【2026-12-26 分类回填】genre_source: self-judged（官网正式书页 403 反爬未取到、推广页 labelNames/typeTwoName 为 null）。依据平台 introduce 与本文正文题材自判 genre = \"Mafia Romance\"：Don 线（Lorenzo Falco 掌码头与夜店）+ 情感冷落与消失，黑道言情；与 story JSON 的 genre_label、genre_guess 均不矛盾，非平台官方分类。",
+      "removed_date": "2026-12-31",
+      "removed_reason": "platform delisted (Goodnovel backend)"
     },
     {
       "index": 31,
@@ -539,13 +574,15 @@
       "platform_book_id": "31001945997",
       "promo_url": "https://www.goodnovelhub.com/goodnovel/koc?cd=GNKOC00001&code=F93605&pc=1&type=KOC",
       "code": "F93605",
-      "apply_status": "applied",
+      "apply_status": "removed",
       "apply_date": "2026-12-25",
       "genre": "",
       "genre_guess": "Mafia Romance",
       "notes": "2026-12-25 通过 freeBookContent（code=F93605 / plineCode=1，打 www.goodnovelhub.com）取数：status=0 / message=success，bookId 31001945997，bookName 与清单记录逐字一致（直撇号，无大小写或标点差异），bookNameZh 返回空串故 title_zh 留空，freeContents 共 4 章（Chapter 1–4）。**加密串需后台提供，页面不返回**：该接口未返回加密 content_id，故 content_id 留空，不编造，与数字 platform_book_id 分开记。正文已按二创口径另存 data/story.the-dons-lost-love-was-me-all-along.en.json（1 章 1195 词 / 47 段，与平台原文 5/6/7/8 词窗口零重合）。",
       "cover": "assets/covers/the-dons-lost-love-was-me-all-along.jpg",
-      "cover_source": "2026-12-25 POST https://www.goodnovelhub.com/creek/chapter/freeBookContent（body {\"code\":\"F93605\",\"plineCode\":1}，status=0，message=success）返回 data：platform_book_id 取 bookId，title_zh 取 bookNameZh，cover 取 bookCover（https://x.getokm.com/aicover/31001945997/cover_d1_1794561293413.png）原图直存；data.language 为 ENGLISH，ctime 2026-11-09，utime 2026-12-25。封面原始图实为 JPEG（1024×1536，精确 2:3，354519 字节，md5 0e3214f57bf11ccaeb2cfc11f63f8f73），未转码、未裁剪、未生成 thumbs。"
+      "cover_source": "2026-12-25 POST https://www.goodnovelhub.com/creek/chapter/freeBookContent（body {\"code\":\"F93605\",\"plineCode\":1}，status=0，message=success）返回 data：platform_book_id 取 bookId，title_zh 取 bookNameZh，cover 取 bookCover（https://x.getokm.com/aicover/31001945997/cover_d1_1794561293413.png）原图直存；data.language 为 ENGLISH，ctime 2026-11-09，utime 2026-12-25。封面原始图实为 JPEG（1024×1536，精确 2:3，354519 字节，md5 0e3214f57bf11ccaeb2cfc11f63f8f73），未转码、未裁剪、未生成 thumbs。",
+      "removed_date": "2026-12-31",
+      "removed_reason": "platform delisted (Goodnovel backend)"
     },
     {
       "index": 32,
@@ -587,13 +624,15 @@
       "platform_book_id": "31001952781",
       "promo_url": "https://www.goodnovelclub.com/goodnovel/koc?cd=GNKOC00001&code=F31420&pc=1&type=KOC",
       "code": "F31420",
-      "apply_status": "applied",
+      "apply_status": "removed",
       "apply_date": "2026-12-25",
       "genre": "",
       "genre_guess": "Mafia Romance",
       "cover": "assets/covers/the-don-told-me-to-leave-so-i-did.jpg",
       "cover_source": "2026-12-25 POST https://www.goodnovelclub.com/creek/chapter/freeBookContent（body {\"code\":\"F31420\",\"plineCode\":1}，status=0，message=success）返回 data：platform_book_id 取 bookId，title_zh 取 bookNameZh（空串），cover 取 bookCover（https://x.getokm.com/aicover/31001952781/cover_d2_1794546305184.png）原图直存；data.language 为 ENGLISH，novelType 为 TRANSLATION，ctime 2026-11-12，utime 2026-12-25。封面原始图实为 JPEG（1024×1536，精确 2:3，333309 字节，md5 cd76b296828b27df18b75745d2dfebcd），CDN 地址虽以 .png 结尾，真实格式为 JPEG，故按真实格式存为 .jpg；未转码、未裁剪、未生成 thumbs。",
-      "notes": "2026-12-25 回填：书名按平台 bookName 改为 The Don Told Me To Leave. So I Did.（句号断句、To 大写），清单原记为 The Don Told Me to Leave, So I Did（逗号 + 小写 to），旧写法记录于此。按 field_legend 的 slug 规则（小写、去撇号与标点、空格转连字符）重算后仍为 the-don-told-me-to-leave-so-i-did——句号与逗号同属标点一并去除，故 slug 未变，无旧 slug 需要迁移或保留重定向；data/story.the-don-told-me-to-leave-so-i-did.en.json 与 assets/covers 的同名文件均按此 slug 命名。bookNameZh 返回空串，title_zh 留空待后台核对。**加密串需后台提供，接口不返回**：freeBookContent 未返回加密 content_id，故 content_id 留空，不编造，与数字 platform_book_id 31001952781 分开记。freeContents 共 4 章（Chapter 1–4）。正文已按二创口径另存 data/story.the-don-told-me-to-leave-so-i-did.en.json（1 章 1197 词 / 43 段，与平台原文 5/6/7/8 词窗口零重合）。"
+      "notes": "2026-12-25 回填：书名按平台 bookName 改为 The Don Told Me To Leave. So I Did.（句号断句、To 大写），清单原记为 The Don Told Me to Leave, So I Did（逗号 + 小写 to），旧写法记录于此。按 field_legend 的 slug 规则（小写、去撇号与标点、空格转连字符）重算后仍为 the-don-told-me-to-leave-so-i-did——句号与逗号同属标点一并去除，故 slug 未变，无旧 slug 需要迁移或保留重定向；data/story.the-don-told-me-to-leave-so-i-did.en.json 与 assets/covers 的同名文件均按此 slug 命名。bookNameZh 返回空串，title_zh 留空待后台核对。**加密串需后台提供，接口不返回**：freeBookContent 未返回加密 content_id，故 content_id 留空，不编造，与数字 platform_book_id 31001952781 分开记。freeContents 共 4 章（Chapter 1–4）。正文已按二创口径另存 data/story.the-don-told-me-to-leave-so-i-did.en.json（1 章 1197 词 / 43 段，与平台原文 5/6/7/8 词窗口零重合）。",
+      "removed_date": "2026-12-31",
+      "removed_reason": "platform delisted (Goodnovel backend)"
     },
     {
       "index": 35,
@@ -605,13 +644,15 @@
       "platform_book_id": "31001953358",
       "promo_url": "https://www.goodnovelzone.com/goodnovel/koc?cd=GNKOC00001&code=F99503&pc=1&type=KOC",
       "code": "F99503",
-      "apply_status": "applied",
+      "apply_status": "removed",
       "apply_date": "2026-12-25",
       "genre": "",
       "genre_guess": "Werewolf",
       "cover": "assets/covers/rejected-forgotten-gone.jpg",
       "cover_source": "2026-12-25 POST https://www.goodnovelzone.com/creek/chapter/freeBookContent（body {\"code\":\"F99503\",\"plineCode\":1}，status=0，message=success）返回 data：platform_book_id 取 bookId，title_zh 取 bookNameZh（空串），cover 取 bookCover（https://x.getokm.com/aicover/31001953358/cover_d2_1794546344443.png）原图直存；data.language 为 ENGLISH，novelType 为 TRANSLATION，ctime 2026-11-12，utime 2026-12-25。封面原始图实为 JPEG（1024×1536，精确 2:3，397178 字节，md5 e5d108d8c27d8755e2886f85ef222693），CDN 地址虽以 .png 结尾，真实格式为 JPEG，故按真实格式存为 .jpg；未转码、未裁剪、未生成 thumbs。",
-      "notes": "2026-12-25 回填：书名与平台 bookName 逐字一致（大小写与标点均无差异），未改名。bookNameZh 返回空串，title_zh 留空待后台核对。**加密串需后台提供，接口不返回**：freeBookContent 未返回加密 content_id，故 content_id 留空，不编造，与数字 platform_book_id 31001953358 分开记。freeContents 共 4 章（Chapter 1–4），已据此写二创正文 data/story.rejected-forgotten-gone.en.json（1 章 1194 词 / 30 段，与平台原文 5/6/7/8 词滑动窗口零重合）。promo_url 为用户提供的邀请链接原文（zone 域名，照录），未拼装任何商店或下载链接。"
+      "notes": "2026-12-25 回填：书名与平台 bookName 逐字一致（大小写与标点均无差异），未改名。bookNameZh 返回空串，title_zh 留空待后台核对。**加密串需后台提供，接口不返回**：freeBookContent 未返回加密 content_id，故 content_id 留空，不编造，与数字 platform_book_id 31001953358 分开记。freeContents 共 4 章（Chapter 1–4），已据此写二创正文 data/story.rejected-forgotten-gone.en.json（1 章 1194 词 / 30 段，与平台原文 5/6/7/8 词滑动窗口零重合）。promo_url 为用户提供的邀请链接原文（zone 域名，照录），未拼装任何商店或下载链接。",
+      "removed_date": "2026-12-31",
+      "removed_reason": "platform delisted (Goodnovel backend)"
     },
     {
       "index": 36,
@@ -623,13 +664,15 @@
       "platform_book_id": "31001985553",
       "promo_url": "https://www.goodnovelclub.com/goodnovel/koc?cd=GNKOC00001&code=G19088&pc=1&type=KOC",
       "code": "G19088",
-      "apply_status": "applied",
+      "apply_status": "removed",
       "apply_date": "2026-12-24",
       "genre": "",
       "genre_guess": "Emotional Drama",
       "cover": "assets/covers/i-went-blind-so-she-could-shine.jpg",
       "cover_source": "2026-12-24 抓取 KOC 推广页（promo_url，goodnovelclub.com）内嵌 window.__NUXT__ 的 data.bookinfo：platform_book_id 取 bookId，title_zh 取 bookNameZh，cover 取 bookCover（https://x.getokm.com/aicover/31001985553/cover_d2_1796380078082.png）原图直存；bookinfo.language 为 ENGLISH。封面原始图实为 JPEG（1024×1536，371128 字节，md5 28076afa2a9df253cc782bd7435699ef），未做任何转码或重采样。",
-      "notes": "视频 23–28 秒静止展示的目标书，与 data/story.en.json 当前推广故事同书。推广优先级最高，第一批必选。2026-12-24 抓取：该书 bookinfo 比其它书多出 showStatus / ctime / utime / freeContents / oneLinkShortUrl / novelType / novelSubType / exclusiveType 字段（freeContents 含免费章节正文，按第 8 节红线未抄录进仓库）。"
+      "notes": "视频 23–28 秒静止展示的目标书，与 data/story.en.json 当前推广故事同书。推广优先级最高，第一批必选。2026-12-24 抓取：该书 bookinfo 比其它书多出 showStatus / ctime / utime / freeContents / oneLinkShortUrl / novelType / novelSubType / exclusiveType 字段（freeContents 含免费章节正文，按第 8 节红线未抄录进仓库）。",
+      "removed_date": "2026-12-31",
+      "removed_reason": "platform delisted (Goodnovel backend)"
     },
     {
       "index": 37,
@@ -671,13 +714,15 @@
       "platform_book_id": "31001996996",
       "promo_url": "https://www.goodnovelzone.com/goodnovel/koc?cd=GNKOC00001&code=F33175&pc=1&type=KOC",
       "code": "F33175",
-      "apply_status": "applied",
+      "apply_status": "removed",
       "apply_date": "2026-12-26",
       "genre": "Emotional Drama",
       "genre_guess": "Emotional Drama",
       "cover": "assets/covers/done-waiting-my-turn.jpg",
       "cover_source": "2026-12-26 16:06（北京时间）取数：GET 邀请链接（goodnovelzone.com）内嵌 window.__NUXT__.data[0].bookinfo（17 个字段），并用 POST https://www.goodnovelzone.com/creek/chapter/freeBookContent（body {\"code\":\"F33175\",\"plineCode\":1}，status=0，freeContents 6 章）核对；bookId 31001996996、bookName Done Waiting My Turn、bookNameZh 轮不到我的公平，我不等了、bookCover https://x.getokm.com/aicover/31001996996/cover_d1_1797415459943.png。封面按该 URL 原图直存，未转码、未裁剪、未生成 thumbs；实际格式 JPEG、1024×1536、精确 2:3、305055 字节、md5 18d07bc08bdc89d6ff959bb8187866aa，CDN 文件名与 Content-Type 均报 image/png，故按真实格式存为 .jpg。",
-      "notes": "2026-12-26 已申请并回填。content_id 为用户提供的平台加密内容ID `v+ROWEF2QLQBqVSVNAUcMw==`（不是数字书号；数字书号另记 platform_book_id）。promo_url 为用户提供的邀请链接原文（照录，未改域名、未追加子渠道参数）。书名与平台 bookName 逐字一致（大小写、标点均无差异），slug 未变（无旧 slug 遗留、无需重定向），story 文件与封面同名。freeContents 共 6 章（Chapter 1–6），页面同时返回 introduce，具备正文入口。title_zh 采用平台 bookNameZh 原值「轮不到我的公平，我不等了」，与英文书名语义贴合，未自拟。genre_guess 沿用 Emotional Drama（亲密关系 + 朋友圈共同欺瞒，非婚姻/家庭线）；genre 原留空，本次按新口径自判回填。封面为平台原图直存的 JPEG 1024×1536（2:3），字节数与 md5 已核对。【2026-12-26 分类回填】genre_source: self-judged（官网正式书页 403 反爬未取到、推广页 labelNames/typeTwoName 为 null）。依据平台 introduce 与本文正文题材自判 genre = \"Emotional Drama\"：被伴侣与朋友圈长期共同欺瞒、生日当夜退出，属情绪/关系线，无婚姻或家庭血缘主线；与 story JSON 的 genre_label、genre_guess 均不矛盾，非平台官方分类。"
+      "notes": "2026-12-26 已申请并回填。content_id 为用户提供的平台加密内容ID `v+ROWEF2QLQBqVSVNAUcMw==`（不是数字书号；数字书号另记 platform_book_id）。promo_url 为用户提供的邀请链接原文（照录，未改域名、未追加子渠道参数）。书名与平台 bookName 逐字一致（大小写、标点均无差异），slug 未变（无旧 slug 遗留、无需重定向），story 文件与封面同名。freeContents 共 6 章（Chapter 1–6），页面同时返回 introduce，具备正文入口。title_zh 采用平台 bookNameZh 原值「轮不到我的公平，我不等了」，与英文书名语义贴合，未自拟。genre_guess 沿用 Emotional Drama（亲密关系 + 朋友圈共同欺瞒，非婚姻/家庭线）；genre 原留空，本次按新口径自判回填。封面为平台原图直存的 JPEG 1024×1536（2:3），字节数与 md5 已核对。【2026-12-26 分类回填】genre_source: self-judged（官网正式书页 403 反爬未取到、推广页 labelNames/typeTwoName 为 null）。依据平台 introduce 与本文正文题材自判 genre = \"Emotional Drama\"：被伴侣与朋友圈长期共同欺瞒、生日当夜退出，属情绪/关系线，无婚姻或家庭血缘主线；与 story JSON 的 genre_label、genre_guess 均不矛盾，非平台官方分类。",
+      "removed_date": "2026-12-31",
+      "removed_reason": "platform delisted (Goodnovel backend)"
     },
     {
       "index": 40,
@@ -719,13 +764,15 @@
       "platform_book_id": "31001997296",
       "promo_url": "https://www.goodnovelzone.com/goodnovel/koc?cd=GNKOC00001&code=G94852&pc=1&type=KOC",
       "code": "G94852",
-      "apply_status": "applied",
+      "apply_status": "removed",
       "apply_date": "2026-12-24",
       "genre": "",
       "genre_guess": "Family Drama",
       "cover": "assets/covers/the-nanny-told-my-dad-to-disown-me.jpg",
       "cover_source": "2026-12-24 抓取 KOC 推广页（promo_url，goodnovelzone.com）内嵌 window.__NUXT__ 的 data.bookinfo：platform_book_id 取 bookId，title_zh 取 bookNameZh，cover 取 bookCover（https://x.getokm.com/aicover/31001997296/cover_d1_1797587897608.png）原图直存；bookinfo.language 为 ENGLISH。封面原始图实为 JPEG（1024×1536，323077 字节，md5 114513b127054e80160e2555fdc3e826），未做任何转码或重采样。",
-      "notes": ""
+      "notes": "",
+      "removed_date": "2026-12-31",
+      "removed_reason": "platform delisted (Goodnovel backend)"
     },
     {
       "index": 43,
@@ -737,13 +784,15 @@
       "platform_book_id": "31002005236",
       "promo_url": "https://www.goodnovelzone.com/goodnovel/koc?cd=GNKOC00001&code=F92451&pc=1&type=KOC",
       "code": "F92451",
-      "apply_status": "applied",
+      "apply_status": "removed",
       "apply_date": "2026-12-25",
       "genre": "",
       "genre_guess": "Suspense",
       "cover": "assets/covers/trapped-in-the-hour-before-my-family-dies.jpg",
       "cover_source": "2026-12-25 取数走 POST https://www.goodnovelzone.com/creek/chapter/freeBookContent（body {\"code\":\"F92451\",\"plineCode\":1}，返回 status=0 / success）内嵌 bookinfo：platform_book_id 取 bookId，title_zh 取 bookNameZh，cover 取 bookCover（https://x.getokm.com/aicover/31002005236/cover_d1_1797492325403.png）原图直存；bookinfo.language 为 ENGLISH，novelType 为 TRANSLATION。封面原始图实为 JPEG（1024×1536，精确 2:3，363349 字节，md5 1549de26d00f3157d1c25f9adeb78bee），未转码、未裁剪、未生成 thumbs。",
-      "notes": "书名与平台 bookName 逐字一致，未改名。content_id 留空：该接口不返回平台加密内容串，需后台提供，未编造（与 platform_book_id 分开记）。接口返回 freeContents 共 4 章。"
+      "notes": "书名与平台 bookName 逐字一致，未改名。content_id 留空：该接口不返回平台加密内容串，需后台提供，未编造（与 platform_book_id 分开记）。接口返回 freeContents 共 4 章。",
+      "removed_date": "2026-12-31",
+      "removed_reason": "platform delisted (Goodnovel backend)"
     },
     {
       "index": 44,
@@ -755,13 +804,15 @@
       "platform_book_id": "31002005295",
       "promo_url": "https://www.goodnovelzone.com/goodnovel/koc?cd=GNKOC00001&code=G81505&pc=1&type=KOC",
       "code": "G81505",
-      "apply_status": "applied",
+      "apply_status": "removed",
       "apply_date": "2026-12-24",
       "genre": "",
       "genre_guess": "Emotional Drama",
       "cover": "assets/covers/want-me-gone-then-ill-go-for-good.jpg",
       "cover_source": "2026-12-24 抓取 KOC 推广页（promo_url，goodnovelzone.com）内嵌 window.__NUXT__ 的 data.bookinfo：platform_book_id 取 bookId，title_zh 取 bookNameZh，cover 取 bookCover（https://x.getokm.com/aicover/31002005295/cover_d1_1797578807120.png）原图直存；bookinfo.language 为 ENGLISH。封面原始图实为 JPEG（1024×1536，308410 字节，md5 f85e1211c2a6b4d1e344cc0db6714c9d），未做任何转码或重采样。",
-      "notes": ""
+      "notes": "",
+      "removed_date": "2026-12-31",
+      "removed_reason": "platform delisted (Goodnovel backend)"
     },
     {
       "index": 45,
@@ -818,13 +869,15 @@
       "platform_book_id": "31002007625",
       "promo_url": "https://www.goodnovelhub.com/goodnovel/koc?cd=GNKOC00001&code=G18876&pc=1&type=KOC",
       "code": "G18876",
-      "apply_status": "applied",
+      "apply_status": "removed",
       "apply_date": "2026-12-24",
       "genre": "",
       "genre_guess": "Emotional Drama",
       "cover": "assets/covers/sold-out-by-mom-spoiled-by-delinquents.jpg",
       "cover_source": "2026-12-24 抓取 KOC 推广页（promo_url，goodnovelhub.com）内嵌 window.__NUXT__ 的 data.bookinfo：platform_book_id 取 bookId，title_zh 取 bookNameZh，cover 取 bookCover（https://x.getokm.com/aicover/31002007625/cover_d1_1797582069888.png）原图直存；bookinfo.language 为 ENGLISH。封面原始图实为 JPEG（1024×1536，289784 字节，md5 65fcc853267742533c5fe0f185715c77），未做任何转码或重采样。",
-      "notes": ""
+      "notes": "",
+      "removed_date": "2026-12-31",
+      "removed_reason": "platform delisted (Goodnovel backend)"
     },
     {
       "index": 49,
@@ -836,13 +889,15 @@
       "platform_book_id": "31001960382",
       "promo_url": "https://www.goodnovelhub.com/goodnovel/koc?cd=GNKOC00001&code=F70724&pc=1&type=KOC",
       "code": "F70724",
-      "apply_status": "applied",
+      "apply_status": "removed",
       "apply_date": "2026-12-26",
       "genre": "Marriage Drama",
       "genre_guess": "Marriage Drama",
       "cover": "assets/covers/too-late-to-give-you-the-rest-of-my-life.jpg",
       "cover_source": "2026-12-26 16:24（北京时间）取数：GET 邀请链接（www.goodnovelhub.com/goodnovel/koc?cd=GNKOC00001&code=F70724&pc=1&type=KOC）内嵌 window.__NUXT__.data[0].bookinfo（17 个字段），并用 POST https://www.goodnovelhub.com/creek/chapter/freeBookContent（body {\"code\":\"F70724\",\"plineCode\":1}，status=0 / message=success，freeContents 8 章）核对；bookId 31001960382、bookName Too Late to Give You the Rest of My Life、bookNameZh 迟心与你赴余生、language ENGLISH，bookCover https://x.getokm.com/aicover/31001935034/cover_d1_1794467575167.png（CDN 路径里的数字与 bookId 不同，按 bookCover 原样下载）。封面原图直存，未转码、未裁剪、未生成 thumbs；实际格式 JPEG、1024×1536、精确 2:3、300740 字节、md5 02248acafc2ac21e93c8a74a11296c8b，CDN 文件名与 Content-Type 均报 image/png，故按真实格式存为 .jpg。",
-      "notes": "2026-12-26 已申请并回填。content_id 为用户提供的平台加密内容ID `p3Lc7mSe7YoH6kk5Ht1zxA==`（不是数字书号；数字书号另记 platform_book_id）。promo_url 为用户提供的邀请链接原文（照录，未改域名、未追加子渠道参数）。书名与平台 bookName 逐字一致（大小写与标点均无差异），slug 未变（无旧 slug 遗留、无需重定向），story 文件与封面同名。title_zh 为自拟：平台 bookNameZh 原值「迟心与你赴余生」偏向「迟来的心仍与你共度余生」，与英文书名「太迟了，余下的命不再给你」方向相反，故把原值记在此处并自拟「迟来的余生，我不给了」。bookinfo 的 labelNames / typeTwoName / rank / showStatus / exclusiveType 均为 null，novelType 为 TRANSLATION，genre 原留空，本次按新口径自判回填；genre_guess 由 Emotional Drama 更正为 Marriage Drama（契约婚姻 + 娘家以妹妹治疗费胁迫 + 夫家偏袒，非泛化情绪戏）。freeContents 共 8 章（Chapter 1–8）并随页返回 introduce，具备正文入口。封面为平台原图直存的 JPEG 1024×1536（2:3）、300740 字节、md5 `02248acafc2ac21e93c8a74a11296c8b`。【2026-12-26 分类回填】genre_source: self-judged（官网正式书页 403 反爬未取到、推广页 labelNames/typeTwoName 为 null）。依据平台 introduce 与本文正文题材自判 genre = \"Marriage Drama\"：契约婚姻 + 娘家以妹妹治疗费胁迫 + 夫家偏袒，属婚姻线；与 story JSON 的 genre_label、genre_guess 均不矛盾，非平台官方分类。"
+      "notes": "2026-12-26 已申请并回填。content_id 为用户提供的平台加密内容ID `p3Lc7mSe7YoH6kk5Ht1zxA==`（不是数字书号；数字书号另记 platform_book_id）。promo_url 为用户提供的邀请链接原文（照录，未改域名、未追加子渠道参数）。书名与平台 bookName 逐字一致（大小写与标点均无差异），slug 未变（无旧 slug 遗留、无需重定向），story 文件与封面同名。title_zh 为自拟：平台 bookNameZh 原值「迟心与你赴余生」偏向「迟来的心仍与你共度余生」，与英文书名「太迟了，余下的命不再给你」方向相反，故把原值记在此处并自拟「迟来的余生，我不给了」。bookinfo 的 labelNames / typeTwoName / rank / showStatus / exclusiveType 均为 null，novelType 为 TRANSLATION，genre 原留空，本次按新口径自判回填；genre_guess 由 Emotional Drama 更正为 Marriage Drama（契约婚姻 + 娘家以妹妹治疗费胁迫 + 夫家偏袒，非泛化情绪戏）。freeContents 共 8 章（Chapter 1–8）并随页返回 introduce，具备正文入口。封面为平台原图直存的 JPEG 1024×1536（2:3）、300740 字节、md5 `02248acafc2ac21e93c8a74a11296c8b`。【2026-12-26 分类回填】genre_source: self-judged（官网正式书页 403 反爬未取到、推广页 labelNames/typeTwoName 为 null）。依据平台 introduce 与本文正文题材自判 genre = \"Marriage Drama\"：契约婚姻 + 娘家以妹妹治疗费胁迫 + 夫家偏袒，属婚姻线；与 story JSON 的 genre_label、genre_guess 均不矛盾，非平台官方分类。",
+      "removed_date": "2026-12-31",
+      "removed_reason": "platform delisted (Goodnovel backend)"
     },
     {
       "index": 50,
@@ -854,13 +909,15 @@
       "platform_book_id": "31001793038",
       "promo_url": "https://www.goodnovelhub.com/goodnovel/koc?cd=GNKOC00001&code=G42137&pc=1&type=KOC",
       "code": "G42137",
-      "apply_status": "applied",
+      "apply_status": "removed",
       "apply_date": "2026-12-24",
       "genre": "",
       "genre_guess": "Family Drama",
       "cover": "assets/covers/im-done-being-the-family-joke.jpg",
       "cover_source": "2026-12-24 抓取 KOC 推广页（promo_url，goodnovelhub.com）内嵌 window.__NUXT__ 的 data.bookinfo：platform_book_id 取 bookId，title_zh 取 bookNameZh，cover 取 bookCover（https://x.getokm.com/aicover/31001793038/cover_d2_1790760877590.png）原图直存；bookinfo.language 为 ENGLISH。封面原始图实为 JPEG（1024×1536，356526 字节，md5 b0d0b2c805af7db0877cff02ead511a3），未做任何转码或重采样。",
-      "notes": ""
+      "notes": "",
+      "removed_date": "2026-12-31",
+      "removed_reason": "platform delisted (Goodnovel backend)"
     },
     {
       "index": 51,
@@ -887,13 +944,15 @@
       "platform_book_id": "31001813061",
       "promo_url": "https://www.goodnovelclub.com/goodnovel/koc?cd=GNKOC00001&code=F87041&pc=1&type=KOC",
       "code": "F87041",
-      "apply_status": "applied",
+      "apply_status": "removed",
       "apply_date": "2026-12-25",
       "genre": "",
       "genre_guess": "Werewolf",
       "cover": "assets/covers/too-old-for-my-alpha-worth-the-wait-for-his-rival.jpg",
       "cover_source": "2026-12-25 取数走 POST https://www.goodnovelclub.com/creek/chapter/freeBookContent（body {\"code\":\"F87041\",\"plineCode\":1}，返回 status=0 / message=success）内嵌 data：platform_book_id 取 bookId，title_zh 取 bookNameZh（空串），cover 取 bookCover（https://x.getokm.com/aicover/31001813061/cover_d3_1790760903895.png）原图直存；data.language 为 ENGLISH，novelType 为 TRANSLATION，novelSubType 为 0，oneLinkShortUrl 未采用（按口径不拼装任何下载链接）。封面原始图实为 JPEG（1024×1536，精确 2:3，360384 字节，md5 bfa098c7e31627ea2c923aee5c220e6e），CDN 地址虽以 .png 结尾，真实格式为 JPEG，故按真实格式存为 .jpg；未转码、未裁剪、未生成 thumbs。",
-      "notes": "2026-12-25 回填：书名与平台 bookName 逐字一致，未改名。bookNameZh 返回空串，title_zh 留空待后台核对。**加密串需后台提供，接口不返回**：freeBookContent 未返回加密 content_id，故 content_id 留空，不编造，与数字 platform_book_id 31001813061 分开记。freeContents 共 3 章（Chapter 1–3），已据此写二创正文 data/story.too-old-for-my-alpha-worth-the-wait-for-his-rival.en.json（1 章 1193 词 / 50 段，与平台原文 5/6/7/8 词滑动窗口零重合）。promo_url 为用户提供的邀请链接原文（club 域名，照录），未拼装任何商店或下载链接。"
+      "notes": "2026-12-25 回填：书名与平台 bookName 逐字一致，未改名。bookNameZh 返回空串，title_zh 留空待后台核对。**加密串需后台提供，接口不返回**：freeBookContent 未返回加密 content_id，故 content_id 留空，不编造，与数字 platform_book_id 31001813061 分开记。freeContents 共 3 章（Chapter 1–3），已据此写二创正文 data/story.too-old-for-my-alpha-worth-the-wait-for-his-rival.en.json（1 章 1193 词 / 50 段，与平台原文 5/6/7/8 词滑动窗口零重合）。promo_url 为用户提供的邀请链接原文（club 域名，照录），未拼装任何商店或下载链接。",
+      "removed_date": "2026-12-31",
+      "removed_reason": "platform delisted (Goodnovel backend)"
     },
     {
       "index": 53,
@@ -905,13 +964,15 @@
       "platform_book_id": "31001932822",
       "promo_url": "https://www.goodnovelzone.com/goodnovel/koc?cd=GNKOC00001&code=F98938&pc=1&type=KOC",
       "code": "F98938",
-      "apply_status": "applied",
+      "apply_status": "removed",
       "apply_date": "2026-12-25",
       "genre": "",
       "genre_guess": "Mafia Romance",
       "cover": "assets/covers/i-vanished-the-don-unraveled.jpg",
       "cover_source": "2026-12-25 取数：POST https://www.goodnovelzone.com/creek/chapter/freeBookContent，body {\"code\":\"F98938\",\"plineCode\":1}，status=0；返回 bookId 31001932822、bookName I Vanished, the Don Unraveled、bookNameZh 销毁身份后，教父悔疯了、bookCover https://x.getokm.com/aicover/31001932822/cover_d1_1794992104528.png。封面按该 URL 原图直存，未转码、未裁剪、未生成 thumbs；实际格式为 JPEG（1024×1536，精确 2:3，352405 字节，md5 3f84c1766e53f70b013e01ad8c126929），CDN 地址虽以 .png 结尾但内容不是 PNG，故按真实格式存为 .jpg。",
-      "notes": "2026-12-25 已申请并回填。promo_url 为用户提供的邀请链接原文（照录，未拼装任何商店或下载链接）。书名与清单记录逐字一致，未改名；slug 未变。freeContents 共 4 章。**content_id 留空**：该接口不返回加密内容ID串，需后台提供，未编造，与数字书号 platform_book_id 分开记。"
+      "notes": "2026-12-25 已申请并回填。promo_url 为用户提供的邀请链接原文（照录，未拼装任何商店或下载链接）。书名与清单记录逐字一致，未改名；slug 未变。freeContents 共 4 章。**content_id 留空**：该接口不返回加密内容ID串，需后台提供，未编造，与数字书号 platform_book_id 分开记。",
+      "removed_date": "2026-12-31",
+      "removed_reason": "platform delisted (Goodnovel backend)"
     },
     {
       "index": 54,
@@ -938,13 +999,15 @@
       "platform_book_id": "31001950495",
       "promo_url": "https://www.goodnovelclub.com/goodnovel/koc?cd=GNKOC00001&code=F86411&pc=1&type=KOC",
       "code": "F86411",
-      "apply_status": "applied",
+      "apply_status": "removed",
       "apply_date": "2026-12-25",
       "genre": "",
       "genre_guess": "Mafia Romance",
       "cover": "assets/covers/i-married-the-mafia-heir-again-to-ruin-him.jpg",
       "cover_source": "2026-12-25 取数：POST https://www.goodnovelclub.com/creek/chapter/freeBookContent，body {\"code\":\"F86411\",\"plineCode\":1}，status=0；返回 bookId 31001950495、bookName I Married the Mafia Heir Again to Ruin Him、bookNameZh 空串、bookCover https://x.getokm.com/aicover/31001950495/cover_d3_1794450175138.png。封面按该 URL 原图直存，未转码、未裁剪、未生成 thumbs；实际格式为 JPEG（1024×1536，精确 2:3，372574 字节，md5 e3098cceadcebf335d11952094bd24e9），CDN 地址虽以 .png 结尾但内容不是 PNG，故按真实格式存为 .jpg。",
-      "notes": "2026-12-25 已申请并回填。**书名改名**：清单原记 `I Married the Mafia Heir, Again to Ruin Him`（带逗号），平台 bookName 为 `I Married the Mafia Heir Again to Ruin Him`（无逗号），已按平台写法回填并在 notes 记原写法；slug 按 field_legend 规则（小写、去标点、空格转连字符）重算后仍为 `i-married-the-mafia-heir-again-to-ruin-him`，与旧值相同，无旧 slug 遗留、无需重定向，story 文件与封面同名。promo_url 为用户提供的邀请链接原文（照录，未拼装任何商店或下载链接）。**title_zh 留空**：bookNameZh 返回空串。**content_id 留空**：该接口不返回加密内容ID串，需后台提供，未编造，与数字书号 platform_book_id 分开记。freeContents 共 5 章。"
+      "notes": "2026-12-25 已申请并回填。**书名改名**：清单原记 `I Married the Mafia Heir, Again to Ruin Him`（带逗号），平台 bookName 为 `I Married the Mafia Heir Again to Ruin Him`（无逗号），已按平台写法回填并在 notes 记原写法；slug 按 field_legend 规则（小写、去标点、空格转连字符）重算后仍为 `i-married-the-mafia-heir-again-to-ruin-him`，与旧值相同，无旧 slug 遗留、无需重定向，story 文件与封面同名。promo_url 为用户提供的邀请链接原文（照录，未拼装任何商店或下载链接）。**title_zh 留空**：bookNameZh 返回空串。**content_id 留空**：该接口不返回加密内容ID串，需后台提供，未编造，与数字书号 platform_book_id 分开记。freeContents 共 5 章。",
+      "removed_date": "2026-12-31",
+      "removed_reason": "platform delisted (Goodnovel backend)"
     },
     {
       "index": 56,
@@ -1016,13 +1079,15 @@
       "platform_book_id": "31001977976",
       "promo_url": "https://www.goodnovelhub.com/goodnovel/koc?cd=GNKOC00001&code=F27939&pc=1&type=KOC",
       "code": "F27939",
-      "apply_status": "applied",
+      "apply_status": "removed",
       "apply_date": "2026-12-26",
       "genre": "Domestic Drama",
       "genre_guess": "Family Drama",
       "cover": "assets/covers/the-time-capsule-i-was-left-out-of.jpg",
       "cover_source": "2026-12-26 取数：POST https://www.goodnovelhub.com/creek/chapter/freeBookContent，body {\"code\":\"F27939\",\"plineCode\":1}，status=0；返回 bookId 31001977976、bookName The Time Capsule I Was Left Out Of、bookNameZh 缺席的时光胶囊、bookCover https://x.getokm.com/aicover/31001977976/cover_d2_1796725547451.png。封面按该 URL 原图直存，未转码、未裁剪、未生成 thumbs；实际格式为 JPEG（1024×1536，精确 2:3，342886 字节，md5 f60d1bfd304da2d87aa55b9994aa30b4），CDN 地址虽以 .png 结尾但内容不是 PNG，故按真实格式存为 .jpg。",
-      "notes": "2026-12-26 已申请并回填。content_id 为用户提供的平台加密内容ID `DMN+bne8QiTfQhsGfwYPbw==`（不是数字 bookId；数字书号另记在 platform_book_id）。promo_url 为用户提供的邀请链接原文（照录，未拼装任何商店或下载链接）。书名与平台 bookName 逐字一致（大小写与标点均无差异），未改名、slug 未变、无旧 slug 遗留。title_zh = 平台 bookNameZh `缺席的时光胶囊`。freeContents 共 4 章（Chapter 1–4），页面同时返回 introduce，具备正文入口。genre 原留空，本次按新口径自判回填；genre_guess 仅按书名推断、不作分类使用。【2026-12-26 分类回填】genre_source: self-judged（官网正式书页 403 反爬未取到、推广页 labelNames/typeTwoName 为 null）。依据平台 introduce 与本文正文题材自判 genre = \"Domestic Drama\"：好友圈十三年时光胶囊被排除 + 婚礼前夜认清，属亲密圈层内的家庭式背叛，无奇幻/犯罪线；与 story JSON 的 genre_label、genre_guess 均不矛盾，非平台官方分类。"
+      "notes": "2026-12-26 已申请并回填。content_id 为用户提供的平台加密内容ID `DMN+bne8QiTfQhsGfwYPbw==`（不是数字 bookId；数字书号另记在 platform_book_id）。promo_url 为用户提供的邀请链接原文（照录，未拼装任何商店或下载链接）。书名与平台 bookName 逐字一致（大小写与标点均无差异），未改名、slug 未变、无旧 slug 遗留。title_zh = 平台 bookNameZh `缺席的时光胶囊`。freeContents 共 4 章（Chapter 1–4），页面同时返回 introduce，具备正文入口。genre 原留空，本次按新口径自判回填；genre_guess 仅按书名推断、不作分类使用。【2026-12-26 分类回填】genre_source: self-judged（官网正式书页 403 反爬未取到、推广页 labelNames/typeTwoName 为 null）。依据平台 introduce 与本文正文题材自判 genre = \"Domestic Drama\"：好友圈十三年时光胶囊被排除 + 婚礼前夜认清，属亲密圈层内的家庭式背叛，无奇幻/犯罪线；与 story JSON 的 genre_label、genre_guess 均不矛盾，非平台官方分类。",
+      "removed_date": "2026-12-31",
+      "removed_reason": "platform delisted (Goodnovel backend)"
     },
     {
       "index": 61,
@@ -1049,13 +1114,15 @@
       "platform_book_id": "31001983068",
       "promo_url": "https://www.goodnovelhub.com/goodnovel/koc?cd=GNKOC00001&code=G23301&pc=1&type=KOC",
       "code": "G23301",
-      "apply_status": "applied",
+      "apply_status": "removed",
       "apply_date": "2026-12-24",
       "genre": "",
       "genre_guess": "Family Drama",
       "cover": "assets/covers/im-done-living-on-leftovers.jpg",
       "cover_source": "2026-12-24 抓取 KOC 推广页（promo_url）内嵌 window.__NUXT__ 的 data.bookinfo：platform_book_id 取 bookId，title_zh 取 bookNameZh，cover 取 bookCover（https://x.getokm.com/aicover/31001983068/cover_d2_1797243419443.png）原图直存；bookinfo.language 为 ENGLISH。封面原始图实为 JPEG（1024×1536，324850 字节，md5 7c1f9de4c1c659ed1842668953435256），2026-12-24 已按真实格式由 .png 更名为 .jpg，文件内容未变、未转码、未重采样。",
-      "notes": "2026-12-24 已在平台核实正名：清单原写作 I'm Done Living in Leftovers，平台正式标题为 on。2026-12-24 补录加密内容ID C3uD3pwfJ+vDa5D+inXlkg==（此前误把数字 bookId 存进 content_id），数字 bookId 保留在 platform_book_id。"
+      "notes": "2026-12-24 已在平台核实正名：清单原写作 I'm Done Living in Leftovers，平台正式标题为 on。2026-12-24 补录加密内容ID C3uD3pwfJ+vDa5D+inXlkg==（此前误把数字 bookId 存进 content_id），数字 bookId 保留在 platform_book_id。",
+      "removed_date": "2026-12-31",
+      "removed_reason": "platform delisted (Goodnovel backend)"
     },
     {
       "index": 63,
@@ -1247,13 +1314,15 @@
       "platform_book_id": "7027153573",
       "promo_url": "",
       "code": "626403",
-      "apply_status": "applied",
+      "apply_status": "removed",
       "apply_date": "2026-12-25",
       "genre": "",
       "genre_guess": "Fantasy Romance",
       "cover": "assets/covers/the-serpent-kings-heartscale.jpg",
       "cover_source": "2026-12-25 反查：用书名与 id 在 Novel Master 检索接口（POST https://api.novel-master.com/novel/search，参数 q）命中本书，返回 id 7027153573、标题 The Serpent King’s Heartscale，封面 https://img.novel-master.com/img/view/id/86074；原图直存未转码。该图实际为 JPEG 1080×1480（268435 字节，md5 7118b50994da14f72afe9c049b6bbe96），不是 2:3，也不满足 COLLAB 9.4 的 600×900，是否转码待定。",
-      "notes": "平台归属已由用户确认（2026-12-25）为 Novel Master；未选 moto novel，因其需 Facebook/TikTok 投放。反查结果：Novel Master（novel-master.com）确有同名书，id 与用户给的 7027153573 一致，内容侧按 Novel Master 记；但该平台没有可用的公开书详情页路由（h5.novel-master.com 已改作 Sungai 工作台，/book/<id> 等路径均 404），检索接口只返回首章正文片段、也没有中文书名字段，故简介与中文名均未取得，按 COLLAB 第 8 节「不搬运第三方原文」未抄录正文。用户明确没有推广链接，promo_url 留空；该平台归因方式为 App 内输入口令。用户提供时间 2026-12-25 12:38:54。"
+      "notes": "平台归属已由用户确认（2026-12-25）为 Novel Master；未选 moto novel，因其需 Facebook/TikTok 投放。反查结果：Novel Master（novel-master.com）确有同名书，id 与用户给的 7027153573 一致，内容侧按 Novel Master 记；但该平台没有可用的公开书详情页路由（h5.novel-master.com 已改作 Sungai 工作台，/book/<id> 等路径均 404），检索接口只返回首章正文片段、也没有中文书名字段，故简介与中文名均未取得，按 COLLAB 第 8 节「不搬运第三方原文」未抄录正文。用户明确没有推广链接，promo_url 留空；该平台归因方式为 App 内输入口令。用户提供时间 2026-12-25 12:38:54。",
+      "removed_date": "2026-12-31",
+      "removed_reason": "platform delisted (Goodnovel backend)"
     }
   ],
   "first_batch_note": {
@@ -1269,31 +1338,56 @@
         "cluster": "mafia-romance",
         "count": 5,
         "why": "Underboss / Don / Mafia Heir 四条标题共享同一世界观词汇，封面与文案可批量复用；此类系列书名常指向跨部连载，推断页面更厚。",
-        "indexes": [5, 31, 34, 53, 55]
+        "indexes": [
+          5,
+          31,
+          34,
+          53,
+          55
+        ]
       },
       {
         "cluster": "family-betrayal-comeuppance",
         "count": 9,
         "why": "与项目现有故事（I Went Blind So She Could Shine）同属家庭背叛—反噬题材，标题已自带冲突钩子，适合短视频前 3 秒；多线复仇结构推断章数较多。",
-        "indexes": [1, 3, 13, 20, 42, 48, 50, 62, 44]
+        "indexes": [
+          1,
+          3,
+          13,
+          20,
+          42,
+          48,
+          50,
+          62,
+          44
+        ]
       },
       {
         "cluster": "werewolf-alpha",
         "count": 3,
         "why": "Alpha / Rejected 是平台常驻热门标签，标题标签词明确，读者匹配成本低。",
-        "indexes": [27, 35, 52]
+        "indexes": [
+          27,
+          35,
+          52
+        ]
       },
       {
         "cluster": "suspense",
         "count": 2,
         "why": "倒计时与被困结构（时间循环、门后被困）与现有短视频叙事节奏一致，适合做悬念型素材。",
-        "indexes": [43, 7]
+        "indexes": [
+          43,
+          7
+        ]
       },
       {
         "cluster": "video-featured",
         "count": 1,
         "why": "视频 23–28 秒静止展示的目标书，与 data/story.en.json 同书，推广口径必须优先对齐。",
-        "indexes": [36]
+        "indexes": [
+          36
+        ]
       }
     ],
     "batch": [
