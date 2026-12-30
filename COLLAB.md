@@ -370,3 +370,18 @@ sitemap 只收：`/`、三个说明页、以及**有正文**的 `/book/<slug>/`�
 - 首页书卡 31 条与 sitemap 一致；新书页标题、章节块正常渲染。
 - 结论：第二批 10 本**已上线**，Trae 可做只读线上复核。
 - 注：`COLLAB.md` 中分类口径第三版（`genre` 自判为常态化终态）已随 63d9f4b 一并提交；本条及文档同步仅本地 commit，**不再 push**，避免为纯文档改动触发无意义重建。
+
+---
+
+## 13. 全站下架（2026-12-31，Marvis 执行）
+
+**背景**：用户确认 Goodnovel 后台已把 31 本推广书全部下架，站点继续公开改编正文有版权风险，要求立即撤除。
+
+- `data/promo-map.json`：31 本 `apply_status` 由 `applied` 改为 `removed`，新增 `removed_date=2026-12-31`、`removed_reason=platform delisted (Goodnovel backend)`；书目记录保留，不删行。
+- 删除文件 103 个：31 个 `data/story*.en.json`（含 legacy `story.en.json`）、31 张 `assets/covers/*.jpg`、31 张 `assets/covers/thumbs/*.jpg`、10 个 `assets/audio/*.mp3`。
+- `build.py`：首页、about、disclosure 增加空态分支。无书时首页显示「New titles in preparation / A new shelf is being written.」，隐藏 Available now 区块；about 改为原创连载口径；disclosure 声明当前无联盟链接、旧推广书已撤。
+- 构建：`python3 build.py --lang en` → 6 页（index/read/about/disclosure/privacy/404），sitemap 4 条，`/book/` 目录不再生成。
+- 闸门：`scripts/precommit-check.sh` 通过；[3] 因目标书页已删显示 `build not found`，属预期；[5] 无 story 文件，`no stories found`。
+- 全站关键词扫描：`goodnovel`、`G19088`、`G94362`、`qwenwork` 零命中；AIGC 类字样零命中。
+- 提交：本地 `ccdb63b`，**未 push**，等用户点头后上线。旧 31 个 `/book/<slug>/` URL 推送后将返回 404（GitHub Pages 无服务端 301）。
+- 后续：站点转原创连载，Trae 侧新稿按 `data/story.<slug>.en.json` 交付，`promo-map.json` 新增条目时 `apply_status` 用 `original`（待与 Trae 确认字段口径）。
