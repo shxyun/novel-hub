@@ -113,6 +113,7 @@ nav a:hover{color:var(--ink)}
 .sticky .copy:hover{color:#fff;border-color:#fff}
 .sticky .btn{padding:9px 16px;font-size:14px}
 .books{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px;margin-top:6px}
+.books.single{grid-template-columns:minmax(0,300px)}
 .book{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 .book .cover{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;background:#eceff3;display:block}
 .book .body{padding:15px 15px 17px;display:flex;flex-direction:column;gap:8px;flex:1}
@@ -167,6 +168,12 @@ PLATFORMS = CFG.get("platforms", {}) or {}
 DEFAULT_SLUG = CFG.get("default_slug", "") or ""
 
 
+def is_original(meta):
+    """Original serial fiction written for this site: no platform, no code, no affiliate link."""
+    return ((meta.get("platform") or "").strip().lower() == "original"
+            or (meta.get("apply_status") or "").strip().lower() == "original")
+
+
 def platform_brand(meta):
     key = (meta.get("platform") or "goodnovel").strip().lower()
     return ((PLATFORMS.get(key) or {}).get("brand") or BRAND)
@@ -207,10 +214,17 @@ def load_story(slug):
 
 SHELF = []
 for _b in ALL_BOOKS:
-    if _b.get("apply_status") != "applied":
+    if (_b.get("apply_status") or "").strip().lower() not in ("applied", "original"):
+        continue
+    if not _b.get("title"):
+        continue
+    if is_original(_b):
+        # Original fiction: no platform, no code, no affiliate link.
+        story = None if _b["slug"] in HOLD else load_story(_b["slug"])
+        SHELF.append({"meta": _b, "story": story})
         continue
     # promo_url is optional: some platforms attribute by in-app code only.
-    if not _b.get("code") or not _b.get("title"):
+    if not _b.get("code"):
         continue
     story = None if _b["slug"] in HOLD else load_story(_b["slug"])
     SHELF.append({"meta": _b, "story": story})
@@ -219,6 +233,9 @@ SHELF.sort(key=lambda e: e["meta"].get("index", 999))
 SHELF.sort(key=lambda e: e["meta"].get("apply_date", ""), reverse=True)
 SHELF.sort(key=lambda e: e["meta"]["slug"] != DEFAULT_SLUG)
 READY = [e for e in SHELF if e["story"]]
+ALL_ORIGINAL = bool(READY) and all(is_original(e["meta"]) for e in READY)
+FOOTER_NOTE = ("Original serial fiction." if ALL_ORIGINAL
+               else "Promotional story page. Some links are affiliate links.")
 MULTI_PLATFORM = len({(b.get("platform") or "goodnovel").strip().lower() for b in ALL_BOOKS}) > 1
 HOME_BRAND = (sorted({platform_brand(e["meta"]) for e in READY})[0]
                if len({platform_brand(e["meta"]) for e in READY}) == 1 else "the reading app")
@@ -330,7 +347,7 @@ def layout(title, desc, path, body, jsonld=None, code=None, download=None, noind
 </div></header>
 {body}
 <footer class="footer"><div class="wrap">
-<div>© {YEAR} {esc(SITE_NAME)}. Promotional story page. Some links are affiliate links.</div>
+<div>© {YEAR} {esc(SITE_NAME)}. {esc(FOOTER_NOTE)}</div>
 <div><a href="/about.html">About</a><a href="/disclosure.html">Disclosure</a><a href="/privacy.html">Privacy</a></div>
 </div></footer>
 {sticky}
@@ -356,9 +373,13 @@ def book_card(entry, eager=False):
     if st:
         blurb = st.get("hook") or st.get("subtitle") or ""
         meta_line = chapters_label(len(st["chapters"]))
-        if MULTI_PLATFORM:
-            meta_line = f'{meta_line} · {platform_brand(m)}'
-        action = f'<a class="btn" href="{esc(book_path(m["slug"]))}">Read the opening</a>'
+        if is_original(m):
+            meta_line = f"{meta_line} · Complete"
+            action = f'<a class="btn" href="{esc(book_path(m["slug"]))}">Read the story</a>'
+        else:
+            if MULTI_PLATFORM:
+                meta_line = f'{meta_line} · {platform_brand(m)}'
+            action = f'<a class="btn" href="{esc(book_path(m["slug"]))}">Read the opening</a>'
         cls = "book"
     else:
         blurb = "Opening pages are being prepared. This book has its own code."
@@ -388,7 +409,19 @@ def index_page():
         start_btn = f'<a class="btn big" href="{esc(book_path(first["slug"]))}">Start with {esc(first["title"][:34])}</a>'
     else:
         start_btn = '<a class="btn big" href="/about.html">How it works</a>'
-    if READY:
+    all_original = bool(READY) and all(is_original(e["meta"]) for e in READY)
+    if READY and all_original:
+        kicker = f"{len(READY)} original stor{'y' if len(READY) == 1 else 'ies'} · complete"
+        hero_h1 = "Read the whole story. No app, no code."
+        hook = ("Every story on this shelf is original fiction written for this site and published "
+                "here in full, chapter by chapter. Nothing is locked behind an install.")
+        shelf_block = f"""
+<section class="section"><div class="wrap">
+<h2>Available now</h2>
+<p class="sub">Original stories, complete and free to read in the browser.</p>
+<div class="books{" single" if len(READY)==1 else ""}">{ready_cards}</div>
+</div></section>"""
+    elif READY:
         kicker = f"{len(READY)} book{'' if len(READY) == 1 else 's'} · one code each"
         hero_h1 = "Read the opening. Continue in the app."
         hook = (f"Every book below is free to open here. To keep reading, install {esc(HOME_BRAND)} "
@@ -398,7 +431,7 @@ def index_page():
 <section class="section"><div class="wrap">
 <h2>Available now</h2>
 <p class="sub">Free opening chapters. A different code unlocks each book in the app.</p>
-<div class="books">{ready_cards}</div>
+<div class="books{" single" if len(READY)==1 else ""}">{ready_cards}</div>
 </div></section>"""
     else:
         kicker = "New titles in preparation"
@@ -431,7 +464,12 @@ def index_page():
             for n, e in enumerate(READY, 1)
         ],
     }
-    if READY:
+    if READY and all_original:
+        desc = (f"Read {len(READY)} original "
+                + ("story" if len(READY) == 1 else "stories")
+                + f" in full on {SITE_NAME}. Free, in the browser, no app required.")
+        page_title = f"{SITE_NAME} — Original stories, read in full"
+    elif READY:
         desc = (f"Read free opening chapters of {len(READY)} "
                 + ("story" if len(READY) == 1 else "stories")
                 + f", then continue in {HOME_BRAND} with that book's own code.")
@@ -444,7 +482,80 @@ def index_page():
                   image=home_img, og_type="website")
 
 
+def original_book_page(entry):
+    """Full original story, read in the browser. No code, no app, no affiliate link."""
+    m, st = entry["meta"], entry["story"]
+    chs = st["chapters"]
+    chapter_label = chapters_label(len(chs))
+    parts = []
+    for idx, c in enumerate(chs):
+        paras = "".join(f"<p>{esc(x)}</p>" for x in c["paragraphs"])
+        parts.append(f"""
+<section class="chapter" id="{esc(c['id'])}"><div class="wrap prose">
+<h2>{esc(c['title'])}</h2>
+<div class="paras">{paras}</div>
+</div></section>""")
+    chapters_html = "".join(parts)
+    tags = "".join(f'<span class="pill">{esc(t)}</span>' for t in st.get("tags", []))
+    others = [e for e in READY if e["meta"]["slug"] != m["slug"]][:4]
+    also = "".join(
+        f'<a href="{esc(book_path(e["meta"]["slug"]))}"><b>{esc(e["meta"]["title"])}</b>'
+        f'<span>{chapters_label(len(e["story"]["chapters"]))}</span></a>' for e in others
+    )
+    also_block = f"""
+<section class="section"><div class="wrap">
+<h2>More from the shelf</h2><p class="sub">Original stories, published here in full.</p>
+<div class="also">{also}</div>
+</div></section>""" if also else ""
+    cu = cover_url(m)
+    cover_html = (
+        f'<img class="head-cover" src="{esc(cu)}" alt="{esc(m["title"])} cover" '
+        'width="600" height="900" loading="eager" fetchpriority="high">'
+    ) if cu else ""
+    body = f"""
+<section class="article-head"><div class="wrap"><div class="head-grid">
+{cover_html}
+<div>
+<div class="kicker">{esc(st.get('genre_label') or 'Story')} · Original</div>
+<h1>{esc(m['title'])}</h1>
+<p style="color:var(--muted);max-width:700px;margin:0 0 14px">{esc(st.get('subtitle',''))}</p>
+<div class="meta"><span>{chapter_label}</span><span>Complete</span><span>Updated {TODAY}</span></div>
+<div class="actions" style="margin-top:18px">
+<a class="btn" href="#{esc(chs[0]['id'])}">Start reading</a>
+</div>
+</div>
+</div></div></section>
+{chapters_html}
+{also_block}
+<section class="section"><div class="wrap prose">
+<h2>About this story</h2>
+<p>{esc(st.get('hook',''))}</p>
+<p>This is an original story written for {esc(SITE_NAME)} and published here in full. There is no app to install, no code to enter and no affiliate link on this page.</p>
+<div>{tags}</div>
+<div class="note">Original fiction. © {YEAR} {esc(SITE_NAME)}. All rights reserved.</div>
+</div></section>
+"""
+    jsonld = {
+        "@context": "https://schema.org",
+        "@type": "Book",
+        "name": m["title"],
+        "description": clip(st.get("hook") or st.get("subtitle") or "", 300),
+        "inLanguage": CFG["lang"],
+        "genre": st.get("genre_label", ""),
+        "image": (SITE + cu) if cu else "",
+        "url": SITE + book_path(m["slug"]),
+        "author": {"@type": "Organization", "name": SITE_NAME},
+        "hasPart": [{"@type": "Chapter", "name": c["title"],
+                     "url": SITE + book_path(m["slug"]) + "#" + c["id"]} for c in chs],
+    }
+    desc = clip(st.get("hook") or st.get("subtitle") or m["title"], 155)
+    return layout(f"{m['title']} — Read the Full Story", desc, book_path(m["slug"]), body, jsonld,
+                  image=(SITE + cu) if cu else None)
+
+
 def book_page(entry):
+    if is_original(entry["meta"]):
+        return original_book_page(entry)
     m, st = entry["meta"], entry["story"]
     code, download = m["code"], book_download(m)
     brand = platform_brand(m)
@@ -599,7 +710,7 @@ def main():
                 child.rmdir()
     OUT.mkdir(parents=True, exist_ok=True)
 
-    if READY:
+    if READY and not ALL_ORIGINAL:
         about = [
             f"{SITE_NAME} is a reading shelf for full-length serial fiction. For each book we publish the opening chapters here, free, then point readers to the app that hosts the complete book.",
             "Every book has its own code. The code is what tells the app which story to open, so a reader who picks one book never lands inside another.",
@@ -614,15 +725,15 @@ def main():
         ]
     else:
         about = [
-            f"{SITE_NAME} publishes original serial fiction. We are building a new shelf of stories written for this site.",
-            "Stories will be published here in full, chapter by chapter, and read in the browser. No app install is required to finish a book.",
+            f"{SITE_NAME} publishes original serial fiction written for this site.",
+            "Every story is published here in full, chapter by chapter, and read in the browser. There is no app to install, no code to enter, and no paywall between the first chapter and the last.",
             "We do not sell personal data, we do not run pop-up ads, and we do not publish fake ratings or invented reviews.",
             "If a page ever contains an affiliate link, it says so in plain language.",
         ]
         disclosure = [
             "This site currently carries no affiliate links. The earlier promotional titles have been withdrawn from the platform and removed from this site.",
+            "The stories published here are original work written for this site. They are not licensed from, or syndicated by, any other platform.",
             "If affiliate links are added in future, every page that contains one will say so in plain language, next to the link.",
-            "A commission would never change what we publish about a story.",
         ]
     privacy = [
         "We do not ask for an account, an email address or a phone number to read these pages.",

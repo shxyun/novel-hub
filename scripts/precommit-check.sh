@@ -13,11 +13,11 @@ grep -rnE "1[3-9][0-9]{9}" . --exclude-dir=.git --exclude-dir=dist \
 echo "[2b] phone numbers in build output"
 grep -rnE "1[3-9][0-9]{9}" dist 2>/dev/null | grep -vE 'aicover/' || echo "  clean"
 echo "[3] promo code in build output"
-PAGE="dist/en/book/i-went-blind-so-she-could-shine/index.html"
-if [ -f "$PAGE" ]; then
-  n=$(grep -c "G19088" "$PAGE" || true)
-  echo "  book page code hits: ${n:-0}"
-  [ "${n:-0}" -ge 1 ] || echo "  WARN: code missing on book page"
+# Site is original-only since 2026-12-31: no book page may carry a platform code.
+if [ -d dist/en/book ]; then
+  n=$(grep -rl "G19088" dist/en/book 2>/dev/null | wc -l | tr -d " ")
+  echo "  book pages carrying a promo code: ${n:-0}"
+  [ "${n:-0}" -eq 0 ] || echo "  WARN: promo code still present on book pages"
 else
   echo "  build not found"
 fi

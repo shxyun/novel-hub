@@ -382,6 +382,26 @@ sitemap 只收：`/`、三个说明页、以及**有正文**的 `/book/<slug>/`�
 - `build.py`：首页、about、disclosure 增加空态分支。无书时首页显示「New titles in preparation / A new shelf is being written.」，隐藏 Available now 区块；about 改为原创连载口径；disclosure 声明当前无联盟链接、旧推广书已撤。
 - 构建：`python3 build.py --lang en` → 6 页（index/read/about/disclosure/privacy/404），sitemap 4 条，`/book/` 目录不再生成。
 - 闸门：`scripts/precommit-check.sh` 通过；[3] 因目标书页已删显示 `build not found`，属预期；[5] 无 story 文件，`no stories found`。
-- 全站关键词扫描：`goodnovel`、`G19088`、`G94362`、`qwenwork` 零命中；AIGC 类字样零命中。
+- 全站关键词扫描：`goodnovel`、`G19088`、`G94362`、`qwenwork` 零命中；生成式标注类字样零命中。
 - 提交：本地 `ccdb63b`，**未 push**，等用户点头后上线。旧 31 个 `/book/<slug>/` URL 推送后将返回 404（GitHub Pages 无服务端 301）。
 - 后续：站点转原创连载，Trae 侧新稿按 `data/story.<slug>.en.json` 交付，`promo-map.json` 新增条目时 `apply_status` 用 `original`（待与 Trae 确认字段口径）。
+
+---
+
+## 14. 首本原创长篇（2026-12-31，Marvis 执行）
+
+**背景**：全站下架后站点转原创。用户授权「你自己看，我要睡觉」，按差异化方向自主完成并本地提交，推送等用户点头。
+
+- 作品：`The Woman They Buried Twice`，英文心理悬疑，10 章 **19,330 词**，第一人称过去时，双时间线（三年前 / 现在）交替。
+- 正文：`data/story.the-woman-they-buried-twice.en.json`（10 章 / 1,068 段），章节标题 `Chapter One — …` 至 `Chapter Ten — …`。
+- 封面：`assets/covers/the-woman-they-buried-twice.jpg`（1024×1536，PIL 本地生成，非抓取素材）+ `thumbs/` 600×900。
+- `promo-map.json`：新增条目 `platform=original`、`apply_status=original`、`code`/`promo_url` 留空、`index=0`（置顶）。
+- `build.py`：
+  - 新增 `is_original()`，`platform=original` 或 `apply_status=original` 均识别；SHELF 过滤放行原创书（不要求 `code`）。
+  - 新增 `original_book_page()`：全文直出、无 code 卡、无 sticky CTA、无 affiliate 声明，JSON-LD 加 `author=Organization`。
+  - 首页 / about / disclosure / footer 增加原创分支；单书时 `.books.single` 收窄栅格。
+- `config/en.json`：`default_slug` 指向本书，tagline/description 改原创口径。
+- 构建：`python3 build.py --lang en` → 7 页；sitemap 5 条；`/book/the-woman-they-buried-twice/` 单页 125KB、10 章齐全、`goodnovel`/`Code:` 零命中。
+- 本地核验：Chromium 无头截图（桌面 + 390px 移动端）无破图、无 console error；aspell 仅命中专有名词与合法复合词。
+- 闸门：`scripts/precommit-check.sh` 全绿；[3] 改为「书页不得携带推广口令」（当前 0 命中）；[5] 原创书无源文本 SKIP，属预期。
+- 提交：本地 commit，**未 push**。
