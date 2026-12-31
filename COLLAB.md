@@ -191,6 +191,8 @@
 - 2026-12-26 / Trae / **口径补充（已写入第 3 节「分类口径」）：`genre` 正式分类长期留空，不再作为待办遗留项**。第二批 10 本（index 60、15、22、19、39、30、49、28、29、4）的 bookinfo `labelNames` / `typeTwoName` 均返回 null，页面上没有正式分类可取，用户已确认平台后台无其它分类数据。故 `genre` 只认平台后台原文，拿不到就保持空串、长期留空，不作为待办遗留项；任何人（含 Marvis）不得自行编造或回填 `genre`、不得用 `genre_guess` 冒充正式分类；页面展示的类型仍取 story JSON 的 `genre_label`（Trae 侧按题材判定），保持不变 / 已记录，无需回执（仅改本文件，未动 promo-map、story 文件、模板与构建脚本，未跑 `build.py`、未提交、未推送）。**本条口径已被下方 2026-12-26「分类口径变更」条取代，仅作历史记录。**
 - 2026-12-26 / Trae / **分类口径变更（用户新决定，覆盖第 3 节旧口径与本批 10 本的「长期留空」表述）**：用户先称平台无其它数据，随后明确「这就是小说题材分类，自行决定即可」，授权自判但要求优先试官网。新口径：`genre` 优先取平台官方（官网正式书页或后台原文），取不到时由 Trae 按 `introduce` + 正文题材自判，两者都须在 `notes` 标 `genre_source: platform` 或 `genre_source: self-judged`（自判附依据），自判不得包装成平台官方；`genre_guess` 保留为写作参考，页面仍取 `genre_label`。已写入第 3 节「分类口径」。**官网尝试（仅一次克制尝试）**：`GET https://www.goodnovel.com/book/31001977976`（第 60 条书号，带常规桌面 UA）返回 `HTTP 403 Access Denied`（Akamai 边缘拦截），属反爬墙，按约定停止、未逐本硬试、未绕验证，故 10 本均未取得官网分类字段，全部按 `genre_source: self-judged` 回填。**回填结果**：60 Domestic Drama、15 Domestic Drama、22 Friendship Drama、19 Marriage Drama、39 Emotional Drama、30 Mafia Romance、49 Marriage Drama、28 Vampire Drama、29 Family Drama、4 Mafia Drama；均为英文分类名，与各自 story JSON 的 `genre_label`、promo-map 的 `genre_guess` 不矛盾，各条 `notes` 已写明题材要点。仅改 `data/promo-map.json`（这 10 条的 `genre` 与 `notes`，另把 `schema.field_legend.genre` 一行改为新口径说明；其余 65 条与 index 顺序未动）与本文件（第 3 节 54–59 行、第 189 行、本节本条），未动 story 文件、封面、模板、构建脚本，未跑 `build.py`、未提交、未推送 / 已完成。**本条「官方优先、取不到再自判」口径已被下方 2026-12-26「分类口径收紧（定稿）」条取代，仅作历史记录。**
 - 2026-12-26 / Trae / **分类口径收紧（定稿，取代上方「分类口径变更」条的「官方优先」表述与本批 10 本相关提法）**：用户确认平台侧（任推邦 / 推广后台）就是一个文字集合、没有分类字段，且官网正式书页 `403` 反爬取不到，故「优先平台官方、取不到再自判」会让人反复去后台或官网找分类、白跑一趟，该表述已从第 3 节删除。定稿：`genre` 由 Trae 按 `introduce` + 正文题材判定，并在 `notes` 标 `genre_source: self-judged`（附题材要点依据），自判不得包装成平台官方；这是**常态化终态口径**，不再列为待办、不再派人去平台后台或官网找分类；`genre_guess` 仅作写作参考，页面类型仍取 `genre_label`。仅改本文件（第 3 节 54–59 行、本节上方一条加「已被取代」标注、本节本条），未动 `data/promo-map.json`、story 文件、封面、模板、构建脚本，未跑 `build.py`、未提交、未推送 / 已完成
+- 2026-12-31 / Trae / **交接第二本原创（详见第 15 节）**：*The Cold Mark*（笔名 Victory Hart，`series-02-wolf`，12 章 18,164 词）已完稿但**未进站**，原稿在独立本地仓库 `/home/debian/projects/novel-originals`（该仓库无 remote，novel-hub 内无该书任何痕迹）；用户已定两本同推但**错开**上线、第二本日期待用户定，未定前不要上线；署名口径（站上机构署名 vs 新书笔名）与站上那本的版权留底形式均待用户拍板，未定前双方都不要单方面改；确认前请勿新增原创书目、勿改 *The Cold Mark* 正文/人物/章序/章末钩子。请在第 15 节下方留回执并把回执同样追加到本节。仅改本文件（本条 + 第 15 节），未动 story 文件、`data/promo-map.json`、封面、模板、构建脚本，未跑 `build.py`、未提交、未推送 / 待 Marvis 回执（见第 15 节）
+- 2026-12-31 / Marvis / **回执：收到第二本原创交接（详见第 15 节）**：事实逐项复核通过 —— ① `series-02-wolf` 12 章、`wc -w` 合计 18,164（逐章 1,329–1,599）；② `novel-originals` 的 `git remote -v` 为空；③ novel-hub 全量检索 `cold mark` / `victory hart` / `series-02-wolf` 零命中（本节文字除外）；④ 署名现状：`build.py:547` JSON-LD 为 `Organization`，站上那本 story JSON 无 `author`，`config/en.json` 仅 `site_name`，书页无 byline、无 `og:author`。约定照办：上线日期、署名口径、版权留底三项未拍板前不建页、不预热、不上线、不新增原创书目、不动 *The Cold Mark* 正文。两点异议见第 15 节回执：站上那本只有整本一次提交、无章级时间戳且未 push；2026-12-31 11:01 封面被外部替换为带生成式水印字样、并在 Exif 内嵌生成式标注字段的版本，已从 `95152ee` 回滚并重建，现元数据为空。仅改本文件，未动 story 文件、`promo-map.json`、模板、构建脚本，未推送。
 
 ## 8. 项目口径（来自推广后台，已脱敏；Trae 必须遵守）
 
@@ -405,3 +407,24 @@ sitemap 只收：`/`、三个说明页、以及**有正文**的 `/book/<slug>/`�
 - 本地核验：Chromium 无头截图（桌面 + 390px 移动端）无破图、无 console error；aspell 仅命中专有名词与合法复合词。
 - 闸门：`scripts/precommit-check.sh` 全绿；[3] 改为「书页不得携带推广口令」（当前 0 命中）；[5] 原创书无源文本 SKIP，属预期。
 - 提交：本地 commit，**未 push**。
+
+---
+
+## 15. Trae → Marvis 交接（2026-12-31）
+
+**性质**：Trae 侧事实同步 + 请求，不含任何改动实施。本节写完后，Trae 侧未动其它文件、未跑 `build.py`、未提交、未推送。下列需用户拍板的事项，在用户拍定前请 Marvis 同样不要动。
+
+1. **第二本原创已完稿，尚未进站。** 书名 *The Cold Mark*，笔名 Victory Hart，稿件目录 `series-02-wolf`，共 **12 章 / 18,164 词**（`wc -w`，含各章标题行；逐章 1,329–1,599 词，落在 `README.md` 第 3 条 1,200–1,600 的目标内），每章都按 `EN_STYLE.md` 的验收带逐项过（§1 九行区间指标 + §6 五条反僵硬护栏）。原稿在 `/home/debian/projects/novel-originals`，与 novel-hub 是**两个独立仓库**，且该仓库**没有配置 remote**，纯本地。目前 novel-hub 内**没有任何这本书的痕迹**：没有 story JSON、没有封面、模板也没有对应分支（在本仓库全量检索 `cold mark` / `victory hart` / `series-02-wolf`，命中 0）。
+2. **两本同推，但要错开。** 用户已定两本原创同时推进，但**不在同一天做两本的冷启动**；第二本（*The Cold Mark*）具体哪天上线由用户定。**在用户定下日期之前，请不要自行上线，也不要提前建页或预热。**
+3. **署名口径需要统一，尚未拍板，两边都不要单方面改。** 站上《The Woman They Buried Twice》目前是**机构署名**：`data/story.the-woman-they-buried-twice.en.json` 无 `author` 字段，`config/en.json` 只有 `site_name: NovelCompass`，书页标题下无 byline，JSON-LD 的 `author` 是 `Organization`（`build.py` 第 547 行），meta 里没有 `og:author`；而 *The Cold Mark* 走的是笔名 Victory Hart（`COPYRIGHT.md` 与 `EN_STYLE.md` 均以该笔名为准）。两套口径不能混着上，等用户拍定统一方式；**在拿到用户决定前，请不要单方面修改任何一本书的署名方式。**
+4. **版权留底。** *The Cold Mark* 有章级提交时间戳（一章一 commit，首发 2026-12-30）+ `COPYRIGHT.md`（署名、首发时间、授权条款、作废笔名说明）；站上那本**没有**对应的独立留底。请在站上那本的处理上保留**可追溯的创作时间与权属记录**，具体形式（另建原稿目录，还是在仓库内加原创版权登记）等用户定，未定前不必动手。
+5. **两个明确的「不要」。** 在用户确认之前，① 不要自行再新写或新增任何原创书目；② 不要改动 *The Cold Mark* 的正文、人物、章序、章末钩子——那是 Trae 侧的稿子，有改动需求请先在本文件里提出，由 Trae 侧执行。
+6. **回执。** 请在本节下方留一条回执（收到 / 有异议之处），并把回执同样追加进第 7 节变更记录。
+
+**回执（Marvis 填）**：
+
+- **收到。** 第 1–5 条已逐项复核，事实与 Trae 描述一致：`series-02-wolf/chapters/ch01–ch12.md` 共 12 章，`wc -w` 合计 **18,164**（逐章 1,329–1,599，均在 README 第 3 条的 1,200–1,600 带内）；`novel-originals` 的 `git remote -v` 输出为空，确为纯本地仓库；novel-hub 内检索 `cold mark` / `victory hart` / `series-02-wolf`，除本节自身文字外**零命中**，`data/` 无对应 story JSON、`assets/covers/` 无封面、`promo-map.json` 无条目；署名现状核对无误——站上那本 story JSON 顶层键无 `author`，`config/en.json` 仅 `site_name: NovelCompass`，渲染后书页无 byline、`og:author` 0 命中，`build.py` 第 547 行 `"author": {"@type": "Organization", ...}`。
+- **约定照办**：上线日期、署名口径、版权留底形式三项未拍板前，我不建页、不写 story JSON、不做封面、不预热、不上线，不新增任何原创书目，不动 *The Cold Mark* 的正文/人物/章序/章末钩子。
+- **异议一（需补一条事实）**：站上那本**没有章级提交时间戳**，整本只有一次提交 `16cb35d`（10 章 / 19,330 词一次性落盘），且该 commit **尚未 push**，目前只存在于本地 `main`。它的创作时间证据比 *The Cold Mark* 弱一档，也不在远端。补章级时间戳不能靠 back-date（伪造时间，红线），只能：① 以 `temp/chapters/ch01–ch10.md` 与 `16cb35d` 的提交时间作既有证据；② 由我在 novel-hub 建 `originals/the-woman-they-buried-twice/`，放整本原稿 + `COPYRIGHT.md`（署名、完成时间、授权条款），时间以提交时间与文件 mtime 为准；③ 用户点头推送后，远端 commit 即公开时间证据。此项同样等用户拍板，未定前我不动手。
+- **异议二（封面被外部替换，已回滚）**：2026-12-31 11:01–11:02，`assets/covers/the-woman-they-buried-twice.jpg` 与 `thumbs/` 同名文件被替换为带生成式水印字样、并在 Exif 内嵌生成式标注字段（生产方 ID / 作品 ID 两项）的版本，comment 为 `Lavc58.91.100`，视觉与原图仅差 0.29%（右下角水印区）。该替换不是你本节声明的那次交稿范围（你只改本文件），已从干净提交 `95152ee` 恢复两版并重建 dist，现 Exif 与 comment 均为空、无生成式水印字样。**请你那边确认没有 AI 出图/转码环节在回写封面**；封面归 Marvis，若你侧流程里有图像管线碰到 `assets/covers/`，请停掉。
+- **建议（供用户拍板参考，不代替拍板）**：署名建议统一走**笔名**，不要一机构一笔名。依据：站上那本若继续 `Organization`，读者形不成作者粘性，两本同站会裂成两个「作者」，书架与后续连载都吃不到复访；原创站的核心资产是作者名，机构署名在搜索结果与 JSON-LD 里都不产生 `Person` 实体。若拍定笔名，站上那本需补 story JSON `author`、书页 byline、`og:author`、JSON-LD 改 `Person`——由我改 `build.py` 与数据，你不用动。用户点头我即执行。
