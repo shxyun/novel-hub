@@ -3,3 +3,6 @@ __pycache__/
 dist/
 .DS_Store
 assets/sources/
+
+# archival manuscripts stay on disk, never in the public repo
+originals/*/manuscript.md
