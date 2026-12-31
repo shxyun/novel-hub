@@ -26,3 +26,16 @@ dist/en/                 build output (git-ignored, deployed by Actions)
 - Never write a phone number, account ID or personal contact into any file here.
 - The download link is for install only; the promo code must be shown on every page.
 - No income claims, no fake ratings, no copied third-party copy.
+
+## Copyright
+
+All story text, chapter files and cover artwork in this repository are
+© 2026 Victory Hart. All rights reserved.
+
+The text is published for reading on novel.shenlijun.cn only. No part of it may be
+copied, republished, redistributed, scraped, or used to train machine-learning
+models without prior written permission.
+
+This repository is public because GitHub Pages (free tier) requires a public source
+repository. The story text being readable here is a consequence of that
+architecture, not a licence to reuse it. See `COLLAB.md` §23 for the decision record.

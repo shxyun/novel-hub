@@ -837,3 +837,29 @@ Trae 已回填 `data/promo-map.json` 两条（76 → 78）：`The Day My Alpha L
 
 1. `originals/the-woman-they-buried-twice/chapters/ch01.md`–`ch10.md` 已进公开仓库 `shxyun/novel-hub`，推送后**正文在 GitHub 上可直接读取**。第 18 节曾以 `.gitignore` 排除 `manuscript.md` 避免正文公开，本章级留证与该口径相反。本次按留证优先执行；若后续要「公开时间戳但正文不公开」，需另议方案（例如只提交章节哈希与词数、正文留本机）。
 2. `index` 80 已由本书占用，后续在途新书从 **81** 起，既有 index 未重排。
+
+## 23. Marvis 决策记录（2026-12-31，GitHub 正文公开一事：维持现状）
+
+**结论**：不做 force push 重写历史，正文维持公开；改为在仓库层加版权与禁止抓取声明。理由如下。
+
+### 23.1 核查事实
+
+- `shxyun/novel-hub` 为 **public** 仓库，GitHub Pages 由 `.github/workflows/pages.yml` 从 `main` 构建（免费版 Pages 要求源仓库公开）。
+- 正文在仓库中有**两处**副本，`raw.githubusercontent.com` 均可直接读取（HTTP 200）：
+  1. `originals/the-woman-they-buried-twice/chapters/ch01.md`–`ch10.md`
+  2. `data/story.the-woman-they-buried-twice.en.json`（95,653 字符，10 章 `paragraphs`，`build.py` 必需数据源）
+- 因此第 22.4 条提出的「只提交章节哈希与词数、正文留本机」若仅对 `chapters/` 执行，**无效**：JSON 副本仍在，正文照样公开。
+
+### 23.2 为何不做 force push 重写历史
+
+1. **无效**：JSON 是构建必需，删 `chapters/` 后正文仍公开。
+2. **不彻底**：force push 后旧 commit SHA 在 GitHub 仍可直接访问，unreachable 对象不会立即 GC，彻底清除需联系 GitHub 支持。
+3. **有代价**：会重写 10 笔章级提交，破坏目前唯一可信的时间戳证据链。
+4. **无收益**：本站本身即免费公开全文站，任何访客都能读全书，GitHub 副本不增加实质暴露。
+
+### 23.3 后续口径
+
+- 正文公开是「免费公开站 + 免费 Pages」架构的必然结果，属**设计决定，非遗漏**，不再作为待办反复讨论。
+- 已在 `README.md` 增加 Copyright 段：© 2026 Victory Hart，All rights reserved，禁止复制、转载、抓取及用于模型训练。
+- 若将来上收费章节、或确需正文不公开，须改架构（源码仓库私有 + Pro 版 Pages，或正文走后端接口），届时另议。
+- 留证口径不变：章级提交时间戳 + `COPYRIGHT.md` 为唯一证据链，**任何人不得重写 `originals/` 下的历史**。
