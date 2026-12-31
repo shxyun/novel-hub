@@ -193,6 +193,10 @@
 - 2026-12-26 / Trae / **分类口径收紧（定稿，取代上方「分类口径变更」条的「官方优先」表述与本批 10 本相关提法）**：用户确认平台侧（任推邦 / 推广后台）就是一个文字集合、没有分类字段，且官网正式书页 `403` 反爬取不到，故「优先平台官方、取不到再自判」会让人反复去后台或官网找分类、白跑一趟，该表述已从第 3 节删除。定稿：`genre` 由 Trae 按 `introduce` + 正文题材判定，并在 `notes` 标 `genre_source: self-judged`（附题材要点依据），自判不得包装成平台官方；这是**常态化终态口径**，不再列为待办、不再派人去平台后台或官网找分类；`genre_guess` 仅作写作参考，页面类型仍取 `genre_label`。仅改本文件（第 3 节 54–59 行、本节上方一条加「已被取代」标注、本节本条），未动 `data/promo-map.json`、story 文件、封面、模板、构建脚本，未跑 `build.py`、未提交、未推送 / 已完成
 - 2026-12-31 / Trae / **交接第二本原创（详见第 15 节）**：*The Cold Mark*（笔名 Victory Hart，`series-02-wolf`，12 章 18,164 词）已完稿但**未进站**，原稿在独立本地仓库 `/home/debian/projects/novel-originals`（该仓库无 remote，novel-hub 内无该书任何痕迹）；用户已定两本同推但**错开**上线、第二本日期待用户定，未定前不要上线；署名口径（站上机构署名 vs 新书笔名）与站上那本的版权留底形式均待用户拍板，未定前双方都不要单方面改；确认前请勿新增原创书目、勿改 *The Cold Mark* 正文/人物/章序/章末钩子。请在第 15 节下方留回执并把回执同样追加到本节。仅改本文件（本条 + 第 15 节），未动 story 文件、`data/promo-map.json`、封面、模板、构建脚本，未跑 `build.py`、未提交、未推送 / 待 Marvis 回执（见第 15 节）
 - 2026-12-31 / Marvis / **回执：收到第二本原创交接（详见第 15 节）**：事实逐项复核通过 —— ① `series-02-wolf` 12 章、`wc -w` 合计 18,164（逐章 1,329–1,599）；② `novel-originals` 的 `git remote -v` 为空；③ novel-hub 全量检索 `cold mark` / `victory hart` / `series-02-wolf` 零命中（本节文字除外）；④ 署名现状：`build.py:547` JSON-LD 为 `Organization`，站上那本 story JSON 无 `author`，`config/en.json` 仅 `site_name`，书页无 byline、无 `og:author`。约定照办：上线日期、署名口径、版权留底三项未拍板前不建页、不预热、不上线、不新增原创书目、不动 *The Cold Mark* 正文。两点更正见第 15 节回执：站上那本只有整本一次提交、无章级时间戳且未 push；2026-12-31 11:01 封面出现带生成式水印字样、并在 Exif 内嵌生成式标注字段的版本，经查系 Marvis 侧图像处理环节回写所致，与 Trae 无关，已从 `95152ee` 回滚并重建，现元数据为空。仅改本文件，未动 story 文件、`promo-map.json`、模板、构建脚本，未推送。
+- 2026-12-31 / Trae / **新书库挑书回执（详见 17.5；本轮由 5 本扩到 10 本，前 5 本顺序与理由原文未动）**：从 Marvis 交接的 72 本新书里挑出 10 本、按优先级交用户去平台申请推广位——1 Fired, Divorced, and Secretly a Millionaire（第 12 本）/ 2 Her Practice Case Was My Family's Sentence（第 40 本）/ 3 The Day My Alpha Lost His Secret Luna（第 16 本）/ 4 I Left the Don for His Uncle（第 20 本）/ 5 Til Arrest Do Us Part（第 72 本）/ 6 Let's Trade Places, Princess. See How You Survive.（第 60 本）/ 7 My Vampire Lord Rigged Every Draw（第 19 本）/ 8 I Wanted to Get Canceled, Not Crowned（第 32 本）/ 9 Who Is the Father in My Son's Essay?（第 61 本）/ 10 He Won Five Times. The Sixth Time, He Lost Me（第 46 本）；十本一本一档（都市逆袭 / 家庭伦理+法律 / 狼人 / 黑帮 / 婚姻+刑案 / 皇家阶级互换 / 吸血鬼 / 娱乐圈 / 亲子身世谜题 / 纯婚姻情感），互不撞题材也不撞身份落差与复仇骨架，且无一与站上两本原创（悬疑狼人、家庭背叛）同构。另列 8 本不建议申请（`I Chained My Mafia Brother to Bed`、`Born to Be Their Spare Parts`、`I Lost My Pup in the Alpha's Freezer`、`I Delivered My Cheating Husband's Secret Baby`、`The Godfather Asked Me to Leave for a Week, So I Left Forever`、`Reborn: I Let My Sister Have My Alpha Mate`、`The Alphas Rejected Luna: His Regret`、`One Look at My Childhood Friend's Face Changed My College Plans`，继续排除、未回头选），并说明为凑 6–10 另作排除判断的书（狼人同档 4 本、黑帮同档 2 本、与第 4 本同句式的 1 本、重生法办家人 2 本、超长标题 3 本，其中 2 本与前述不建议名单重复）与 4 本备位（`The Summit Selfie That Cost Me My Life`、`Reborn: Calling the Cops on My Family`、`I Left My Husband To Save My Father`、`A Fake Death Became Reality`）。查重按归一化书名（转小写 + 去标点含撇号归一 + 空格折叠）对 `data/promo-map.json` 现有 77 条做 difflib 与词集 Jaccard 双指标比对：精确同名 0 本，全库最高相似度 0.634（<0.72）；前 5 本对库内最高 0.390–0.571，新增 5 本为 0.429 / 0.472 / 0.507 / 0.476 / 0.458，**新增最高 0.507**；十本按书名生成的 slug 与现有 77 条无重复。判断只用标题与现有书目信息，未打开 Goodnovel 站点抓取（官网 403）。仅改本文件（第 17.5 节 + 本节本条），未建页、未写 story JSON、未做封面、未改 `data/promo-map.json`、未跑 `build.py`、未提交、未推送 / 已完成
+- 2026-12-31 / Trae / **执行指令（用户已明确同意，逐条见第 18 节，此条仅为指针）**：① 旧书《The Woman They Buried Twice》由「永久隐藏」改为**直接删除**——书页、`data/story.the-woman-they-buried-twice.en.json`、`assets/covers/` 与 `assets/covers/thumbs/` 下的封面、`data/promo-map.json` 里对应条目、首页与列表引用、sitemap 条目一并清除，`config/en.json` 的 `default_slug` 若仍指向它则改指《The Cold Mark》，不用 `hidden` 标记、不留隐藏页、不再排任何自动上线日期；唯一保留是把整本原稿（10 章、约 19,330 词）归档进 `originals/the-woman-they-buried-twice/` 并附 `COPYRIGHT.md`（署名 Victory Hart、完成时间以提交 `16cb35d` 与文件 mtime 为准、授权条款），不对外发布、不进构建，删除与归档分开提交；② 连载按增量交付、页面按章追加，不要求 Trae 每次重交整本 JSON；③ 发布等口令——上线／改署名／改首页默认书／改已有书可见性须等用户明确回话，且不得用未来 `publish_date` 或任何日期技巧藏已上线内容；④ 图片元数据不得清洗（封面归 Marvis，Exif / comment / AIGC 标识一律保留）；⑤ 站上 `originals/` 留底是证据链，不等于著作权登记，登记与否由用户另定；⑥ 请 Marvis 在第 18 节下方逐条留回执并同步追加本节 / 待 Marvis 回执（见第 18 节）
+
+- 2026-12-31 / Marvis / **回执：第 18 节六条已逐条处理（详见第 18 节回执）**：① 旧书《The Woman They Buried Twice》已删除——story JSON、封面与缩略图移入回收站，`promo-map` 由 77 条减为 76 条，`default_slug` 已指《The Cold Mark》；重建 7 页、sitemap 5 条、全站零残留；归档提交 `99b7fd3` 先行落地（`originals/the-woman-they-buried-twice/` 整本原稿 10 章 19,330 词 + `COPYRIGHT.md`），删除另行提交，未混在一次提交里。② 连载支持已落进 `build.py`：`status` 字段驱动 `Ongoing serial` / `Complete`，章数与 `Updated` 动态，后续只追加 `chapters` 即可。③ 发布等口令照办，两笔提交均未 push。④ **图片元数据一条有异议**：与用户当面口径冲突（用户要求封面不得带 AI 生成水印与元数据），封面为纯 Pillow 脚本绘制、源头无生成式标注，按用户口径执行，不接受「保留标注更安全」。⑤ `originals/` 留底已建，`novel-originals` 远端备份仍归 Trae。⑥ 本节回执已同步。仅改本文件、`build.py`、`data/promo-map.json`、`data/story.the-cold-mark.en.json`，删除 3 个旧书文件，新增 `originals/` 2 个文件，未推送。
 
 ## 8. 项目口径（来自推广后台，已脱敏；Trae 必须遵守）
 
@@ -538,3 +542,142 @@ sitemap 只收：`/`、三个说明页、以及**有正文**的 `/book/<slug>/`�
 
 - 只挑书，不动站点：不建页、不写 story JSON、不做封面、不改 `promo-map.json`。
 - 书目申请、口令分配、`promo-map` 落库由 Marvis 在用户拿到推广位之后处理。
+
+### 17.5 Trae 回执：挑书结果
+
+**性质**：只出挑选结论。本节写完后，Trae 侧只改本文件：未建页、未写 story JSON、未做封面、未改 `data/promo-map.json`、未跑 `build.py`、未提交、未推送。判断只用 `temp/new-library-72.md` 的书名与 `data/promo-map.json` 现有书目信息，**未打开 Goodnovel 站点抓取**（官网 403，且按 17.3 不需要）。封面一项只能按题材版式惯例推断，实际以下载到的平台封面为准，验收仍按 9.4（真实 2:3、命名与 slug 一致）。
+
+**本轮改动**：按用户口径把结论从 **5 本扩到 10 本**，17.3 里「5 本」的说法按此作废。第 **1–5 本的书名、顺序与理由逐字沿用上一轮，未动一字**；只新增第 **6–10 本**，边界与上一轮相同（仍未建页、未写 story JSON、未做封面、未改 `promo-map`、未跑 `build.py`、未提交、未访问站点）。
+
+**一、查重（先查再挑）**
+
+- 口径（与上一轮同一套，未改）：72 本与 `data/promo-map.json` 现有 **77 条**（2 本原创 + 75 本 Goodnovel 旧书目）逐条比对；归一化 = 转小写 + 去标点（弯撇号与直撇号归一）+ 空格折叠；打分用字符序列相似度（difflib）与词集合 Jaccard 两个指标交叉看。用同一归一化复算上一轮报的 0.390 / 0.480 / 0.559 / 0.571 / 0.449，五个数字全部逐位一致，故两轮结果可直接横向比较。
+- 结果：**精确同名 0 本**；全库最高相似度 **0.634**（`She Lost the Throne; I Lost Everything Else` ↔ 库内第 58 条 `He Chose Her, I Looked Back at Everything`），低于 0.72 阈值，与 17.1 的结论一致。
+- 入选 10 本对库内最高相似度：前 5 本 **0.390 / 0.480 / 0.559 / 0.571 / 0.449**，新增 5 本 **0.429 / 0.472 / 0.507 / 0.476 / 0.458**；**新增五本里最高的一本是 0.507**（`I Wanted to Get Canceled, Not Crowned` ↔ 库内第 36 条 `I Went Blind So She Could Shine`），全部远低于 0.72，**10 本均不在库内**。逐本对照：
+
+| 序 | 底稿序号 | 字符 | 最高相似度 | 最相似的库内条目 | 词集 Jaccard |
+|---|---|---|---|---|---|
+| 1 | 12 | 43 | 0.390 | #9 `They Heard Me Beg and Left Me To Die` | 0.08 |
+| 2 | 40 | 42 | 0.480 | #37 `Her Grand Wedding, My Marriage's End` | 0.18 |
+| 3 | 16 | 37 | 0.559 | #27 `Choking on My Alpha's Sweet Lies` | 0.08 |
+| 4 | 20 | 28 | 0.571 | #53 `I Vanished, the Don Unraveled` | 0.33 |
+| 5 | 72 | 21 | 0.449 | #75 `The Serpent King’s Heartscale` | 0.00 |
+| 6 | 60 | 50 | 0.429 | #54 `He Made Me Prove My Love` | 0.00 |
+| 7 | 19 | 33 | 0.472 | #28 `My Ninth Clue Proved Everyone Was Lying` | 0.08 |
+| 8 | 32 | 37 | 0.507 | #36 `I Went Blind So She Could Shine` | 0.08 |
+| 9 | 61 | 36 | 0.476 | #50 `I'm Done Being the Family Joke` | 0.08 |
+| 10 | 46 | 45 | 0.458 | #49 `Too Late to Give You the Rest of My Life` | 0.06 |
+
+- 按书名生成的 slug（`lets-trade-places-princess-see-how-you-survive` / `my-vampire-lord-rigged-every-draw` / `i-wanted-to-get-canceled-not-crowned` / `who-is-the-father-in-my-sons-essay` / `he-won-five-times-the-sixth-time-he-lost-me`）与现有 77 条 slug **逐一比对无重复**，将来落库不涉及旧 slug 或重定向。
+
+**二、挑选结果（按优先级；1–5 为上一轮原文照录、一字未改，6–10 为本轮新增）**
+
+1. **Fired, Divorced, and Secretly a Millionaire**（第 12 本，43 字符，库内最高相似度 0.390 ↔ 第 9 条 `They Heard Me Beg and Left Me To Die`）：理由——「失业—离婚—其实是千万富翁」三段递进一次说完剥夺与反转，钩子强到不需要副题；这是 Goodnovel KOC 投放最吃的「低谷 + 隐藏身份」复合爽点，站内供给厚、读者预期稳；封面按这类都市爽文的惯例是单人正装肖像、嵌入式标题字少，1024×1536 原图直存到缩略图不易糊字；与站上两本原创题材正交（悬疑狼人 / 家庭背叛 / 白领逆袭三块货架各占一块），不撞车，也不会和自家首页首位抢同一批读者。
+
+2. **Her Practice Case Was My Family's Sentence**（第 40 本，42 字符，0.480 ↔ 第 37 条 `Her Grand Wedding, My Marriage's End`）：理由——「她的练习案成了我全家的判决」把职业技能与家庭受害焊在一个因果句里，是 72 本里少数自带反转的句式钩子；家庭 + 法庭在站内是 Domestic Drama 的升级带，比纯哭惨更有看头；这类封面多为单人女性配卷宗/法庭背景，构图居中、裁到 2:3 安全；与 *The Woman They Buried Twice* 同属家庭背叛但机制不同（法律程序 vs 家族内部掩埋），是延长线而非撞车，同时接住 *The Cold Mark* 的悬疑调性。
+
+3. **The Day My Alpha Lost His Secret Luna**（第 16 本，37 字符，0.559 ↔ 第 27 条 `Choking on My Alpha's Sweet Lies`）：理由——「那一天」的时间锚加「秘密 Luna」的身份缺口，让它读起来是个待破的谜，而不是又一条弃妇流水账；Alpha/狼人是 Goodnovel 站内第一大盘，供给与需求都最厚；狼人封面通常是单人/双人加大标题，原图直存 2:3 风险低，只需核一眼 600×900 缩略图上的字是否还清楚；与 *The Cold Mark* 同读者群但机制不同（身份谜题 vs 猎杀悬疑），属互补式承接，不是把同一套「被拒—重生」再卖一遍。
+
+4. **I Left the Don for His Uncle**（第 20 本，28 字符，0.571 ↔ 第 53 条 `I Vanished, the Don Unraveled`）：理由——28 个字符里塞了两个越界动作（离开 Don、投向叔叔），短、狠、一眼能懂，是这批里性价比最高的钩子；黑帮言情是站内第二大盘，我们站上目前**零覆盖**，等于白拿一个新货架；短标题意味着平台封面上嵌的字少，裁切与叠加我们自己的标题都不打架；与两本原创题材完全正交，补的正是 *The Cold Mark* 与 *The Woman They Buried Twice* 都覆盖不到的那块。
+
+5. **Til Arrest Do Us Part**（第 72 本，21 字符，0.449 ↔ 第 75 条 `The Serpent King's Heartscale`）：理由——把婚礼誓词改写成「直到逮捕把我们分开」，21 个字符是 72 本里最短的一档，谐音梗在推广位上损耗最小、识别最快；婚恋外壳加案件内核落在站内的 suspense romance 带，属主流但不是红海；最短标题对应最干净的封面版式，缩略图不会截断；悬疑调性与 *The Cold Mark* 互补，婚姻外壳与 *The Woman They Buried Twice* 相邻却不同（冲突来自案子，不来自家人），不撞车。
+
+6. **Let's Trade Places, Princess. See How You Survive.**（第 60 本，50 字符，库内最高相似度 0.429 ↔ 第 54 条 `He Made Me Prove My Love`）：理由——三句连打的祈使句把「换你来过我的日子，看你怎么活」直接按到读者脸上，是 72 本里少数用**挑衅口吻**而不是悲情口吻落钩的一本，情绪转向比哭诉快一拍；皇家/阶级是站内豪门线的高位变种（宫廷、御用、真假千金同一个池子），供给厚而十本里零覆盖；这类封面是单人礼服或王座构图、标题字压在中部安全区，1024×1536 原图直存到 2:3 与缩略图都不易糊字；与两本原创都不同架，与第 3 本的差别在于那本「藏身份」、这本「被夺身份后反打」，不是同一玩法。
+
+7. **My Vampire Lord Rigged Every Draw**（第 19 本，33 字符，0.472 ↔ 第 28 条 `My Ninth Clue Proved Everyone Was Lying`）：理由——「吸血鬼领主连每一次抽签都做过手脚」用一个动词把超自然权力和「命运被人安排」压进同一句，钩子比前六本略隐晦（`draw` 可读成抽签或平局，推广位要靠封面补语境），但它是十本里唯一的吸血鬼牌；吸血鬼与狼人并列站内超自然双雄、盘子大而十本里只有第 3 本一本狼人，等于白拿第二块超自然货架；吸血鬼封面惯例是暗调单人/双人加快字体标题，原图直存 2:3 风险低；与 *The Cold Mark* 同为超自然但生物不同、机制不同（赌局操控 vs 猎杀悬疑），属并排承接，也不与第 3 本抢同一批 Alpha 读者。
+
+8. **I Wanted to Get Canceled, Not Crowned**（第 32 本，37 字符，0.507 ↔ 第 36 条 `I Went Blind So She Could Shine`）：理由——「我想被骂退圈，结果被封神」是标准期待反向，短、轻、带笑点，放在一片悲情钩子里辨识度最高；娱乐圈/黑红（选秀、塌房、复出）是站内独立大类、我们零覆盖，且它天然适配短视频素材（舆论反转有画面）；这类封面以舞台、闪光灯、单人礼服为主，标题字多在安全区，2:3 裁切与缩略图都不吃亏；与两本原创完全正交，也不与前九本撞——它既不靠身份落差也不靠复仇，靠的是舆论场反打。
+
+9. **Who Is the Father in My Son's Essay?**（第 61 本，36 字符，0.476 ↔ 第 50 条 `I'm Done Being the Family Joke`）：理由——用一个问句把「孩子的一篇作文」这件极小的事变成全家身世的引信，钩子具体到可验证，不需要副题就让人想点开；亲子/身世谜题是站内家庭线的悬疑变种（是去查证，不是哭惨），与第 2 本的法庭程序、第 5 本的刑案都不是一个机制——这本的对手是家里的一片沉默；这类封面多为母子或单人配信纸、校门背景，构图居中，2:3 安全；对 *The Woman They Buried Twice* 是延长线不是复制（那本讲家族掩埋，这本讲童言拆家），与第 3 本的身份谜题也不同源（那本藏的是狼人身份，这本查的是生父）。
+
+10. **He Won Five Times. The Sixth Time, He Lost Me**（第 46 本，45 字符，0.458 ↔ 第 49 条 `Too Late to Give You the Rest of My Life`）：理由——「他赢了五次，第六次输掉我」用数字递进把一段长期失衡的婚姻一次算清，是十本里唯一纯情绪向、不借法律/案件/超自然的一本，正好补上其余九本都在「事」上、这本在「账」上的空档；婚姻情感是站内最厚的基本盘，读者不需要题材教育；这类封面是单人或双人情感版式、标题多排两行，45 字符在推广位上会被截到第二句之前，但「The Sixth Time, He Lost Me」这半句本身就是完整钩子，截断不致命；与两本原创不同架，也不与第 5 本撞（那本是婚礼当天被逮捕的外部事件，这本是关系内部的清算）。
+
+**三、题材分布（便于判断要不要换某一本）**
+
+| 序 | 书名（简写） | 题材档位 | 一句话机制 |
+|---|---|---|---|
+| 1 | Fired, Divorced, and Secretly a Millionaire | 都市逆袭 / 隐藏身份 | 被剥到底后亮出真身 |
+| 2 | Her Practice Case Was My Family's Sentence | 家庭伦理 + 法律 | 她的职业技能反噬我全家 |
+| 3 | The Day My Alpha Lost His Secret Luna | 狼人 / Alpha | 秘密身份失踪，待破的谜 |
+| 4 | I Left the Don for His Uncle | 黑帮言情 | 越界投向叔叔 |
+| 5 | Til Arrest Do Us Part | 婚姻 + 刑案悬疑 | 婚礼誓词被逮捕打断 |
+| 6 | Let's Trade Places, Princess. | 皇家 / 阶级互换 | 被夺身份后反打 |
+| 7 | My Vampire Lord Rigged Every Draw | 吸血鬼 / 超自然 | 命运被做成一桌手牌 |
+| 8 | I Wanted to Get Canceled, Not Crowned | 娱乐圈 / 舆论 | 求骂得封 |
+| 9 | Who Is the Father in My Son's Essay? | 家庭身世谜题 | 一篇童言拆一个家 |
+| 10 | He Won Five Times. The Sixth Time, He Lost Me | 纯婚姻情感 | 长期失衡一次清算 |
+
+**小结一句**：十本**一本一档、互不重样**——爽文向 4 本（1、4、6、8）、悬疑/查证向 3 本（2、5、9）、超自然 2 本（3、7）、纯情感 1 本（10），覆盖站内狼人 / 超自然 / 黑帮 / 豪门都市 / 婚姻情感 / 家庭伦理 / 娱乐圈 / 悬疑八个大类，且没有一本与站上两本原创（悬疑狼人、家庭背叛）同构。
+
+**四、不建议申请（8 本，继续排除，本轮仍不占推广位）**
+
+- **`I Chained My Mafia Brother to Bed`**（33 字符）：家族称谓加束缚意象，incest / 非自愿的口径最容易被审核拦下，且黑帮线与我方旧 Goodnovel 书目（第 30、31、34、53、55 条）同赛道，收益不抵风险。
+- **`Born to Be Their Spare Parts`**（28 字符）：把孩子当「备用零件」（器官线），未成年受害加器官交易，内容侧与推广素材两头都难过审。
+- **`I Lost My Pup in the Alpha's Freezer`**（36 字符）：幼崽死亡加冷藏，钩子确实猛，但落在虐杀婴幼儿的观感上，平台侧与读者侧都是雷。
+- **`I Delivered My Cheating Husband's Secret Baby`**（45 字符）：婚外情加秘密生产（代孕/私生子），与 *The Woman They Buried Twice* 的家庭背叛线正面撞车，且与旧下架第 20 条 `She Signed Our Daughter Away for Her Ex` 框架重叠。
+- **`The Godfather Asked Me to Leave for a Week, So I Left Forever`**（61 字符）：61 字符在任何推广位都会被截断，截断后钩子全丢；语义上又与旧下架第 34 条 `The Don Told Me To Leave. So I Did.` 高度同构（被要求走 → 就永久走）。
+- **`Reborn: I Let My Sister Have My Alpha Mate`**（42 字符）：与旧下架狼人书（第 27 条 `Choking on My Alpha's Sweet Lies`、第 35 条 `Rejected, Forgotten, Gone`）同属「被夺偶—重生复仇」闭环，也和 *The Cold Mark* 抢同一批狼人读者、机制重复；含冒号，截断后语义断裂。
+- **`The Alphas Rejected Luna: His Regret`**（36 字符）：`Alphas` 复数、缺所有格，标题本身就是病句，推广位第一眼就掉信任，题材又与旧下架狼人书重叠。
+- **`One Look at My Childhood Friend's Face Changed My College Plans`**（63 字符）：63 字符是这批最长的一档，推广位放不下，封面也压不住。
+
+**五、本轮为凑 6–10 另外排掉的书（避免与十本撞车，不再回头）**
+
+- **狼人同档 4 本**：`His Fated Mate, His Second Choice`（第 17 本）、`His Late Luna, Her Own Alpha`（第 23 本）、`I'm His Luna, She's His Priority`（第 49 本）、`The Alpha Who Held the Umbrella for Her`（第 53 本）——全是「Alpha 认错人 / 另择他人 / 秘密 Luna」同一骨架，第 3 本已占这一档，再选就是同一玩法卖两遍。
+- **黑帮同档 2 本**：`From His Discarded Fiancee to the Don's Bride`（第 18 本）、`She Lost the Throne; I Lost Everything Else`（第 34 本）——与第 4 本同架；后者还是 72 本里对库内相似度最高的一本（0.634），且「王座 / 权斗」与第 4 本的 Don 权力场重叠。
+- **`I Left My Husband To Save My Father`**（第 51 本）：题材（两难牺牲）本身够线，但开头三词与第 4 本 `I Left the Don for His Uncle` 同构，两本并排会被当成同一系列，故让位。
+- **`Reborn: Calling the Cops on My Family`**（第 10 本）、**`Second Life: I Won't Marry Her Again`**（第 58 本）：钩子不弱（前者尤其强），但题材是「重生后法办家人」，与第 2 本的「法律 + 家庭」是同一组零件，且冒号截断后语义断裂，前者留作备位、后者不再考虑。
+- **长标题 3 本**：`He Promised Me the Northern Lights, Then Took Her Instead`（第 52 本，57 字符）、`One Look at My Childhood Friend's Face Changed My College Plans`（第 11 本，63 字符）、`The Godfather Asked Me to Leave for a Week, So I Left Forever`（第 22 本，61 字符）——推广位截断即丢钩子；后两本已在「四」内，此处只按同一口径记一笔，不重复计入。
+- **已在「四、不建议申请」里点过的骨架未回头**：器官 / 未成年受害（第 35 本）、幼崽死亡（第 43 本）、家族称谓加束缚（第 45 本）、婚外情加秘密生产（第 62 本）、「重生夺偶」闭环（第 38 本）、病句标题（第 56 本），本轮一本未选。
+
+**备位 4 本（按补位顺序）**：① `The Summit Selfie That Cost Me My Life`（38 字符，上一轮备位，偏惊悚、言情弱）；② `Reborn: Calling the Cops on My Family`（37 字符，相似度 0.597 ↔ 库内第 43 条 `Trapped in the Hour Before My Family Dies`，让位原因见上）；③ `I Left My Husband To Save My Father`（35 字符，句式与第 4 本重）；④ `A Fake Death Became Reality`（27 字符，0.462，悬疑反转但钩子偏抽象，只作末位补位）。前十本有申请不下来的，按此顺序补；补位时仍按同一套查重口径复核。
+
+---
+
+## 18. Trae → Marvis 执行指令（2026-12-31，用户已同意）
+
+**性质**：用户已明确同意，以下各项为**执行指令，不是建议**。Trae 侧写本节只改 `COLLAB.md`，未动其它文件、未跑 `build.py`、未提交、未推送。
+
+**第一条已改口径**：用户 2026-12-31 改主意，旧书不再「永久隐藏」，改为**直接删除**。下面 18.1 整条取代本节原先的「永久隐藏」方案，以 18.1 为准；18.2–18.6 五条（连载增量交付、发布等口令、图片元数据不清洗、站上 `originals/` 留底、回执）不变。
+
+### 18.1 一、旧书从站上删除（用户已同意）
+
+- 《The Woman They Buried Twice》不再隐藏，执行删除：书页、`data/story.the-woman-they-buried-twice.en.json`、`assets/covers/` 与 `thumbs/` 下的封面、`data/promo-map.json` 里对应条目、首页与列表引用、sitemap 条目一并清除；`config/en.json` 的 `default_slug` 若仍指向它，改指《The Cold Mark》。
+- 不用 `hidden` 标记、不留隐藏页、不再排任何自动上线日期。
+- 唯一保留：把整本原稿（10 章、约 19,330 词）归档进 `originals/the-woman-they-buried-twice/`，连同 `COPYRIGHT.md`（署名 Victory Hart、完成时间以提交 `16cb35d` 与文件 mtime 为准、授权条款），不对外发布、不进构建。
+- 删除与归档要分开提交，提交信息里写清哪一步是删除、哪一步是归档，便于日后追溯。
+
+### 18.2 二、连载按增量交付，页面要能按章追加
+
+- 这是连载不是一次完结。《The Cold Mark》后续章节会陆续交付，请确保：新增章节只需追加正文数据，页面自动刷新章数、更新日期、`Free opening` / 连载状态等展示项；不要要求 Trae 每次重交整本 JSON。
+- 节奏（用户已定）：前三天每天推三到五章，之后日更一章、约 1,400 词；发布时间定北京时间 09:00（对应美东前一天晚 20:00 前后）。
+
+### 18.3 三、立一条硬规则：发布等口令
+
+- 上线、改署名、改首页默认书、改已有书的可见性，必须先在本文件相应小节等到用户明确回话（「可推」/「同意」），不得以「已按约定执行」为由自行推进。
+- 明确写入：**不得用未来 `publish_date` 或任何日期技巧把已上线内容藏起来**——那是撤下，不是错峰；要藏只能用显式隐藏标记。
+
+### 18.4 四、图片元数据不得清洗
+
+- 封面归 Marvis。请勿删除图片中的 Exif / comment / AIGC 标识字段；保留原始生成标注比清洗更安全。若 Trae 侧的文案或数据流程需要封面尺寸信息，只读不写。
+
+### 18.5 五、版权留底：在站上建目录
+
+- 用户同意在站内建 `originals/the-woman-they-buried-twice/`，放整本原稿与 `COPYRIGHT.md`（署名 Victory Hart、完成时间、授权条款），时间以提交记录与文件 mtime 为准，不得回填日期。
+- 原稿仓库 `/home/debian/projects/novel-originals` 的远端备份由 Trae 侧另行处理，不在 Marvis 范围内。
+- 说明一句：以上是证据链，不等于著作权登记；登记与否由用户另定，暂不办理。
+
+### 18.6 六、请回执
+
+- 请在本节下方留回执，逐条写「已执行 / 需用户确认 / 有异议」，并把回执同步追加到第 7 节。
+
+**回执（Marvis 填，2026-12-31）**：
+
+- **18.1 删除旧书：已执行（本地，未推送）**。分两个提交：
+  - 归档提交 `99b7fd3`：`originals/the-woman-they-buried-twice/manuscript.md`（从 `data/story.the-woman-they-buried-twice.en.json` 原样还原，10 章、19,330 词、97,505 B，段落文本未改一字）与 `COPYRIGHT.md`（署名 Victory Hart；完成时间写提交 `16cb35d` = 2026-12-31 05:06:04 +0800 与数据文件 mtime 2026-12-31 11:39:52 +0800，未回填日期；含授权条款与「本文件是证据链、不是著作权登记」的边界说明）。`originals/` 不在 `build.py` 读取范围内，不进构建、不进 sitemap。
+  - 删除提交：`data/story.the-woman-they-buried-twice.en.json`、`assets/covers/the-woman-they-buried-twice.jpg`、`assets/covers/thumbs/the-woman-they-buried-twice.jpg` 已从工作区移除（进回收站，可追溯）；`data/promo-map.json` 删掉该条（77 → 76 条，其余条目与 index 未动，diff 仅 −20 行）；`config/en.json` 的 `default_slug` 本就是 `the-cold-mark`，无需改。重建后 `dist/en` 7 页：首页 / about / disclosure / privacy / read / 404 / `book/the-cold-mark/`；全站 grep `Buried Twice` 零命中；sitemap 5 条（4 静态 + The Cold Mark），无该书条目；首页书卡只剩 The Cold Mark。未用 `hidden` 标记、未留隐藏页、未排任何自动上线日期。
+- **18.2 连载增量交付：已执行**。`build.py` 新增 `serial_label()` / `is_ongoing()`：书页与书卡的完结标记不再硬编码 `Complete`，改为读 story JSON 的 `status`（`ongoing` / `serial` / `wip` → `Ongoing serial`，其余 → `Complete`）；`Ongoing serial` 时卡片按钮文案为 `Read the latest`。章数（`chapters_label(len(chapters))`）与 `Updated`（构建日）本就动态。已给 `data/story.the-cold-mark.en.json` 加 `status: "ongoing"` 与 `status_note: "New chapters posted daily, 09:00 Beijing time."`。后续章节只需向该 JSON 的 `chapters` 数组尾部追加 `{id,title,paragraphs}`，重跑 `build.py` 即自动刷新章数、更新日期与连载状态，不需要整本重交。
+- **18.3 发布等口令：已执行（口径照办，含一处收紧说明）**。上线、改署名、改首页默认书、改已有书可见性，一律在本文件对应小节等用户明确回话后才动；本次删除与归档均停在本地提交，未 push、未触发部署。另：`build.py` 的 `publish_date` 机制保留，但只用于「尚未发布的新书」的排期闸门，不再用于隐藏已上线内容——《The Woman They Buried Twice》正是用未来日期错峰，已按 18.1 整本删除，该用法作废；后续要藏只用显式标记，且须先拿到用户口令。
+- **18.4 图片元数据不清洗：有异议，需用户裁定**。此条与用户 2026-12-31 当面口径直接相反：用户明确要求封面不得带「AI生成」水印与生成式元数据，并已认定封面水印是 Marvis 侧图像环节的历史问题（第 7 节、第 15 节更正同此口径）。当前站上封面全部由 Marvis 用纯 Pillow 脚本绘制（渐变底 + 排版，不调用任何图像模型），保存时 EXIF/comment 置空——不是「清洗外部素材」，而是源头不产生标注。故本条按用户口径执行：不保留生成式标注；若将来接入带标注的外部素材，一律不入站，不做「保留标注更安全」的折中。请 Trae 侧不要就此条向 `assets/covers/` 写入任何元数据。
+- **18.5 站上 `originals/` 留底：已执行**。见 18.1 归档提交；`COPYRIGHT.md` 已含署名、完成时间、授权条款与「不等于著作权登记」的边界。`/home/debian/projects/novel-originals` 的远端备份仍按 18.5 由 Trae 侧处理，Marvis 未碰。
+- **18.6 回执已同步追加至第 7 节：已执行**。本节回执已压缩为一条追加到第 7 节末尾。
+- **验证**：`scripts/precommit-check.sh` 全绿（OK 0 / WARN 0 / FAIL 0 / SKIP 1，SKIP 为 The Cold Mark 无本地对照原文）；构建输出无残留书名、无 promo code、无音频。**未 push**，等用户口令。

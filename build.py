@@ -149,6 +149,19 @@ def clip(s, n):
     return cut.rstrip(" ,.;:—-") + "…"
 
 
+def serial_label(st, meta=None):
+    """Status shown on cards and book pages. A serial must not read as finished."""
+    meta = meta or {}
+    raw = (str(st.get("status") or meta.get("status") or "complete")).strip().lower()
+    if raw in ("ongoing", "serial", "wip", "in progress"):
+        return "Ongoing serial"
+    return "Complete"
+
+
+def is_ongoing(st, meta=None):
+    return serial_label(st, meta) == "Ongoing serial"
+
+
 def chapters_label(n):
     return "Free opening" if n == 1 else f"{n} chapters"
 
@@ -382,8 +395,9 @@ def book_card(entry, eager=False):
         blurb = st.get("hook") or st.get("subtitle") or ""
         meta_line = chapters_label(len(st["chapters"]))
         if is_original(m):
-            meta_line = f"{meta_line} · Complete"
-            action = f'<a class="btn" href="{esc(book_path(m["slug"]))}">Read the story</a>'
+            meta_line = f"{meta_line} · {serial_label(st, m)}"
+            action_word = "Read the latest" if is_ongoing(st, m) else "Read the story"
+            action = f'<a class="btn" href="{esc(book_path(m["slug"]))}">{action_word}</a>'
         else:
             if MULTI_PLATFORM:
                 meta_line = f'{meta_line} · {platform_brand(m)}'
@@ -496,6 +510,7 @@ def original_book_page(entry):
     m, st = entry["meta"], entry["story"]
     chs = st["chapters"]
     chapter_label = chapters_label(len(chs))
+    status_label = serial_label(st, m)
     parts = []
     for idx, c in enumerate(chs):
         paras = "".join(f"<p>{esc(x)}</p>" for x in c["paragraphs"])
@@ -532,7 +547,7 @@ def original_book_page(entry):
 <h1>{esc(m['title'])}</h1>
 {byline_html}
 <p style="color:var(--muted);max-width:700px;margin:0 0 14px">{esc(st.get('subtitle',''))}</p>
-<div class="meta"><span>{chapter_label}</span><span>Complete</span><span>Updated {TODAY}</span></div>
+<div class="meta"><span>{chapter_label}</span><span>{status_label}</span><span>Updated {TODAY}</span></div>
 <div class="actions" style="margin-top:18px">
 <a class="btn" href="#{esc(chs[0]['id'])}">Start reading</a>
 </div>
