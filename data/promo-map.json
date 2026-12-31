@@ -1415,6 +1415,25 @@
    "cover": "assets/covers/til-arrest-do-us-part.jpg",
    "cover_source": "2026-12-31 取数：GET https://www.goodnovelclub.com/goodnovel/koc?cd=GNKOC00001&code=F24050&pc=1&type=KOC 读取 window.__NUXT__.data[0].bookinfo（17 字段：bookId / bookName / bookNameZh / bookCover / labelNames / typeTwoName / language / rank / introduce / showStatus / ctime / utime / freeContents / oneLinkShortUrl / novelType / novelSubType / exclusiveType）；正文另用 POST https://www.goodnovelclub.com/creek/chapter/freeBookContent，body {\"code\":\"F24050\",\"plineCode\":1}，status=0、message=success，freeContents 2 章（分别 4289 / 3836 字符）。bookCover https://x.getokm.com/aicover/31002022858/cover_d1_1797845735223.png 原图直存，未转码、未裁剪、未重采样、未生成 thumbs；实际格式为 JPEG（1024×1536，精确 2:3，304023 字节，md5 2240275e3915083d31cf217f189883e9），CDN 文件名与 Content-Type 均报 image/png，但字节确为 JPEG，故按真实格式存为 .jpg。",
    "notes": "2026-12-31 已申请并回填。content_id 为用户提供的平台加密内容ID `seYfIbusX1eyj9iB8RrdXw==`（照录，未用数字书号顶替）；数字书号记在 platform_book_id = 31002022858（bookinfo.bookId），两者分开记、未混用（免费章节接口不返回加密串）。promo_url 为用户提供的邀请链接原文照录，域名未改、未加参数、未拼装任何商店或下载链接，URL 内 code 与字段 code 一致（F24050）；平台为 goodnovel（club 域名）。title 与平台 bookName `Til Arrest Do Us Part` 逐字一致（平台原写法即 `Til`，非 `Till`，未擅自改写），无大小写或标点差异需另记。title_zh：平台 bookNameZh 为 `被弟弟撕毁的人生`，讲的是弟弟毁了女主的人生，与英文书名「婚礼誓言改成 till arrest」的双关（核心是婚礼当场逮捕）不符，故按英文书名自拟「直到逮捕将我们分开」，平台原值 `被弟弟撕毁的人生` 记于此。slug 按小写、去撇号与标点、空格转连字符、保留 the 生成，全表唯一、无旧 slug 遗留、无需重定向。bookinfo 的 labelNames / typeTwoName / rank / showStatus / exclusiveType 均为 null，novelType 为 TRANSLATION、novelSubType 为 0、language 为 ENGLISH，无官方分类可取。genre_source: self-judged —— 依据 introduce 与 2 章免费正文自判 genre = \"Revenge Drama\"：婚礼当天把父母、公婆与新婚丈夫一起送进警车、四年卧底换一本账、被父母卖给弟弟的债主抵罪、以婚宴当收网现场，属复仇 + 犯罪线而非纯言情；与 story JSON 的 genre_label 一致，genre_guess 仅作写作参考、不进页面，自判不包装成平台官方分类。正文另存 data/story.til-arrest-do-us-part.en.json（1 章 chapter-1、42 段、1188 词，hook 187 词），与 introduce + 全部 2 章 freeContents 归一化后做 5/6/7/8 词滑动窗口比对命中 0/0/0/0。原文只在 /tmp 本地取用，未抄录进仓库任何文件。"
+  },
+  {
+   "index": 80,
+   "title": "The Woman They Buried Twice",
+   "title_zh": "",
+   "slug": "the-woman-they-buried-twice",
+   "platform": "original",
+   "content_id": "",
+   "platform_book_id": "",
+   "promo_url": "",
+   "code": "",
+   "apply_status": "original",
+   "apply_date": "2026-12-31",
+   "author": "Victory Hart",
+   "genre": "Psychological Suspense",
+   "genre_guess": "Psychological Suspense",
+   "cover": "assets/covers/the-woman-they-buried-twice.jpg",
+   "cover_source": "封面原为 2026-12-31 本地生成（PIL，1024×1536 JPEG q90），缩略图 assets/covers/thumbs/ 600×900；本次未重新出图，两张均自提交 22073e8 逐字节还原（原图 173,283 B / md5 8c9d08ccbfb6a771bce9886e0de2ecdb，缩略图 84,411 B / md5 810072bd13558ee2c394607653d3f64c）。",
+   "notes": "2026-12-31 误删后按章重新留证并重建，正文由 originals/chapters 生成。原创英文长篇，10 章 19,275 词（归档记录 19,330 词含 55 个 --- 分隔符），章级提交见 originals/the-woman-they-buried-twice/chapters/。正文 data/story.the-woman-they-buried-twice.en.json。无平台、无 code、无推广链接。署名 Victory Hart。不设 publish_date。"
   }
  ],
  "first_batch_note": {
