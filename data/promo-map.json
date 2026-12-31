@@ -46,6 +46,26 @@
  "books": [
   {
    "index": 0,
+   "title": "The Cold Mark",
+   "title_zh": "",
+   "slug": "the-cold-mark",
+   "platform": "original",
+   "content_id": "",
+   "platform_book_id": "",
+   "promo_url": "",
+   "code": "",
+   "apply_status": "original",
+   "apply_date": "2026-12-31",
+   "publish_date": "2026-12-31",
+   "author": "Victory Hart",
+   "genre": "Paranormal Suspense",
+   "genre_guess": "Paranormal Suspense",
+   "cover": "assets/covers/the-cold-mark.jpg",
+   "cover_source": "2026-12-31 本地生成（PIL 纯脚本，1024×1536 JPEG q90），非抓取素材；缩略图 assets/covers/thumbs/ 600×900。无 EXIF/comment。",
+   "notes": "原创英文长篇，12 章 18,148 词，正文 data/story.the-cold-mark.en.json。改编自 novel-originals/series-02-wolf 原稿（Trae 完稿）。无平台、无 code、无推广链接。署名 Victory Hart。"
+  },
+  {
+   "index": 1,
    "title": "The Woman They Buried Twice",
    "title_zh": "",
    "slug": "the-woman-they-buried-twice",
@@ -60,7 +80,9 @@
    "genre_guess": "Psychological Suspense",
    "cover": "assets/covers/the-woman-they-buried-twice.jpg",
    "cover_source": "2026-12-31 本地生成（PIL，1024×1536 JPEG q90），非抓取素材；缩略图 assets/covers/thumbs/ 600×900。",
-   "notes": "原创英文长篇，10 章 19,330 词，正文 data/story.the-woman-they-buried-twice.en.json。无平台、无 code、无推广链接。"
+   "notes": "原创英文长篇，10 章 19,330 词，正文 data/story.the-woman-they-buried-twice.en.json。无平台、无 code、无推广链接。署名 Victory Hart（全站统一笔名）。publish_date 2027-01-01，错峰上线。",
+   "publish_date": "2027-01-01",
+   "author": "Victory Hart"
   },
   {
    "index": 1,

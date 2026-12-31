@@ -92,6 +92,7 @@ nav a:hover{color:var(--ink)}
 .article-head .head-grid{display:grid;grid-template-columns:196px 1fr;gap:30px;align-items:start}
 .article-head .head-cover{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:10px;background:#eceff3;display:block}
 .article-head h1{font-family:Georgia,serif;font-size:40px;line-height:1.14;margin:6px 0 10px}
+.byline{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 12px}
 .article-head .meta{font-size:13px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
 .chapter{padding:34px 0 8px;border-bottom:1px solid var(--line)}
 .chapter h2{font-family:Georgia,serif;font-size:24px;margin:0 0 18px}
@@ -179,6 +180,11 @@ def platform_brand(meta):
     return ((PLATFORMS.get(key) or {}).get("brand") or BRAND)
 
 
+def story_author(meta, st=None):
+    """Byline for original fiction. Empty means the site itself is the author of record."""
+    return (((st or {}).get("author") or meta.get("author") or "")).strip()
+
+
 def book_download(meta):
     """Per-book promo link only. Empty means the platform has code-only attribution."""
     return (meta.get("promo_url") or "").strip()
@@ -218,6 +224,8 @@ for _b in ALL_BOOKS:
         continue
     if not _b.get("title"):
         continue
+    if (_b.get("publish_date") or "") > TODAY:
+        continue  # scheduled: not published yet
     if is_original(_b):
         # Original fiction: no platform, no code, no affiliate link.
         story = None if _b["slug"] in HOLD else load_story(_b["slug"])
@@ -302,10 +310,14 @@ def sticky_html(code, download, brand=None):
 
 
 def layout(title, desc, path, body, jsonld=None, code=None, download=None, noindex=False,
-           image=None, og_type="article", brand=None):
+           image=None, og_type="article", brand=None, author=None):
     canonical = SITE + path
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
     robots = '<meta name="robots" content="noindex">' if noindex else ""
+    by_meta = ""
+    if author:
+        by_meta = (f'<meta name="author" content="{esc(author)}">\n'
+                   f'<meta property="article:author" content="{esc(author)}">\n')
     bing = ""
     if CFG.get("bing_site_verification"):
         bing = f'<meta name="msvalidate.01" content="{esc(CFG["bing_site_verification"])}">\n'
@@ -327,7 +339,7 @@ def layout(title, desc, path, body, jsonld=None, code=None, download=None, noind
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{esc(canonical)}">
-{robots}{bing}
+{robots}{bing}{by_meta}
 <meta property="og:type" content="{esc(og_type)}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
@@ -390,6 +402,7 @@ def book_card(entry, eager=False):
 <div class="body">
 <div class="meta">{esc(meta_line)}</div>
 <h3>{esc(m["title"])}</h3>
+{f'<div class="byline">{esc(story_author(m, st))}</div>' if story_author(m, st) else ''}
 <p class="blurb">{esc(clip(blurb, 150))}</p>
 {action}
 </div></article>"""
@@ -496,6 +509,9 @@ def original_book_page(entry):
 <div class="paras">{paras}</div>
 </div></section>""")
     chapters_html = "".join(parts)
+    by = story_author(m, st)
+    byline_html = f'<p class="byline">by {esc(by)}</p>' if by else ""
+    credit = f'{esc(by)}' if by else esc(SITE_NAME)
     tags = "".join(f'<span class="pill">{esc(t)}</span>' for t in st.get("tags", []))
     others = [e for e in READY if e["meta"]["slug"] != m["slug"]][:4]
     also = "".join(
@@ -518,6 +534,7 @@ def original_book_page(entry):
 <div>
 <div class="kicker">{esc(st.get('genre_label') or 'Story')} · Original</div>
 <h1>{esc(m['title'])}</h1>
+{byline_html}
 <p style="color:var(--muted);max-width:700px;margin:0 0 14px">{esc(st.get('subtitle',''))}</p>
 <div class="meta"><span>{chapter_label}</span><span>Complete</span><span>Updated {TODAY}</span></div>
 <div class="actions" style="margin-top:18px">
@@ -532,7 +549,7 @@ def original_book_page(entry):
 <p>{esc(st.get('hook',''))}</p>
 <p>This is an original story written for {esc(SITE_NAME)} and published here in full. There is no app to install, no code to enter and no affiliate link on this page.</p>
 <div>{tags}</div>
-<div class="note">Original fiction. © {YEAR} {esc(SITE_NAME)}. All rights reserved.</div>
+<div class="note">Original fiction. © {YEAR} {credit}. All rights reserved.</div>
 </div></section>
 """
     jsonld = {
@@ -544,13 +561,14 @@ def original_book_page(entry):
         "genre": st.get("genre_label", ""),
         "image": (SITE + cu) if cu else "",
         "url": SITE + book_path(m["slug"]),
-        "author": {"@type": "Organization", "name": SITE_NAME},
+        "author": ({"@type": "Person", "name": by} if by
+                   else {"@type": "Organization", "name": SITE_NAME}),
         "hasPart": [{"@type": "Chapter", "name": c["title"],
                      "url": SITE + book_path(m["slug"]) + "#" + c["id"]} for c in chs],
     }
     desc = clip(st.get("hook") or st.get("subtitle") or m["title"], 155)
     return layout(f"{m['title']} — Read the Full Story", desc, book_path(m["slug"]), body, jsonld,
-                  image=(SITE + cu) if cu else None)
+                  image=(SITE + cu) if cu else None, author=by or None)
 
 
 def book_page(entry):
@@ -579,6 +597,9 @@ def book_page(entry):
 {cta}
 </div></section>""")
     chapters_html = "".join(parts)
+    by = story_author(m, st)
+    byline_html = f'<p class="byline">by {esc(by)}</p>' if by else ""
+    credit = f'{esc(by)}' if by else esc(SITE_NAME)
     tags = "".join(f'<span class="pill">{esc(t)}</span>' for t in st.get("tags", []))
     others = [e for e in READY if e["meta"]["slug"] != m["slug"]][:4]
     also = "".join(
@@ -626,6 +647,7 @@ def book_page(entry):
 <div>
 <div class="kicker">{esc(st.get('genre_label') or 'Story')}</div>
 <h1>{esc(m['title'])}</h1>
+{byline_html}
 <p style="color:var(--muted);max-width:700px;margin:0 0 14px">{esc(st.get('subtitle',''))}</p>
 <div class="meta"><span>{chapter_label}</span><span>Code: {esc(code)}</span><span>Updated {TODAY}</span></div>
 <div class="actions" style="margin-top:18px">
