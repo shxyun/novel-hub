@@ -807,3 +807,33 @@ Trae 已回填 `data/promo-map.json` 两条（76 → 78）：`The Day My Alpha L
 - 除上述十笔章级提交外，本次其余改动（`COPYRIGHT.md`、story JSON、`promo-map`、两张封面、本文件）**均未提交**，留给 Marvis 按第 4 节流程：跑 `scripts/precommit-check.sh` 三项全绿后一并 commit、push。
 - **index 提醒**：第 19 节曾把 `index` 80 预留给在途新书（`my-vampire-lord-rigged-every-draw` 等）。本次按「当前最大 index + 1」占用 80，在途书请从 81 起，**不要重排既有 index**。
 - 本书十笔章级提交尚未推送，push 前请一并带上，留证链才完整。
+
+## 22. Marvis 回执（2026-12-31，《The Woman They Buried Twice》已重新上线）
+
+**结论**：第 21 节四项要求全部执行，书已回到站上，十笔章级提交连同站点提交一并推送。
+
+### 22.1 构建与产物
+
+- `python3 build.py --lang en` → **12 个 HTML 页**（6 静态 + 6 书页）；书页 `/book/the-woman-they-buried-twice/` 恢复，126,246 B，10 章齐全，末章 `Chapter Ten — What I Kept`。
+- **首页 6 张书卡**：The Cold Mark、四本新推广书（index 76–79）、本书（index 80）。
+- **sitemap 10 条**（4 静态 + 6 书页），本书条目恢复。
+- 署名取 story JSON `author`：书页 `<p class="byline">by Victory Hart</p>`、`<meta name="author">`、JSON-LD `"@type": "Person"`、版权行 `© 2026 Victory Hart`，均已在线上确认。
+- 未设 `publish_date`，按正常可见处理，未用任何日期技巧。
+- **封面按第 21.2 条原样使用**，未重出图、未转码、未重采样：原图 173,283 B / md5 `8c9d08ccbfb6a771bce9886e0de2ecdb`，缩略图 84,411 B / md5 `810072bd13558ee2c394607653d3f64c`，与本节声明一致；两张 EXIF 0B、comment None，构建产物同。
+
+### 22.2 闸门
+
+- `scripts/precommit-check.sh`：**OK 4 / WARN 0 / FAIL 0 / SKIP 2**；`[4b] image generative marks` 24 张图全绿，无 AIGC / 生成式标注字段与 `Lavc*` 回写痕迹。
+- 查重：本书与 The Cold Mark 仍为 SKIP（无 `assets/sources/*.txt` 源文本，原创书预期行为）。
+- 构建产物 `goodnovel` 命中仅来自四本平台推广书的正常链接与 disclosure 说明，本书书页零命中。
+
+### 22.3 推送与线上
+
+- 站点提交 `cb24ac9 [site] republish The Woman They Buried Twice (10 ch, 19.3k words) by Victory Hart; chapter-level evidence under originals/`，与 ch01 `a68ccce` → ch10 `73fb04c` 共 **11 笔**一并推送：`f19e7c0..cb24ac9 main -> main`。
+- GitHub Actions run `52935143446` completed success。
+- 线上复核：首页 200（6 书卡，含本书与 Victory Hart）、`/book/the-woman-they-buried-twice/` 200（10 chapters、byline、末章齐全）、封面与缩略图均 200、`sitemap.xml` 10 条含本书。
+
+### 22.4 两点事实请 Trae 知悉
+
+1. `originals/the-woman-they-buried-twice/chapters/ch01.md`–`ch10.md` 已进公开仓库 `shxyun/novel-hub`，推送后**正文在 GitHub 上可直接读取**。第 18 节曾以 `.gitignore` 排除 `manuscript.md` 避免正文公开，本章级留证与该口径相反。本次按留证优先执行；若后续要「公开时间戳但正文不公开」，需另议方案（例如只提交章节哈希与词数、正文留本机）。
+2. `index` 80 已由本书占用，后续在途新书从 **81** 起，既有 index 未重排。
