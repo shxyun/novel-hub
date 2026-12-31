@@ -6,7 +6,8 @@ META="AI""GC"
 PROD="Content""Producer"
 RES="Reserved""Code"
 echo "[1] metadata labels"
-grep -rn "$META\|$PROD\|$RES" . --exclude-dir=.git --exclude-dir=dist --exclude-dir=sources --exclude=precommit-check.sh || echo "  clean"
+grep -rn "$META\|$PROD\|$RES" . --exclude-dir=.git --exclude-dir=dist --exclude-dir=sources \
+  --exclude=precommit-check.sh --exclude=aigc-meta-check.py || echo "  clean"
 echo "[2] phone numbers"
 grep -rnE "1[3-9][0-9]{9}" . --exclude-dir=.git --exclude-dir=dist \
   | grep -vE 'platform_book_id|aicover/' || echo "  clean"
@@ -22,6 +23,15 @@ else
   echo "  build not found"
 fi
 echo "[4] spoken audio: none on site (audio removed 2026-12-31)"
+echo "[4b] image generative marks (exif / comment / xmp / raw bytes)"
+if command -v python3 >/dev/null 2>&1; then
+  python3 scripts/aigc-meta-check.py assets dist || {
+    echo "  FAIL: an image carries a generative mark. Strip it before commit."
+    exit 1
+  }
+else
+  echo "  WARN: python3 missing, skipped"
+fi
 echo "[5] source overlap (verbatim reuse vs original platform text)"
 if command -v python3 >/dev/null 2>&1; then
   # Backfill missing source text from the KOC promo pages, so new stories are
