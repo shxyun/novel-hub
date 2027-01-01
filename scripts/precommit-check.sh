@@ -13,12 +13,10 @@ grep -rnE "1[3-9][0-9]{9}" . --exclude-dir=.git --exclude-dir=dist \
   | grep -vE 'platform_book_id|aicover/' || echo "  clean"
 echo "[2b] phone numbers in build output"
 grep -rnE "1[3-9][0-9]{9}" dist 2>/dev/null | grep -vE 'aicover/' || echo "  clean"
-echo "[3] promo code in build output"
-# Site is original-only since 2026-12-31: no book page may carry a platform code.
+echo "[3] promo code vs promo-map (COLLAB §27.3)"
+# Every code rendered on a book page must match the promo-map entry for that slug.
 if [ -d dist/en/book ]; then
-  n=$(grep -rl "G19088" dist/en/book 2>/dev/null | wc -l | tr -d " ")
-  echo "  book pages carrying a promo code: ${n:-0}"
-  [ "${n:-0}" -eq 0 ] || echo "  WARN: promo code still present on book pages"
+  python3 scripts/gate-code.py || { echo "  FAIL: code mismatch. Fix before commit."; exit 1; }
 else
   echo "  build not found"
 fi

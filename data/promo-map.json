@@ -1724,7 +1724,47 @@
    "cover": "assets/covers/dinner-at-seven-my-flight-was-at-three.jpg",
    "cover_source": "2027-01-01 21:43（Asia/Shanghai）取数：GET https://www.goodnovelhub.com/goodnovel/koc?cd=GNKOC00001&code=F21393&pc=1&type=KOC 读取 window.__NUXT__.data[0].bookinfo（17 字段齐全：bookId / bookName / bookNameZh / bookCover / labelNames / typeTwoName / language / rank / introduce / showStatus / ctime / utime / freeContents / oneLinkShortUrl / novelType / novelSubType / exclusiveType）；该字段是 (function(a,b){…})(null,0) 立即执行表达式，已在 node 里先 global.window={} 再求值后取用，未直接 json.loads。正文另用 POST https://www.goodnovelhub.com/creek/chapter/freeBookContent，body {\"code\":\"F21393\",\"plineCode\":1}，status=0、message=success，data.freeContents 6 章（951 / 610 / 1148 / 658 / 898 / 732 词，合计 4,997 词）。bookCover https://x.getokm.com/aicover/31002032363/cover_d2_1797408591598.png（CDN 路径内书号 31002032363 与 bookinfo.bookId 逐字一致，已交叉核对）原图直存，未转码、未裁剪、未缩放、未重采样、未生成 thumbs；实际格式为 JPEG（1024×1536，精确 2:3，350,413 字节，md5 ce859f674c50700642c0bc8f5b9d85c0，文件头 FFD8FFE0 JFIF 1.02），CDN 文件名与 Content-Type 均报 image/png，字节确为 JPEG，故按真实格式存为 .jpg；该 md5 与 assets/covers/ 既有 21 张封面逐一比对无重复；EXIF 0 标签、仅 JFIF 段、无 XMP / comment / AIGC 标注，未做任何图像生成与元数据写入。",
    "notes": "2027-01-01 已申请并回填，index 96。**写前重读**：表内已是 96 条、最大 index 95（当日并行会话已写到 95，末条为 index 95《Keep Your Favorite Twin. I’m Leaving》），故顺延取 96，未沿用任务书预估的「96 左右」中的其它猜测值；追加后 97 条、index 0–96 连续、无重复、无断号，slug 全表唯一，code 与 content_id 在非空值范围内唯一（早期条目有大量空串，未与任何非空值冲突），diff 为纯追加 18 行、0 删除。**四要素落位**：用户给的「加密 content_id」`jYhcLRoB9yLSkmlKQhLdgA==` 就是 content_id 本身（base64 加密串），「口令（链接里的 code）」`F21393` 才是 code；邀请链接内 code=F21393 与字段逐字一致，二者未互换。**用户提示的陷阱本次逐条复现取证**：① 拿 base64 串当 code 去 POST freeBookContent，返回 status=0、message=success，但 data.freeContents 为 null（假成功、正文为空）；② 改用 F21393 且 plineCode 严格传 1，才拿到 6 章非空正文，全程以 freeContents 非空为准。title 与平台 bookName 逐字一致（含句中句点与大写）；平台 bookNameZh 返回空串（原值即为空），故 title_zh 留空、未自拟中文名。promo_url 为用户提供的邀请链接原文照录，域名 goodnovelhub.com 未改、未加参数、未拼装商店或下载链接，URL 内 code 与字段 code 一致。platform_book_id = 31002032363（bookinfo.bookId）。slug 按小写、去句点、空格转连字符 = dinner-at-seven-my-flight-was-at-three，全表唯一。bookinfo 的 labelNames / typeTwoName / rank / showStatus / exclusiveType 均为 null，novelType 为 TRANSLATION、novelSubType 为 0、language 为 ENGLISH，平台侧无官方分类可取（按 COLLAB 第 3 节 2026-12-26 定稿口径，未再去后台或官网找分类）。**genre_source: self-judged** —— 依据 introduce 与 6 章免费正文自判 genre = \"Mafia Drama\"：主线是黑帮家族内部的背叛与离场（家族唯一继承人 vs 无法再生育的妻子、九十分钟的延迟真相、三天倒计时的身份抹除），有 Don / 家法 / 葬礼与「道上的修理工」等黑帮外壳，但落点是被放弃者的清算与出走，不写复合、不写救赎，也不是狼人 / 吸血鬼 / 宫廷 / 娱乐圈 / 查证型悬疑；站上 index 30《He Spoiled My Best Friend, so I Disappeared》与 index 77《I Left the Don for His Uncle》两本 Mafia Romance 都落在复合或换人走向，本文不适用，故取 Mafia Drama 而非 Mafia Romance。genre_guess 同值仅作写作参考、不进页面，自判不包装成平台官方分类。正文另存 data/story.dinner-at-seven-my-flight-was-at-three.en.json（1 章 chapter-1、35 段、`wc -w` 1,190 词、hook `wc -w` 181 词、subtitle 一句，cover 无前导斜杠），章末悬念＝值机柜台：柜员查到订票备注「There is a note on this booking」，随即那部没人知道号码的新手机亮起一行「Seat 14C. I bought the row.」，她仍未回头。**结构先行**：写前先定「叙述主导档」——35 段、段均 34.1 词（档 30–55）、对白 13 段 / 267 词（占比 0.225，低于 0.30 故不按对白驱动档），再按场景分配词数（偷听真相 / 四年前那一夜 / 证据 / 修理工 / 焚炉对峙 / 签字 / 山上墓地 / 周年日 / 值机），不是写完再回头改段均。**零重合自检**：与 introduce + 全部 6 章 freeContents（合计 5,297 词）归一化（小写、去标点、撇号归一、折叠空白、统一弯引号）后做 5/6/7/8 词滑窗比对，hook 与正文分开各测一遍，四档命中均 0/0/0/0，最长公共连续串 4 词（the back of my，通用短语）。正文、hook、subtitle 内口令、链接、平台名、作者名、评分均 0 命中，无中文字符。**语感按 /home/debian/projects/novel-originals/EN_STYLE.md §1 九项直接套数值（未重跑 149 本基线）**，实测：均句长 13.61（13.0–24.0）、≤5 词句 25.0%（9.0–26.0）、>40 词句 4.55%（1.8–16.9）、分号 2.50/1k（1.2–12.3）、破折号 1.67/1k（1.4–11.8）、-ly 副词 7.51/1k（5.0–16.9）、对白占比 0.225（0.21–0.61）、said+asked 占比 0.667（0.32–0.79）、段均 34.1 词（叙述主导档 30–55）；辅查句长 SD 10.71（≥8.0）、6 种标签动词、12 条带标签对白、无一词 / 两词段落做节拍、无 And 起句、the way 结构 1 处、无禁用标签、无 §3.1 / §3.2 禁用词与 calque。第 11 节执行：人名全换（Elena→叙述者 Wren、Damian→Elio Sarto、Matteo→Nico Sarto、Camilla→Delphine、Luca→Emil）；高辨识度细节整体替换——纽约与宅邸→河港城市 Quay Street 与罐头厂冰库、封宅并先护送怀继承人的情妇→医生被叫上楼看发烧孩子的胸口而她在楼下流血、卧室梳妆台最下层抽屉→厨房餐桌、花园火盆→冰库后的焚化炉、玻璃海景房→海岬上的船屋改成石印工作室、两千张照片的私密相册→61 张收藏里 59 张是 Emil、西西里出差与私人游艇→九月三天湖北岸的木屋与四个蜡烛的蛋糕、三百万祖母绿与香奈儿套装→绿宝石耳环与拍卖目录、满额赠品式的「限量珠宝」→只借不卖的 loan piece、护身符银坠→母亲的银顶针（本章不写）、医院走廊护士闲话→洗衣房与码头装卸口的男人、「填好的离婚协议」→separation、七十二小时→三天、肯尼迪机场→不写机场名只写 chapel 与登机口、结尾 Damian 视角的餐厅空位→不换视角，改由女主在柜台被拦并由新手机收到「Seat 14C」收束；必要骨架只保留「被未婚夫与另一个女人背叛 → 延迟的救治 → 无法再生育 → 被丈夫以怜悯娶下 → 认清后抹除身份离开」，未逐句对译、未搬运原句。原文只在 F21393_work/ 独立目录内本地取用（F21393_ 前缀，未用 /tmp 通用名），未抄录进仓库任何文件；未跑 build.py、未部署、未出图、未调用任何付费接口，未改模板 / CSS / config / scripts / dist / books.*.json。"
-  }
+  },
+   {
+    "index": 97,
+    "title": "The Blank Line",
+    "title_zh": "",
+    "slug": "the-blank-line",
+    "platform": "original",
+    "content_id": "",
+    "platform_book_id": "",
+    "promo_url": "",
+    "code": "",
+    "apply_status": "original",
+    "apply_date": "2027-01-02",
+    "publish_date": "2027-01-02",
+    "author": "Victory Hart",
+    "genre": "Shifter Romance",
+    "genre_guess": "Shifter Romance",
+    "cover": "assets/covers/the-blank-line.jpg",
+    "cover_source": "2027-01-02 本地生成（PIL 纯脚本绘制，1024×1536 JPEG），非抓取素材；缩略图 assets/covers/thumbs/ 600×900。无 EXIF / comment / 生成式标注。",
+    "notes": "原创英文改编连载（series-04「狐狸缘」），3 章 4,714 词，正文 data/story.the-blank-line.en.json。底本 Project Gutenberg ebook 25323《狐狸緣全傳》现代标点转录，非刻本，底本待换刻本。无平台、无 code、无推广链接。署名 Victory Hart。状态 ongoing，后续章节续更。"
+   },
+   {
+    "index": 98,
+    "title": "The Woman Opposite and Other Tales",
+    "title_zh": "",
+    "slug": "the-woman-opposite",
+    "platform": "original",
+    "content_id": "",
+    "platform_book_id": "",
+    "promo_url": "",
+    "code": "",
+    "apply_status": "original",
+    "apply_date": "2027-01-02",
+    "publish_date": "2027-01-02",
+    "author": "Victory Hart",
+    "genre": "Classic Retelling",
+    "genre_guess": "Classic Retelling",
+    "cover": "assets/covers/the-woman-opposite.jpg",
+    "cover_source": "2027-01-02 本地生成（PIL 纯脚本绘制，1024×1536 JPEG），非抓取素材；缩略图 assets/covers/thumbs/ 600×900。无 EXIF / comment / 生成式标注。",
+    "notes": "原创英文改编短篇选集（series-03「聊齋」），3 篇 6,581 词，一篇一章，正文 data/story.the-woman-opposite.en.json。底本 /home/debian/book/cn-public-domain/raw/聊齋志異.md 现代标点阅读文本，非校勘印本，底本待换刻本；new English telling from plot skeleton, not a translation。无平台、无 code、无推广链接。署名 Victory Hart。后续新篇往同一页加。"
+   }
  ],
  "first_batch_note": {
   "status": "建议（非后台数据、非官方推荐、非平台排序）",

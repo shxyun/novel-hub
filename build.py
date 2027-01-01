@@ -21,7 +21,7 @@ import html
 import sys
 import shutil
 from pathlib import Path
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 
 BASE = Path(__file__).resolve().parent
 
@@ -35,8 +35,12 @@ def _arg(flag, default=None):
 
 
 LANG = _arg("--lang", "en")
-TODAY = date.today().isoformat()
-YEAR = date.today().year
+# Site runs on China time. CI runners are UTC, so a story published just after
+# midnight CST would otherwise be filtered as "scheduled" for 8 hours.
+CST = timezone(timedelta(hours=8))
+_NOW = datetime.now(CST)
+TODAY = _NOW.date().isoformat()
+YEAR = _NOW.year
 
 CSS = """
 :root{--ink:#14161a;--muted:#5f6672;--line:#e6e8ec;--bg:#fbfaf8;--card:#fff;--accent:#b4392f;--accent-2:#8c2a22;--gold:#f4efe6}
