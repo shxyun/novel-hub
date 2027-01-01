@@ -1045,6 +1045,8 @@ Trae 已回填 `data/promo-map.json` 两条（76 → 78）：`The Day My Alpha L
 5. **push**：`git pull --rebase origin main` 后推送，未用 `--force`。
 6. **确认**：GitHub Actions 与 `https://novel.shenlijun.cn` 在线状态见下方追加行。
 
+**线上复核（推送后 45 秒起测，全部通过）**：`/` 200、kicker `22 books · one code each`、首页书页链接 22；`/sitemap.xml` 200、`<loc>` **26**；`/book/the-summit-selfie-that-cost-me-my-life/`、`/book/dinner-at-seven-my-flight-was-at-three/`、`/book/the-cold-mark/` 均 200；thumbs 抽查 200 且字节与本地一致（80,662 / 76,622）；**22 个书页线上口令逐页核对 22/22 命中**。远端 `bf1fe14..56b4070`，未用 `--force`。
+
 **未动清单（对照 24.4）**：`promo-map.json` 未重排、未增删、未改任何 `apply_status` / `code` / `promo_url`；`data/story.*.en.json` 正文一字未改；22 张成品原图未重采样 / 未转码 / 未改名 / 未覆盖 / 未洗元数据；未新增书目、未写新正文、未调用付费模型或出图接口。
 
 **一处提请注意（不自行处理）**：`[3]` 项仍只 `grep G19088`、注释写「站上仅原创」，与本批在架的 20 本平台书不符——不会误红，但已失去「书页口令必须与 promo-map 一致」的校验能力。本次口令一致性由我另跑脚本核对（22/22 命中）。是否恢复该检查，等你定。
