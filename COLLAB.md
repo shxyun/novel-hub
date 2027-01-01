@@ -212,6 +212,18 @@
 
 - 2027-01-01 / Trae / **发布口令指针**：本批 10 本（index 76–79、81–86）与《The Woman They Buried Twice》（index 80）的逐本核对结论、推送范围与请 Marvis 执行的步骤，**详见第 24 节**；本节第 200–211 行为逐本落盘记录，第 204 行为第 18.1 条与 index 76–79 的合并推送口令（已执行）。编号说明：Trae 原拟用「第 22 节」，因第 22、23 节已被 Marvis 回执与决策记录占用，顺延为第 24 节 / 待 Marvis 执行
 
+- 2027-01-01 / Trae / **新推广书落盘**：*The Summit Selfie That Cost Me My Life* —— `data/promo-map.json` 新增 `index` **87**（追加表尾，既有 87 条 index 与顺序一字未动；写前重读最新文件，表内最大 index 为 86，故顺延取 87；全表 88 条、index 0–87 连续无重复，slug / code / content_id 三者均唯一，diff 为纯追加 18 行、0 删除），`title` 与平台 `bookName` 逐字一致（大小写与标点零差异），`title_zh` = `全家在山顶拍全家福，可我死在了半山腰`（平台 `bookNameZh` 原值：与英文书名同指「为拍一张全家福死在山顶」，方向一致故未自拟）、`slug` = `the-summit-selfie-that-cost-me-my-life`、`platform` = goodnovel、`content_id` = `dJrACabDO3O+8LgwlAt2Tw==`（用户提供，照录）、`platform_book_id` = `31002030599`、`code` = `F14013`、`promo_url` = 用户邀请链接原文照录（`www.goodnovelclub.com`，域名未改、未加参数、未拼装商店或下载链接）、`apply_status` = `applied`、`apply_date` = `2027-01-01`（用户未另给申请日期，按交付 / 落盘当日记，不冒充 2026-12-31 那批）、`genre` = **Family Drama**（`genre_source: self-judged`：`labelNames` / `typeTwoName` / `rank` / `showStatus` / `exclusiveType` 均为 null、`novelType` 为 TRANSLATION，平台无分类字段可取，按 §3 定稿口径据 introduce + 4 章正文自判，非平台官方；依据是「收养家庭长期偏爱对比 → 心脏术后被逼上海拔 14,600 英尺 → 氧气与急救药被动手脚 → 死于雪中、亡魂看四人合影并随全家踩过遗体下山」，推进力是家庭偏爱与抛弃的死亡清算，无感情线主角、无狼人 / 吸血鬼 / 黑帮 / 宫廷设定，亦非查证型悬疑（对照 index 85）或已落地的主动复仇（对照 index 79）；`genre_guess` 同值仅作写作参考、不进页面，自判不包装成官方）、`cover` = `assets/covers/the-summit-selfie-that-cost-me-my-life.jpg`。**取数**：GET 邀请链接读 `window.__NUXT__.data[0].bookinfo` 17 字段（bookId / bookName / bookNameZh / bookCover / labelNames / typeTwoName / language / rank / introduce / showStatus / ctime / utime / freeContents / oneLinkShortUrl / novelType / novelSubType / exclusiveType，齐全）；正文只认 `POST https://www.goodnovelclub.com/creek/chapter/freeBookContent`，body `{"code":"F14013","plineCode":1}`，返回 `status=0`、`message=success`、`data.freeContents` **4 章**（4300 / 3878 / 4131 / 4150 字符，约 758 / 674 / 715 / 697 词，与页面内嵌 `freeContents` 一致），未解析 DOM、未用 DOM 兜底；`plineCode` 严格传 1（不为 1 时接口返回同名字段但值全 null，属假成功，本次未踩）。**封面**：CDN 文件名与 `Content-Type` 均报 image/png，字节实为 **JPEG 1024×1536（精确 2:3）**、**379305 字节**、md5 `c0ba4711ffaf26295be30c11fd4ed4a5`，按真实格式存 `.jpg`、原图直存（与源文件 `cmp` 逐字节一致），未裁剪、未缩放、未转码、未出 thumbs、未做任何图像生成；EXIF / XMP / JPEG comment 均为空、仅 JFIF 段。**正文**：`data/story.the-summit-selfie-that-cost-me-my-life.en.json`，单章 `chapter-1`、**29 段 / 1178 词**（要求 1,100–1,200）、`hook` **197 词**（要求 150–220）、`genre_label` = Family Drama、`subtitle` 一句；章末停在救援犬刨出橙色衣袖、Felix 从她手里取出棕色药瓶并倒出两粒绿色薄荷糖之后，Delphine 当众轻声说「She asked me to hold them for her.」。**零重合自检**：归一化（小写、去标点、去撇号、折叠空白、统一弯引号）后与 `introduce` + 全部 4 章 `freeContents` 做 5/6/7/8 词滑动窗口比对，四档命中 **0 / 0 / 0 / 0**，最长公共连续串 4 词（`the edge of the`、`wind i could hear`、`i waited for the` 等通用短语）；正文、`hook`、`subtitle` 内口令、链接、平台名、作者名、评分均 0 命中；语感按 `novel-originals/EN_STYLE.md` 区间复核：句长均值 14.4、≤5 词句 19.5%、>40 词句 2.4%、分号 2.5/1k、破折号 2.5/1k、-ly 副词 5.1/1k、对白占比 0.28、段均 40.7 词，均在区间内。**第 11 节执行**：人名全部替换（Kirsten→Wren、Melanie Proctor→Delphine、Earl Proctor→Rufus、Carol Rocha→Corinne、Douglas Proctor→Hollis、Leonard / Tania Horton→Amos / Perpetua Dunmore、Dr. Heath Sterling→Dr. Pike、Park Ranger Mark Pearson→Felix Amundsen，家族姓 Proctor 未沿用）；高辨识度细节整体替换——16,404 英尺峰顶与 15,000 英尺死亡点→16,140 英尺峰顶与 14,600 英尺岩台、元旦日出全家福→年末最后一天日出合影、黄色冲锋衣→橙色硬壳、氧气罐底「用念力呼吸」便利贴→阀门被剪断 + 酒店便笺「breathe slower, it's free」、急救药换水果糖→硝酸甘油换四十粒绿色薄荷糖、卖奶牛做手术→卖拖拉机与卖母亲遗下的戒指、十英尺泳池被踹下水→湖边被推下皮划艇（正文只以一句「She does this at the lake too」带过）、山顶帐篷热可可与辣汤→整段不写、22 岁→23 岁；只保留「心脏手术史 + 高海拔 + 氧气与药被动手脚 + 全家合影 + 救援犬发现遗体」这条必要骨架，未逐句对译，未搬运原文句子。原文只在 `/tmp` 本地取用，未抄录进仓库任何文件。仅改 `data/promo-map.json`（纯追加本条）、新增上述 story JSON 与封面、本文件本节一行；未动模板 / CSS / `build.py` / `config` / `books.*.json`，未跑 `build.py`，未提交、未推送、未出图、未调用任何付费模型 / 已完成
+- 2027-01-01 / Trae / **新推广书落盘：《They Burned a Phoenix》** —— `data/promo-map.json` 新增 `index` **88**（追加表尾，既有 88 条 index 与顺序一字未动；**写前重读最新文件，表内最大 index 已是 87**——期间另一会话写入了 `the-summit-selfie-that-cost-me-my-life`，故顺延取 88、未沿用「预期 87」，以读到的为准；全表 89 条、index 0–88 连续无重复，slug / code / content_id 三者均唯一，diff 为纯追加 36 行、0 删除），`title` = 平台 `bookName` `They Burned a Phoenix`（逐字一致，未改名）、`title_zh` = 平台 `bookNameZh`「宗门双竹马为魔女废我修为后」（原值照录，方向一致故未自拟）、`slug` = `they-burned-a-phoenix`、**`content_id` = `9sIfhLFvQPBzZSjWgDTDtQ==`**、`platform_book_id` = `31002013522`、`code` = `F56850`、`promo_url` = 用户邀请链接原文照录（club 域名未改、未加参数、未拼装商店或下载链接，URL 内 code 与字段一致）、`apply_status` = applied、`apply_date` = `2027-01-01`。**genre 自判结论：`Cultivation Drama`**（`genre_source: self-judged`：`labelNames` / `typeTwoName` / `rank` / `showStatus` / `exclusiveType` 均为 null、`novelType` 为 TRANSLATION、`language` 为 ENGLISH，平台无官方分类可取；依据 introduce + 4 章正文——东方修真宗门设定（灵窍不通、凝气→锻体、灵丹、灵狐内丹、断魂台），主线为被夺丹、被夺灵兽、被诬妖邪后烈火重生，无狼人 / 吸血鬼 / 黑帮 / 宫廷 / 娱乐圈 / 都市法律线，故不取 Werewolf / Vampire / Mafia / Royal / Showbiz / Domestic Suspense；`genre_guess` 同值仅作写作参考、不进页面，自判不包装成平台官方）。**字数**：`data/story.they-burned-a-phoenix.en.json` 单章 `chapter-1`、60 段、**1186 词**（`wc -w`，要求 1100–1200）、`hook` **193 词**（要求 150–220）、`subtitle` 一句、`genre_label` = Cultivation Drama；章末悬念＝断魂仪式上火焰离石而立、火中传出读了十五年睡前故事的声音：「你搜了三座山谷。还有九座。」**封面文件名 `they-burned-a-phoenix.jpg`**（`assets/covers/`，JPEG 1024×1536 精确 2:3、389997 字节、md5 `f686ebcf8305ba48c68631369f5004af`；CDN 文件名与 Content-Type 均报 image/png，字节实为 JFIF/JPEG，按真实格式存 `.jpg`，原图直存未裁剪 / 未缩放 / 未转码 / 未出 thumbs、未做图像生成；EXIF 0 标签）。**零重合自检**：归一化（小写、去标点、撇号归一、折叠空白、统一弯引号）后与 `introduce` + 全部 4 章 `freeContents` 做 5/6/7/8 词滑动窗口，四档命中 **0 / 0 / 0 / 0**，最长公共连续串 4 词；正文、hook、subtitle 内口令、链接、平台名、作者名、评分均 0 命中，无中文字符。**第 11 节执行**：人名与门派全换（Maela Wrenfell / Garrick Wrenfell / Aldric Valehart / Robin Fane / Celeste Vey / 灵狐 Wisp / Wandering Cloud → Ashgrove 家 / Cadel Ashgrove / Corin Thale / Fennick Rooke / Annelise Sorrel / Moth / Cinnabar Gate）；高辨识度细节整体替换（龙心吊坠→对半剖开的玉牌、九转丹→Rootfire Draught、门内大比→Ladder Trial、Kindling/Tempering→First Breath/Quenching、天刑台抽魂→wind altar 断魂、山门收留→雨夜下山路）。**本轮踩到的新坑（三点，建议后续会话直接套用）**：① **用户给的四要素字段标签互换**——「口令」位置写的是加密 content_id（`9sIfhLFvQPBzZSjWgDTDtQ==`），「content_id」位置写的其实是口令（`F56850`，与邀请链接 `code=` 参数一致）；用 base64 串当 code 去 POST 拿不到正文，遇到 base64 形态的「口令」先按 content_id 理解、用链接里的 `code=` 反证。② **`plineCode` 必须为 1**：同一口令下 `plineCode=0` / `2` 仍返回 `status=0`、`message=success`，只是 `freeContents` 为 null，只看 status 会误判成功，须以 `freeContents` 非空为准。③ **`index` 竞争**：本机多会话并行写 `promo-map.json`，本次任务书预期 87，重读时 87 已被别的会话占用，故取 88；务必写前重读、不要沿用任务书里的号。仅改 `data/promo-map.json`（纯追加 36 行）、新增 `data/story.they-burned-a-phoenix.en.json` 与 `assets/covers/they-burned-a-phoenix.jpg`、本文件本节一行；未动模板 / CSS / `build.py` / `config` / `books.*.json`，未跑 `build.py`，未提交、未推送、未出图、未调用任何付费接口。
+- 2027-01-01 / Trae / **新推广书落盘：《Busted in a Raid by My Ex》** —— `data/promo-map.json` 新增 `index` **89**（追加表尾，既有 89 条 index 与顺序一字未动；**写前重读最新文件，表内最大 index 已是 88**——期间另一会话写入了 `they-burned-a-phoenix`，故顺延取 89、未沿用任务书或任何预估号；全表 90 条、index 0–89 连续无重复，slug / code / content_id 三者均唯一，`promo-map.json` 的 diff 为纯追加 18 行、0 删除），`title` = 平台 `bookName` `Busted in a Raid by My Ex`（逐字一致，未改名），`title_zh` = 平台 `bookNameZh`「KTV扫黄遇到前男友」（本书平台确实返回了中文名，与本表多条空串不同，原值照录、未自拟直译），`slug` = `busted-in-a-raid-by-my-ex`、`content_id` = `JHM3rR7fZWEiip2hoG3sMg==`、`platform_book_id` = `31002027631`、`code` = `F57353`、`promo_url` = 用户邀请链接原文照录（`www.goodnovelzone.com`，域名未改、未加任何参数、未拼装商店或下载链接，URL 内 `code=` 与字段 `code` 一致）、`apply_status` = `applied`、`apply_date` = `2027-01-01`。**取数**：GET 邀请链接读 `window.__NUXT__.data[0].bookinfo` 17 字段（bookId / bookName / bookNameZh / bookCover / labelNames / typeTwoName / language / rank / introduce / showStatus / ctime / utime / freeContents / oneLinkShortUrl / novelType / novelSubType / exclusiveType，齐全）；正文只认 `POST https://www.goodnovelzone.com/creek/chapter/freeBookContent`，body `{"code":"F57353","plineCode":1}`，返回 `status=0`、`message=success`、`freeContents` **4 章**（3913 / 3647 / 3824 / 3794 字符，约 717 / 671 / 699 / 689 词，合计 2776 词，与页面内嵌 `freeContents` 一致），未解析 DOM、未用 DOM 兜底；`labelNames` / `typeTwoName` / `rank` / `showStatus` / `exclusiveType` 均为 null，`novelType` = TRANSLATION、`novelSubType` = 0、`language` = ENGLISH。**genre 自判结论：`Second Chance Romance`**（`genre_source: self-judged`，非平台官方：平台三处都没有分类字段，按 §3 定稿口径据 introduce + 4 章正文自判。理由——主线是一次临检里被三年前分手的前男友（现为带队上尉）当场认出，靠卡套夹层里一张旧合影翻出旧账，推进力是误会 + 余情 + 重新靠近；无狼人 / 吸血鬼 / 黑帮 / 宫廷设定，也不是案件侦破或家庭清算，且基调明显偏轻喜剧（当众答「我没什么特别的」、被单手扛出酒馆、相亲对象立刻改追女警），故不取 Werewolf / Vampire / Mafia / Royal / Suspense / Emotional Drama；`genre_guess` 同值仅作写作参考、不进页面，自判不包装成官方）。**字数**：`data/story.busted-in-a-raid-by-my-ex.en.json` 单章 `chapter-1`、**41 段 / 1199 词**（`wc -w`，要求 1,100–1,200）、`hook` **217 词**（要求 150–220）、`subtitle` 一句、`genre_label` = Second Chance Romance；章末悬念＝酒馆门口他把撕成四片、用胶带在背面粘回去的大头贴摊在她掌心，刚说一句「我翻过垃圾桶」，他肩头电台响了：报出的地址是她家那栋、那户是**她楼上**，female caller / no reply on callback。**封面文件名 `busted-in-a-raid-by-my-ex.jpg`**（`assets/covers/`，JPEG 1024×1536 精确 2:3、**307261 字节**、md5 `dbc36f6109cc6d19b94cba92bf2c47ca`；CDN 文件名与 `Content-Type` 均报 image/png，字节以 `FFD8FFE0 JFIF` 开头、确为 JPEG，按真实格式存 `.jpg`，原图直存、未裁剪 / 未缩放 / 未转码 / 未出 thumbs、未做任何图像生成与元数据写入）。**零重合自检**：归一化（小写、去标点、撇号归一、折叠空白、统一弯引号）后与 `introduce` + 全部 4 章 `freeContents`（合计 2855 词）做 5/6/7/8 词滑动窗口，四档命中 **0 / 0 / 0 / 0**（首测 5 词 7 处、6 词 2 处，如 `remember who i am to you`、`at the hem of my dress`、`shouldnt you be at work`、`you broke up with me`，逐句改写后复测清零），最长公共连续串 4 词（`with a face like`），最相似单句 0.68；`scripts/source-overlap-check.py` 判 **OK**（6w 0 / 8w 0 / 10w 0）。正文、`hook`、`subtitle` 内口令、链接、平台名、作者名、评分均 0 命中，无中文字符。**语感**（`EN_STYLE.md` 区间，如实记、未取整）：句长均值 12.6、≤5 词句 28.4%、>40 词句 1.1%、分号 6.68/1k、破折号 5.84/1k、-ly 副词 5.84/1k、对白占比 0.31、段均 29.2 词、句长标准差 10.17、标签动词 6 种 / 带标签台词行 15 行——**11 项中 8 项在区间，3 项略出**（句长均值 12.6 < 13.0、≤5 词句 28.4% > 26.0%、>40 词句 1.1% < 1.8%），原因是本篇为对白驱动的轻喜剧、原文本身就是大量短句问答，压进 1,200 词后长句没有口水位；已做两轮合并仍差一点，如实记在此、不向上取整。**第 11 节执行**：人名全部替换（Gavin Walsh→Elias Vance、Joanna Sutton→Delia Marsh、Kristen→Sabine Rourke、Natalie Bailey→Margo、母亲张罗的相亲改成表姐 Ruth 张罗、「乔乔」→「Dee」）；高辨识度细节整体替换——KTV 包间临检→洗衣店后门无招牌的帘子隔间（The Blue Heron）、钱包夹旧合影→公交卡套夹层里的四格大头贴（撕成四片）、女警抢人吃饭→Sabine 邀夜宵、次日路口车祸围观→肇事面包车撞倒骑行者、闺蜜拼桌→The Gannet 酒馆、被当众扛走保留但改成单手夹起、结尾包袱（相亲对象改追女警）换成 Kit 主动走向 Sabine，未逐句对译。**本轮踩到的新坑（两点）**：① **用户四要素的「口令 / content_id」两栏互换**——「口令」位写的是 base64 形态的 `JHM3rR7fZWEiip2hoG3sMg==`，「content_id」位写的短码 `F57353` 才是真口令；用 base64 串按 `plineCode=1` POST 仍返回 `status=0`、`message=success`，只是 payload 全 null（假成功），改用 `F57353` 才拿到 4 章正文，且邀请链接 `code=` 同样是 `F57353` 可反证（与第 216 行同批遇到的坑同型，建议后续统一按「base64→content_id、短码→code，再用链接 code= 反证」处理）。② **域名**：本次邀请链接是 `goodnovelzone.com`，与本表大批条目的 `goodnovelhub.com` 不同，两者均可用；`promo_url` 按原文照录 zone 域名、未替换成 hub。仅改 `data/promo-map.json`（纯追加 18 行）、新增 `data/story.busted-in-a-raid-by-my-ex.en.json` 与 `assets/covers/busted-in-a-raid-by-my-ex.jpg`、本文件本节一行；未动模板 / CSS / `build.py` / `config` / `scripts` / `books.*.json`，未跑 `build.py`，未提交、未推送、未出图、未调用任何付费模型。
+- 2027-01-01 / Trae / **新推广书落盘：*Her Double Life: A Wife or a Fiancée?*** —— `data/promo-map.json` 新增 `index` **90**（追加表尾，既有 90 条 index 与顺序一字未动；写前重读最新文件，表内最大 index 已是 89——期间另一会话写入了 index 89，故顺延取 90；全表 91 条、index 0–90 连续、无重复无断号，slug / code / content_id 全表唯一），`title` 与平台 `bookName` 逐字一致；`code` = `F70035`、`content_id` = `NRHsGafQc8n+5pYiMtSH7Q==`（用户已明示长 base64 是加密 content_id、不是口令，本次无标签互换）、`platform_book_id` = `31001904642`、`promo_url` 为用户邀请链接原文（**域名为 goodnovelhub.com，与本批前几本的 goodnovelclub.com 不同，按用户原文保留、未替换**）、`apply_status` = `applied`、`apply_date` = `2027-01-01`、`genre` = `Marriage Drama`（`genre_source: self-judged`，依据 `introduce` 与 6 章免费正文自判；平台 `labelNames` / `typeTwoName` 仍为 null，未包装成官方分类）；`cover` = `assets/covers/her-double-life-a-wife-or-a-fiancee.jpg`（不带前导斜杠）。取数：GET 邀请链接读 `window.__NUXT__.data[0].bookinfo`（17 字段齐全），正文只认 `POST /creek/chapter/freeBookContent`、body `{"code":"F70035","plineCode":1}`，**status=0 且 freeContents 6 章**（2669 / 3560 / 3828 / 3700 / 3636 / 3208 字符）；同口令下 `plineCode=0` / `plineCode=2` 同样返回 `status=0`、`message=success` 但 `freeContents` 为 null，假成功已当场复现留证，故严格传 1。封面原图直存（1024×1536 JPEG，315629 字节，md5 `0e6e4fb2aac076e0a91997e072b323c5`；CDN 文件名与 `Content-Type` 均报 png、字节实为 JPEG，按真实格式存 `.jpg`，EXIF 0 标签、仅 JFIF 段，未转码未缩放）。另建 `data/story.her-double-life-a-wife-or-a-fiancee.en.json`：1 章 46 段、`wc -w` 1183 词、hook 180 词、第一人称、章末留悬念；与 `introduce` + 6 章 `freeContents` 归一化后 5/6/7/8 词滑动窗口四档命中 **0/0/0/0**（最长公共连续串 4 词）。未跑 `build.py`、未 commit、未 push、未出图、未调用付费接口、未动模板与 `config` / `scripts`。 / 已完成
+- 2027-01-01 / Trae / **新推广书落盘：《The Gold Digger Who Paid With Her Life》** —— `data/promo-map.json` 新增 `index` **91**（追加表尾，既有 index 与顺序一字未动；**写前重读**：表内已是 91 条、最大 index 90——期间另两个会话分别写入 `busted-in-a-raid-by-my-ex`（89）与 `her-double-life-a-wife-or-a-fiancee`（90），故取 91，未沿用任务书预估的 89），`title` = 平台 `bookName` 逐字一致、`title_zh` = 平台 `bookNameZh`「全网骂我捞女三年，我只花过他三十七块五」（原值照录）、`slug` = `the-gold-digger-who-paid-with-her-life`、**`code` = `F80722`**、**`content_id` = `zZZsVHrDpolBqlkp537Y2g==`**、`platform_book_id` = `31002007672`、`promo_url` = 用户邀请链接原文照录（hub 域名未改、未加参数），`apply_status` = applied、`apply_date` = `2027-01-01`，全表 92 条、index 0–91 连续无重复，diff 为纯追加 90 行、0 删除。**用户给的四要素字段又一次互换（本机第三次）**：「口令」位置是 base64 的加密 content_id、「content_id」位置 `F80722` 才是口令；实测拿 base64 串当 code 去 POST 返回 status=0 但 `freeContents` 为 null（假成功），换 `F80722` 才有 4 章，按语义落位。**取数**：GET 邀请链接读 `window.__NUXT__.data[0].bookinfo`（17 字段齐全），正文只认 `POST /creek/chapter/freeBookContent`，`{"code":"F80722","plineCode":1}` → status=0、message=success、4 章合计 3599 词；`plineCode=0` 同样 status=0 但 `freeContents` 为 null，未误判。**genre 自判：`Marriage Drama`**（`genre_source: self-judged`：`labelNames` / `typeTwoName` / `rank` / `showStatus` / `exclusiveType` 均 null、`novelType` 为 TRANSLATION，平台无分类可取；依据 introduce + 4 章正文——妻子三年被全网骂「捞女」、实际带着 3 亿去换丈夫又用命换他出门，丈夫把公关安保交给女合伙人、三次拒发澄清却一夜替对方发声明，随后栽赃、婚后协议、沉桥，叙述者是死后三年不能离开他身边的亡魂；无狼人 / 吸血鬼 / 黑帮 / 修真 / 宫廷，也非查证悬疑或主动复仇，故取 Marriage Drama；`genre_guess` 同值仅作写作参考、不进页面，自判不包装成平台官方）。**字数**：`data/story.the-gold-digger-who-paid-with-her-life.en.json` 单章 `chapter-1`、38 段、**1192 词**，`hook` **209 词**，`subtitle` 一句；章末悬念＝潜水员空手出水：「三号桥墩上拴着一条锁着的铁链，另一头绑着东西」。**封面 `the-gold-digger-who-paid-with-her-life.jpg`**（JPEG 1024×1536 精确 2:3、332820 字节、md5 `5402227e893a331bcbc0f54db6d54a21`；CDN 文件名与 Content-Type 均报 png、字节实为 JFIF/JPEG，按真实格式存 `.jpg`，原图直存未裁剪未缩放未转码、未出 thumbs；EXIF 0 标签）。**零重合自检**：归一化（小写、去标点、折叠空白、统一弯引号）后与 `introduce` + 全部 4 章 `freeContents`（合计 3995 词）做 5/6/7/8 词滑动窗口，正文、hook、subtitle 三处四档命中均 **0 / 0 / 0 / 0**（首轮 12 个 5 词、4 个 6 词命中，如 `told me to take my instructions`、`her own way of doing things`、`when i opened my eyes`、`a woman in a hat`，逐句改写后复测归零）；正文、hook、subtitle 内口令、链接、平台名、作者名、评分均 0 命中，无中文字符。语感按 `EN_STYLE.md` 九项全过（均句长 13.2、≤5 词句 23.3%、>40 词句 2.2%、分号 5.88/1k、破折号 2.52/1k、-ly 5.88/1k、对白 0.21、said+asked 0.71、段均 31.3）。**第 11 节执行**：人名全换（Carla Buckley→Delia Voss、Joseph Kingston→Silas Harrow、Paige Holland→Tamsin Reeve、Abram Cullen→Otto Kress、Greg Swanson→Elliot Fitch、Edgar Owens→Bo Naylor、Kingston Group→Harrow Group、Creekside Bridge→Alder Bridge）；高辨识度细节整体替换（3 亿赎金→1200 万、1000 万悬赏→200 万、刻错成 Carl 的银戒指→刻了半个名字 Del 的银钱夹、每周存 1 万的柜员窗口→每周五 4600 的七号窗口、47 封律师函→31 封、40 天→26 天、怀孕→五个月、11 步→14 步、6 年→7 年、800 万在线→600 万、37.50 美元刷卡整段不写），只留「被骂捞女 + 拒发澄清 + 替对方发声明 + 赎金换人 + 沉桥 + 亡魂旁观 + 桥下铁链」骨架。**本轮新坑（最贵的一条）**：**多会话共用 `/tmp` 固定文件名会互相覆盖取数结果**——首次把页面与 bookinfo 存成 `/tmp/koc.html`、`/tmp/bookinfo.json`，被并行会话（index 90）同名覆盖，导致我读到别人的 `introduce` 与 `bookCover`（`aicover/31001904642`，正是 index 90 的书号），一度误判「平台 introduce 与封面串档」；改用带 code 的唯一文件名重取后，introduce 回到本书、封面换成 `cover_d1_1797574004027.png`，前述误判已撤回并在 `promo-map` 的 `notes` 中写明。**校验规则（建议后续会话照做）**：① `bookCover` 路径内的书号必须等于 `bookId`；② 新封面 md5 不得与邻近条目封面相同；③ 全程用 `/tmp/<code>_*.ext` 唯一命名。仅改 `data/promo-map.json`（纯追加）、新增 `data/story.the-gold-digger-who-paid-with-her-life.en.json` 与 `assets/covers/the-gold-digger-who-paid-with-her-life.jpg`、本文件本节一行；未动模板 / CSS / `build.py` / `config` / `scripts`，未跑 `build.py`，未提交、未推送、未出图、未调用任何付费接口。 / 已完成
+- 2027-01-01 / Trae / **新推广书落盘：*This Time, I Won’t Make Him Love Me*** —— `data/promo-map.json` 新增 `index` **92**（追加表尾，既有 92 条 index 与顺序一字未动；**写前重读最新文件，表内最大 index 已是 91**——期间其它会话写入了 index 91，故顺延取 92、未沿用任务书里「预计 91」的预估号；全表 93 条、index 0–92 连续无重复，slug / code / content_id 三者均唯一，`promo-map.json` 的 diff 为纯追加、0 删除），`title` 与平台 `bookName` 逐字一致（**平台返回弯撇号 `Won’t`（U+2019），非用户口述里的直撇号**，照录平台原值、未替换），`title_zh` = 平台 `bookNameZh`「当我不再强制爱」原值照录、未自拟，`slug` = `this-time-i-wont-make-him-love-me`、`content_id` = `xupwEmSDV/JgZCVG3SoPNQ==`（用户提供，照录）、`platform_book_id` = `31002027733`、`code` = `F85465`、`promo_url` = 用户邀请链接原文照录（`www.goodnovelhub.com`，域名未改、未加参数、未拼装商店或下载链接，URL 内 `code=` 与字段一致）、`apply_status` = `applied`、`apply_date` = `2027-01-01`、`cover` = `assets/covers/this-time-i-wont-make-him-love-me.jpg`（不带前导斜杠）。**字段标签本次无互换**：用户已明示长 base64 是加密 content_id、`F85465` 是口令，与 `field_legend` 一致，三者未混用。**取数**：GET 邀请链接读 `window.__NUXT__.data[0].bookinfo` 17 字段（bookId / bookName / bookNameZh / bookCover / labelNames / typeTwoName / language / rank / introduce / showStatus / ctime / utime / freeContents / oneLinkShortUrl / novelType / novelSubType / exclusiveType，齐全）；正文只认 `POST https://www.goodnovelhub.com/creek/chapter/freeBookContent`，body `{"code":"F85465","plineCode":1}`，返回 `status=0`、`message=success`、`data.freeContents` **3 章**（4082 / 3926 / 3794 字符，约 755 / 749 / 720 词，合计约 2,224 词），未解析 DOM、未用 DOM 兜底；`plineCode` 严格传 1（0 / 2 的假成功本次未复现，按任务书口径只以 `freeContents` 非空为准）。**genre 自判结论：`Second Chance Romance`**（`genre_source: self-judged`：`labelNames` / `typeTwoName` / `rank` / `showStatus` / `exclusiveType` 均为 null、`novelType` 为 TRANSLATION、`language` 为 ENGLISH，平台侧无官方分类可取，按第 3 节 2026-12-26 定稿口径据 introduce + 3 章正文自判，非平台官方；依据「带上一世记忆回到十七岁 → 把当年用钱强留的人放回他自己的生活 → 悔恨式收手、偿还与克制 → 他反过来注意她」，落点仍是感情线；无狼人 / 吸血鬼 / 修士 / 黑帮 / 宫廷 / 娱乐圈设定，不是案件查证、家庭清算或亡魂视角，故不取 Werewolf / Vampire / Cultivation / Mafia / Royal / Showbiz / Domestic Suspense / Family Drama；与站上 index 89 同为 Second Chance Romance 但内容不撞：那本是成年重逢的轻喜剧（临检现场认出前男友），本文是高中校园的悔恨向重生，无喜剧包袱、无执法场景，场景与人物关系不重叠；`genre_guess` 同值仅作写作参考、不进页面，自判不包装成官方）。**封面**：CDN 文件名与 `Content-Type` 均报 image/png，字节实为 **JPEG 1024×1536（精确 2:3）**、**316676 字节**、md5 `40b3072ed512603abaafb54dbc929d63`，按真实格式存 `.jpg`、原图直存（文件头 `FF D8 FF E0`，JFIF 段），未裁剪、未缩放、未转码、未出 thumbs、未做任何图像生成；EXIF 0 标签、无 XMP / JPEG comment / AIGC 标注。**正文** `data/story.this-time-i-wont-make-him-love-me.en.json`：英文第一人称、单章 `chapter-1`、**46 段 / `wc -w` 1,190 词**（要求 1,100–1,200）、`hook` **204 词**（要求 150–220）、`subtitle` 一句、`genre_label` = Second Chance Romance；章末悬念＝她按下「不会再追他」后，凌晨一点四十收到他发来的一张照片（她在公交站被人偷拍、袖子推起，他把画面圈在她的手腕内侧，那里还留着她自己写的他的名字）＋一句「If I'm so boring, why am I still on you?」。**零重合自检**：归一化（小写、去标点、去撇号、折叠空白、统一弯引号）后与 `introduce` + 全部 3 章 `freeContents` 做 5/6/7/8 词滑动窗口比对，首测 5 词 1 处（`when i opened my eyes`），把该句整体改写（→ `when the classroom came back — the back row, chalk dust, his name in marker…`）后复测四档 **0 / 0 / 0 / 0**；最长公共连续串 4 词（`leave him alone i`、`you re stubborn you`，均为通用短语）；正文、`hook`、`subtitle` 内口令、链接、平台名、作者名、评分均 0 命中，无中文字符。**语感**（按 `novel-originals/EN_STYLE.md` §1 的数值门槛，在 /tmp 自建脚本按 §4 定义实测，未重跑基线样本，如实记、未取整）：句长均值 14.30、≤5 词句 21.69%、>40 词句 2.41%、分号 6.74/1k、破折号 5.05/1k、-ly 副词 7.58/1k、对白占比 0.31（dialogue-led）、段均 25.80 词、句长标准差 11.00、标签动词 6 种 / 带标签台词 16 行 / `said`+`asked` 占比 0.69，**9 行全部在区间、三项附加检查全过**；两轮调整只为进区间（先合并 8 处短句把句长均值从 13.2 抬到 14.3，再删 1 处分号），全程按 §6 不加形容词填充、未逐句对译。**第 11 节执行**：人名全部替换（Sienna Bell→Imogen Calloway、Ethan Rivers→Cass Holt、Willa Sutton→Honor Sayer、闺蜜改 Birdie，家族企业改「冷库 / 仓库」）；高辨识度细节整体替换——黑卡贴脸→写给县透析中心的银行汇票、四万美元→两万八、「祖母重病手术」→祖母透析需预付半年、被迫坐腿上与手伸进制服→删、「Yes, Mistress」→删、「baby」称呼→删、婚戒→颈上细链与那把公寓钥匙、超速卡车追尾→Mill Road 桥上的砂石车（他反打方向）、校园论坛投票→校内 App 的排行榜与投票、「I won't pursue him again」→「no」并在候选人下补按自己的名字；只保留「重生回到教室 + 用钱强留 + 主动放手 + 他反过来注意」这条必要骨架，未搬运原句、未逐句同义替换。**本轮新踩的坑（三点，建议后续会话直接套用）**：① **平台书名用的是弯撇号** `Won’t`（U+2019），用户口述是直撇号 `Won't`；按「title 与 bookName 逐字一致」的口径必须照录弯撇号，否则 diff 里书目会不一致（本表此前的条目未遇到，因为它们的书名里没有撇号）。② **index 竞争比前几轮更紧**：任务书写「预计 91 左右」，重读时表内最大已是 91（另一会话在几分钟内写入），故取 92；正确做法始终是写前重读、以读到的 max+1 为准。③ **`bookinfo.freeContents` 与接口 `data.freeContents` 可能不同源**：本次两者内容一致（同为 3 章），但页面内嵌那份与接口返回的字段层级不同（页面在 `data[0].bookinfo.freeContents`），以接口 `data.freeContents` 为准、非空即过，不要拿页面内嵌那份当唯一依据。仅改 `data/promo-map.json`（纯追加 1 条）、新增上述 story JSON 与封面、本文件本节一行；未动模板 / CSS / `build.py` / `config` / `scripts` / `books.*.json`，未跑 `build.py`，未提交、未推送、未出图、未调用任何付费模型。 / 已完成
+- 2027-01-01 / Trae / **新推广书落盘：《He Faked Ruin, He Lost Me Forever》** —— `data/promo-map.json` 新增 `index` **94**（追加表尾，既有 94 条 index 与顺序一字未动；**写前重读**：表内最大 index 已是 93——期间另两个并行会话先后写入 92 `this-time-i-wont-make-him-love-me` 与 93，故顺延取 94，未沿用任务书预估的 92，以读到的为准；追加后 95 条、index 0–94 连续、无重复无断号，slug / code / content_id 三者均唯一，diff 为纯追加、0 删除）。`code` = `F94508`（邀请链接内 `code=` 与之逐字一致），`content_id` = `47nrvz5psN+9vE245Cu+xQ==`（用户所称「加密 content_id」即该串本身，未与口令互换；反证：拿该串当 code POST `freeBookContent` 只返回 status=0、freeContents 为 null 的假成功，换 F94508 才拿到 6 章非空正文）。`platform_book_id` = 31001938165，`title` 与平台 `bookName` 逐字一致，`title_zh` 留空（平台 `bookNameZh` 为空串，未自拟），`promo_url` 照录用户给的 zone 域名邀请链接、未改域未加参。`cover` = `assets/covers/he-faked-ruin-he-lost-me-forever.jpg`（无前导斜杠）：CDN 报 png、文件名亦 .png，字节实为 JPEG 1024×1536（精确 2:3，374749 字节，md5 `e1423a74cc4f4e17a8f50bd48cd66efe`），按真实格式存 `.jpg`，原图直存未转码、未裁剪、未重采样、未出 thumbs。**两道校验**：① `bookCover` CDN 路径内书号 `31001938165` 与 `bookId` 完全一致；② 新封面 md5 与 `assets/covers/` 全表任一封面（含邻近 index 87–93）均不相同，无覆盖、无错版。`genre` = **Family Drama**，`genre_source: self-judged`（依据 introduce + 6 章正文自判：冲突核心是「谁才算这个家的孩子」与父职破产，非黑帮浪漫线、非查证型悬疑；平台 `labelNames` / `typeTwoName` 均为 null，未去后台或官网找分类）。正文另存 `data/story.he-faked-ruin-he-lost-me-forever.en.json`（1 章 61 段，`wc -w` 1197 词，hook 180 词）；与 introduce + 6 章 freeContents（约 5095 词）归一化后 5/6/7/8 词滑窗四档命中 **0/0/0/0**（首轮 3 处命中已逐句改写复测归零）；`EN_STYLE.md` §1 九项全部落在区间内（均句长 14.4、≤5 词句 9.6%、>40 词句 2.4%、分号 1.67/1k、破折号 2.50/1k、-ly 6.68/1k、对白占比 0.31、said+asked 0.78、段均 19.6，句长 SD 8.8）。**本轮新坑（两条）**：① `window.__NUXT__` **不是 JSON**，页面里是 `window.__NUXT__=(function(a,b){…}(null,0))` 的立即执行表达式，按花括号配对截取后直接 `json.loads` 会报 `Expecting property name enclosed in double quotes`；须在 node 里先 `global.window={}` 再 `eval` 整条表达式，才能拿到完整的 17 个 bookinfo 字段。② **index 漂移比任务书预估更快**：同一小时内 92、93 被两个并行会话占用，任何「预计 92 左右」都不能沿用，必须在追加前**当次**重读并取 max+1（本次 94 即由此得出）。本轮未跑 `build.py`、未部署、未 commit、未 push、未动模板 / `config` / `scripts`、未出图、未调用任何付费模型 / 接口 / 积分。 / 已完成
+- 2027-01-01 / Trae / **新推广书落盘：*Branded a Pervert for Saving a Life*** —— `data/promo-map.json` 新增 `index` **93**（追加表尾，既有 93 条 index 与顺序一字未动；**写前重读最新文件，表内最大 index 已是 92**——第 92 条由另一会话在本次开工前写入，故顺延取 93、未沿用任务书「预计 93 左右」以外的任何预估号；全表 94 条、index 0–93 连续无重复，slug / code / content_id 三者均唯一；`promo-map.json` 的 diff 为纯追加 126 行、0 删除，其中 87–92 六条是其它会话已写入但尚未提交的既有条目，本次只新增 93 这一条；**写后约两分钟，另一会话把全表按 2 空格缩进整体重排**，`git diff` 随之变为 1876 / 1732 行，已复验本次条目 93 的 16 个字段与值一字未变、`json.load` 通过、index 0–94 连续无重复、slug / code / content_id 仍唯一），`title` 与平台 `bookName` 逐字一致，`title_zh` = 平台 `bookNameZh`「妻子为白月光诬陷我后，她悔疯了」原值照录、未自拟，`slug` = `branded-a-pervert-for-saving-a-life`、`content_id` = `IARi1GTmPubAXcLCXxajYg==`（用户提供，照录）、`platform_book_id` = `31001946572`、`code` = `F71427`、`promo_url` = 用户邀请链接原文照录（`www.goodnovelzone.com`，域名未改、未加参数、未拼装商店或下载链接，URL 内 `code=` 与字段一致）、`apply_status` = `applied`、`apply_date` = `2027-01-01`、`cover` = `assets/covers/branded-a-pervert-for-saving-a-life.jpg`（不带前导斜杠）。**字段标签本次无互换**：用户明示长 base64 是加密 content_id、`F71427` 是口令，与 `field_legend` 及链接内 `code=` 三方一致；用户另警示「拿 base64 那串当 code 会假成功、正文为空」，本次未复现该分支，只以 `freeContents` 非空为准。**取数**：GET 邀请链接（23,673 字节）读 `window.__NUXT__.data[0].bookinfo` 17 字段齐全（bookId / bookName / bookNameZh / bookCover / labelNames / typeTwoName / language / rank / introduce / showStatus / ctime / utime / freeContents / oneLinkShortUrl / novelType / novelSubType / exclusiveType）；正文只认 `POST https://www.goodnovelzone.com/creek/chapter/freeBookContent`，body `{"code":"F71427","plineCode":1}`，返回 `status=0`、`message=success`、`data.freeContents` **3 章**（3968 / 4541 / 4621 字符，719 / 814 / 842 词，合计 **2,375 词**），未解析 DOM、未用 DOM 兜底；页面内嵌的 `bookinfo.freeContents` 与接口返回逐章一致（同为 3 章、字数相同），交叉核对通过。**genre 自判结论：`Marriage Drama`**（`genre_source: self-judged`：`labelNames` / `typeTwoName` / `rank` / `showStatus` / `exclusiveType` 均为 null、`novelType` 为 TRANSLATION、`novelSubType` 为 0、`language` 为 ENGLISH，平台侧无官方分类可取，按第 3 节 2026-12-26 定稿口径据 introduce + 3 章正文自判，非平台官方；依据「掐头去尾的施救视频 → 妻子以妻子身份在队内听证作证、要求他当众道歉并降去库房 → 妻子的初恋以国际救援队地质专家身份空降指挥位 → 他手里握着唯一能进去的路线却被当作报复」，冲突核心是婚内背叛与名誉清算，不是查案、不是复仇快感、也不是超自然设定；无狼人 / 吸血鬼 / 黑帮 / 宫廷 / 娱乐圈 / 修真设定，故不取 Werewolf / Vampire / Mafia / Royal / Showbiz / Cultivation / Domestic Suspense；与站上 index 91《The Gold Digger Who Paid With Her Life》同为 Marriage Drama 但内容不撞：那本是死后三年、亡魂旁观昭雪，本文是活人当场的听证、降职与在塌方路口的对峙，人物关系与场景不重叠；`genre_guess` 同值仅作写作参考、不进页面，自判不包装成官方）。**封面两道校验**：① `bookCover` 的 CDN 路径书号 `31001946572` 与 `bookinfo.bookId` **相等**（`https://x.getokm.com/aicover/31001946572/cover_d1_1794985329154.png`），无串档；② 落盘前把 `assets/covers/*.jpg` 与 `assets/covers/thumbs/*.jpg` 全量取 md5 比对，新封面 md5 `f428d746ae26235d8806c947fa06b8eb` **与任何既有封面都不重合**（邻近四本 89–92 为 `dbc36f61…` / `0e6e4fb2…` / `5402227e…` / `40b3072e…`）。CDN 文件名与 `Content-Type` 均报 image/png，字节实为 **JPEG 1024×1536（精确 2:3）**、**435,716 字节**、文件头 `FF D8 FF E0`、JFIF 1.02，段扫描仅 APP0 / DQT / DHT / SOF0 / SOS，EXIF 0 标签、无 XMP / JPEG comment / AIGC 标注；按真实格式存 `.jpg`、原图直存，未裁剪、未缩放、未转码、未出 thumbs、未做任何图像生成。**正文** `data/story.branded-a-pervert-for-saving-a-life.en.json`：英文第一人称、单章 `chapter-1`、**47 段 / `wc -w` 1,197 词**（要求 1,100–1,200）、`hook` **214 词**（要求 150–220）、`subtitle` 一句、`genre_label` = Marriage Drama、`cover` 不带前导斜杠；章末悬念＝他被电台解职、交回安全带走向塌方路口时，撞见一位副局长在雨里问责局长，她举起塑封的等高线图问「这是谁画的」，图上铅笔小字是他死去父亲的字迹，下一页未揭。**零重合自检**：归一化（小写、去标点、去撇号、折叠空白、统一弯引号）后与 `introduce` + 全部 3 章 `freeContents` 做 5/6/7/8 词滑动窗口比对，正文 + hook、hook 单测、subtitle 三处**四档命中均 0 / 0 / 0 / 0**，最长公共连续串 4 词（`the briefing room was`）；正文、`hook`、`subtitle` 内口令、链接、平台名、作者名、评分均 0 命中，无中文字符。**语感**（按 `novel-originals/EN_STYLE.md` §1 的数值门槛，在 /tmp 用 §4 定义实测，未重跑基线样本，如实记、未取整）：句长均值 15.33、≤5 词句 14.10%、>40 词句 2.56%、分号 9.20/1k、破折号 3.34/1k、-ly 副词 5.85/1k、对白占比 0.34（dialogue-led）、`said`+`asked` 占比 0.77、段均 25.45 词，**9 行全部在区间**；辅查句长标准差 10.20、6 种标签动词、22 条带标签台词、单标签动词最多 1 次、无禁用标签、古语词 0、calque 0、`the way` 0。两轮调整只为进区间（先按 1,100–1,200 词压掉 340 词、同时合并 30 处短句把句长均值从 12.5 抬上来，再补 1 处 -ly 与 1 句 >40 词长句），全程按 §6 不加形容词填充、未逐句对译。**第 11 节执行**：人名全换（Jasper→Nate Corrigan、Charlotte Stewart→Marisa、Hector Jensen→Gideon Larch、Declan Wright→Owen Brandt、Wes Carter→Toby Nunes、Simon Cooper→Rex Palladino、Mount Hollis→Tarrant）；高辨识度细节整体替换——「You're worse than an animal」类台词整句重写、热搜标题与「全队被叫淫窝」→九百万播放与董事会只读数字、降为后勤清洁→降去库房做器具登记、父亲十年前死于山洪→父亲死于同一条山路的边坡垮塌（测量员）、结婚五年→七年、卫星图 + 山口备用通道→采石场竖井与唯一的隧道口、被推倒跌进泥水→改为口头驱逐与电台解职、结尾「省里来的官员训斥局长」→副局长在冲毁路肩问责局长并举起他父亲手绘的等高线图，另外不写任何金额数字；只保留「救人反被诬 + 妻子站初恋 + 唯一通往被困者的路线在他手里 + 章末官方介入」这条必要骨架，未搬运原句、未逐句同义替换。**本轮新踩的坑（两点，建议后续会话直接套用）**：① **本站 `window.__NUXT__` 是 IIFE 形态**（`(function(a,b){return {…}})(null,0)`），不是纯 JSON：把 `=` 与 `</script>` 之间那段直接喂 `json.loads` 必失败（内含 `a` / `b` 变量占位），要用 node 求值后再取 `data[0].bookinfo`；② **本机 IDE 沙箱默认把 `/home/debian/projects` 当只读**，普通 `cp` / 写入会报 `hit restricted`，写仓库文件那一步需显式放开沙箱（读操作不受影响），否则会误以为路径或权限写错。仅改 `data/promo-map.json`（纯追加 1 条）、新增上述 story JSON 与封面、本文件本节一行；未动模板 / CSS / `build.py` / `config` / `scripts` / `books.*.json` / `dist`，未跑 `build.py`，未提交、未推送、未出图、未调用任何付费模型。 / 已完成
+- 2027-01-01 / Trae / **新推广书落盘：《Keep Your Favorite Twin. I’m Leaving》** —— `data/promo-map.json` 新增 `index` **95**（追加表尾，既有 95 条 index 与顺序一字未动；**写前重读**：表内已是 95 条、最大 index 94——当日 87–94 由其它并行会话先后写入，故顺延取 95，未沿用任务书「预计 95 左右」以外的任何预估号；追加后 96 条、index 0–95 连续、无重复无断号，slug 全表唯一、code 与 content_id 在非空值范围内唯一（早期条目有 46 条 code、57 条 content_id 为空串，本次未与任何非空值冲突），`promo-map.json` 的 diff 为 **162 行纯追加、0 删除**（单 hunk `@@ -1546,0 +1547,162 @@`），`indent=1` 与尾部换行沿用原文件、未把整表重排成假 diff），`title` 与平台 `bookName` 逐字一致（**含弯撇号 U+2019：`I’m`**，按用户口径照录、未替换成直撇号），`title_zh` 留空（平台 `bookNameZh` 返回空串，原值即为空，未自拟），`slug` = `keep-your-favorite-twin-im-leaving`、`content_id` = `2p9UTJD7T3ahJNx9MH3hHw==`（用户明示的「加密 content_id」即该串本身）、`platform_book_id` = `31002031969`、`code` = `F43560`（与邀请链接 `code=` 逐字一致）、`platform` = goodnovel、`promo_url` = 用户邀请链接原文照录（`www.goodnovelclub.com`，域名未改、未加参数、未拼装商店或下载链接）、`apply_status` = `applied`、`apply_date` = `2027-01-01`、`cover` = `assets/covers/keep-your-favorite-twin-im-leaving.jpg`（不带前导斜杠）。**字段标签本次无互换**：用户已明示 base64 串是加密 content_id、`F43560` 是链接口令，与 `field_legend` 及链接内 `code=` 三方一致。**用户提示的两个陷阱均在本次逐条复现取证**：① 拿 `2p9UTJD7T3ahJNx9MH3hHw==` 当 code POST `/creek/chapter/freeBookContent`，返回 `status=0`、`message=success`，但 `data.freeContents` 为 `null`（假成功、正文为空）；② 同一口令下 `plineCode=0` 同样 `status=0`、`freeContents` 为 `null`。**取数**：GET 邀请链接（25,010 字节）读 `window.__NUXT__.data[0].bookinfo`，17 字段齐全（bookId / bookName / bookNameZh / bookCover / labelNames / typeTwoName / language / rank / introduce / showStatus / ctime / utime / freeContents / oneLinkShortUrl / novelType / novelSubType / exclusiveType）；正文只认 `POST https://www.goodnovelclub.com/creek/chapter/freeBookContent`，body `{"code":"F43560","plineCode":1}`，返回 `status=0`、`message=success`、`data.freeContents` **4 章**（7659 / 5679 / 5403 / 6013 字符），未解析 DOM、未用 DOM 兜底；`labelNames` / `typeTwoName` / `rank` / `showStatus` / `exclusiveType` 均为 null，`novelType` = TRANSLATION、`novelSubType` = 0、`language` = ENGLISH。**genre 自判结论：`Family Drama`**（`genre_source: self-judged`，非平台官方：平台三处均无分类字段，按 §3 2026-12-26 定稿口径据 introduce + 4 章正文自判。理由——主线是双胞胎姐妹间的偏爱与牺牲：妹妹「脆弱」成为全家中心，成绩更好的姐姐被租到外面独居、生活费时有时无、母亲把她的工资换成道具钞，冲突核心是家庭内部的资源与情感分配以及被放弃者的离开；不是恋爱线（男友只是同谋之一，无复合或救赎走向），无狼人 / 吸血鬼 / 黑帮 / 宫廷 / 修真 / 娱乐圈，也不是查证型悬疑或亡魂视角，故取 Family Drama；与 index 94 同类型但内容不撞——那本是婚姻内的父职与骗局，本文是原生家庭的偏爱与出走；`genre_guess` 同值仅作写作参考、不进页面）。**封面两道校验**：① `bookCover` 的 CDN 路径书号 `31002031969` 与 `bookinfo.bookId` **相等**（`https://x.getokm.com/aicover/31002031969/cover_d1_1797400752682.png`），无串档；② 落盘前把 `assets/covers/*.jpg` 全量取 md5 比对，新封面 md5 `ac3ac75d746cf20772a41f397170e523` **与既有 21 张封面全不相同**（含邻近 87–94），无覆盖、无错版。CDN 文件名与 `Content-Type` 均报 image/png，字节实为 **JPEG 1024×1536（精确 2:3）**、**325,490 字节**、文件头 `FF D8 FF E0`、JFIF 1.02，EXIF 0 标签、无 XMP / JPEG comment / AIGC 标注；按真实格式存 `.jpg`、原图直存，未裁剪、未缩放、未转码、未重采样、未出 thumbs、未做任何图像生成。**正文** `data/story.keep-your-favorite-twin-im-leaving.en.json`：英文第一人称、单章 `chapter-1`、**33 段 / `wc -w` 1,180 词**（要求 1,100–1,200）、`hook` **216 词**（要求 150–220）、`subtitle` 一句、`genre_label` = Family Drama、`cover` 不带前导斜杠；章末停在两处悬念上：登机后收到 Kessler 财务处邮件（母亲当日 7:04 提交担保人撤销同意书，五日内不处理即退费），以及妹妹四年来第一次主动来信「You never said you got in. I’m coming up on Sunday.」。**零重合自检**：归一化（小写、去标点、去撇号、折叠空白、统一弯引号）后与 `introduce` + 全部 4 章 `freeContents`（合计 4,941 词）做 5/6/7/8 词滑动窗口，hook 与正文分开各测一遍，**四档命中均 0 / 0 / 0 / 0**（首轮 5 词 6 处、6 词 4 处、7 词 1 处，如 `bread eggs and the cheapest pasta`、`struggling while we were out having fun`、`want you to consider your sister`、`give it up for me her eyes filled`、`mother collected your wages yesterday`、`i thought youd like the`，逐句改写并连句子结构一起换掉后复测清零），最长公共连续串 4 词；正文、`hook`、`subtitle` 内口令、链接、平台名、作者名、评分均 0 命中，无中文字符。**语感**（按 `novel-originals/EN_STYLE.md` §1 的数值门槛直接套用，未重跑 149 本基线，如实记、未取整）：句长均值 16.61、≤5 词句 18.31%、>40 词句 2.82%、分号 1.70/1k、破折号 1.70/1k、-ly 副词 8.48/1k、对白占比 0.22、`said`+`asked` 占比 0.71、段均 35.73 词（叙述主导档 30–55），**九行全部在区间**；辅查句长标准差 11.39、7 种标签动词、17 条带标签台词、无禁用标签、无 §3.1/3.2 禁用词与 calque。**第 11 节执行**：人名全换（Audrey→叙述者 Nell、Chloe→Sibyl、Ryan→Graham、Ethan→Rafe，父母不具名）；高辨识度细节整体替换——MIT / Columbia / NYU / Boston University→Kessler / Braddock State / Marlowe / Fielding（自拟校名）、冰淇淋店玩偶装→农贸市场路边六英尺泡沫草莓、花生过敏与泰餐外卖→整段删除（只留「冷掉的盘子」）、生日蛋糕与 Instagram Story→家庭群聊里的一张合照、被换成「prop money（剧组道具钞）」→「stage money（学校戏剧社道具钞）」、毕业礼赠品（父亲的钢笔 / 哥哥的旧书 / 母亲的会议托特包 / 男友原本买给妹妹的粉色耳机）→停摆的台钟 / 写满哥哥批注的旧书 / 别人送的礼篮里的蜡烛 / 仍带吊牌且是妹妹尺码颜色的羊毛围巾、砸门的醉汉→用螺丝刀撬锁的陌生男人；只保留「被偏爱者的生日 + 被放弃者的生日 + 强迫放弃首选学校 + 工资被换成假钞 + 独自登机」这条必要骨架，未逐句对译、未搬运原句。原文只在独立目录 `/tmp/F43560_work/` 内本地取用（`F43560_` 前缀、未用 `/tmp` 通用名，避免并行会话同名覆盖），未抄录进仓库任何文件。**本轮新踩的坑（一条最值得记）**：**`EN_STYLE.md` §1 第 9 行（段均）与 1,100–1,200 词是强耦合的**——叙述主导档要求段均 30–55 词，而单章上限只有 1,200 词，故段落数上限约 40 段；若按对白驱动写成 60–120 段，段均会掉到 20 上下而越界，而对白驱动档（段均 19–32）又要求对白占比 ≥0.30。正确顺序是**先定段落数与段均、再分配场景词数**（本次最终 33 段 × 35.7 词），否则会出现「词数达标但段均越界 / 段均达标但词数超 400」的反复返工——本轮前四稿即因此全部推翻重写。另复核两条已知坑本次未复发：title 弯撇号照录、index 写前重读取 max+1。仅改 `data/promo-map.json`（纯追加 1 条）、新增上述 story JSON 与封面、本文件本节一行；未动模板 / CSS / `build.py` / `config` / `scripts` / `books.*.json` / `dist`，未跑 `build.py`，未提交、未推送、未部署、未出图、未调用任何付费模型 / 接口 / 积分。 / 已完成
+- 2027-01-01 / Trae / **新一批推广书第 13 本（本批最后一本）落盘**：*Dinner at Seven. My Flight Was at Three* —— `data/promo-map.json` 新增 `index` **96**（追加表尾，既有 96 条 index 与顺序一字未动；写前重读最新文件，表内已由并行会话写到 index 95，故顺延取 96，未沿用任务书预估的「96 左右」的其它猜测值；全表 97 条、index 0–96 连续无重复、无断号，slug / code / content_id 三者均唯一（非空值范围内），promo-map 的 diff 为纯追加 180 行、0 删除——180 行含并行会话同日写入的 87–95 九条，本会话只追加本条），`title` 与平台 `bookName` 逐字一致（含句中句点与大写），`title_zh` 留空（平台 `bookNameZh` 返回空串、原值即为空，已记入 `notes`，未自拟中文名），`slug` = `dinner-at-seven-my-flight-was-at-three`、`platform` = goodnovel、`content_id` = `jYhcLRoB9yLSkmlKQhLdgA==`（用户提供的加密 content_id，照录）、`platform_book_id` = `31002032363`、`code` = `F21393`、`promo_url` = 用户邀请链接原文照录（`www.goodnovelhub.com`，域名未改、未加参数、未拼装商店或下载链接）、`apply_status` = applied、`apply_date` = `2027-01-01`、`genre` = **Mafia Drama**（`genre_source: self-judged`：`labelNames` / `typeTwoName` / `rank` / `showStatus` / `exclusiveType` 均为 null、`novelType` 为 TRANSLATION、`novelSubType` 为 0、`language` 为 ENGLISH，平台侧无分类字段可取，按 §3 定稿口径据 introduce + 6 章正文自判，非平台官方；依据是黑帮家族内部的背叛与离场——家族唯一继承人 vs 无法再生育的妻子、九十分钟延迟的真相、三天倒计时的身份抹除，有 Don / 家法 / 葬礼与「道上的修理工」等外壳，但落点是被放弃者的清算与出走，不写复合、不写救赎；站上 index 30、77 两本 Mafia Romance 都落在复合或换人走向，本文不适用，故取 Mafia Drama 而非 Mafia Romance；`genre_guess` 同值仅作写作参考、不进页面，自判不包装成官方）。**取数**：GET 邀请链接读 `window.__NUXT__.data[0].bookinfo` 17 字段齐全；该字段是 `(function(a,b){…})(null,0)` 立即执行表达式，已在 node 里先 `global.window={}` 再求值后取用，未直接 `json.loads`；正文只认 `POST https://www.goodnovelhub.com/creek/chapter/freeBookContent`，body `{"code":"F21393","plineCode":1}`，返回 `status=0`、`message=success`、`data.freeContents` **6 章**（951 / 610 / 1148 / 658 / 898 / 732 词，合计 4,997 词），未解析 DOM。**用户提示的两个陷阱本次逐条复现取证**：① 拿 base64 串 `jYhcLRoB9yLSkmlKQhLdgA==` 当 code 去 POST，返回 `status=0`、`message=success` 但 `freeContents` 为 null（假成功、正文为空）；② 改用 `F21393` 且 `plineCode` 严格传 1 才拿到 6 章非空正文，全程以 `freeContents` 非空为准。**封面** `assets/covers/dinner-at-seven-my-flight-was-at-three.jpg`：CDN 文件名与 Content-Type 均报 `image/png`，字节实为 **JPEG 1024×1536（精确 2:3）**、**350,413 字节**、md5 `ce859f674c50700642c0bc8f5b9d85c0`，按真实格式存 `.jpg`、原图直存，未裁剪、未缩放、未转码、未出 thumbs、未做任何图像生成与元数据写入；抓取时间与来源字段已记入 `cover_source`。**两道校验**：① `bookCover` 路径内书号 `31002032363` 与 `bookinfo.bookId` / `platform_book_id` 逐字一致；② 新封面 md5 与 `assets/covers/` 既有 **21 张**封面逐一比对 **0 重复**，EXIF 0 标签、仅 JFIF 段、无 XMP / comment / AIGC 标注。**正文** `data/story.dinner-at-seven-my-flight-was-at-three.en.json`：英文第一人称、单章 `chapter-1`、**35 段 / `wc -w` 1,190 词**（要求 1,100–1,200）、`hook` **181 词**（要求 150–220）、`subtitle` 一句、`genre_label` = Mafia Drama、`cover` 无前导斜杠；章末悬念＝值机柜台：柜员查到订票备注「There is a note on this booking」，随即那部没人知道号码的新手机亮起一行「Seat 14C. I bought the row.」，她仍未回头。**先定结构后动笔**：先按「叙述主导档」定 35 段、段均 34.1 词（档 30–55、段数 ≤40）、对白 13 段 / 267 词（占比 0.225，低于 0.30 故不按对白驱动档），再按九个场景分配词数（偷听真相 / 四年前那一夜 / 证据 / 修理工 / 焚炉对峙 / 签字 / 山上墓地 / 周年日 / 值机），未先写完再回头改段均。**零重合自检**：与 `introduce` + 全部 6 章 `freeContents`（合计 5,297 词）归一化（小写、去标点、撇号归一、折叠空白、统一弯引号）后做 5/6/7/8 词滑窗比对，hook 与正文分开各测一遍，四档命中 **0 / 0 / 0 / 0**，最长公共连续串 4 词（`the back of my`，通用短语）；正文、`hook`、`subtitle` 内口令、链接、平台名、作者名、评分均 0 命中，正文不夹中文。**语感按 `/home/debian/projects/novel-originals/EN_STYLE.md` §1 九项直接套数值（未重跑基线）**，实测：均句长 13.61（13.0–24.0）、≤5 词句 25.0%（9.0–26.0）、>40 词句 4.55%（1.8–16.9）、分号 2.50/1k（1.2–12.3）、破折号 1.67/1k（1.4–11.8）、-ly 副词 7.51/1k（5.0–16.9）、对白占比 0.225（0.21–0.61）、said+asked 占比 0.667（0.32–0.79）、段均 34.1 词（叙述主导档 30–55）；辅查句长 SD 10.71（≥8.0）、6 种标签动词、12 条带标签对白、无一词 / 两词段落做节拍、无 And 起句、`the way` 结构 1 处、无禁用标签、无 §3.1 / §3.2 禁用词与 calque。**第 11 节执行**：人名全部替换（Elena→叙述者 Wren、Damian→Elio Sarto、Matteo→Nico Sarto、Camilla→Delphine、Luca→Emil）；高辨识度细节组合整体替换——纽约与宅邸→河港城市 Quay Street 与罐头厂的冰库、「封宅并先护送怀继承人的情妇」→「医生被叫上楼看发烧孩子的胸口而她在楼下流血」、卧室梳妆台最下层抽屉→厨房餐桌、花园火盆→冰库后的焚化炉、玻璃海景房→海岬上的船屋改成石印工作室、两千张照片的私密相册→61 张收藏里 59 张是 Emil、西西里出差与私人游艇→九月三天湖北岸的木屋与四个蜡烛的蛋糕、三百万祖母绿与香奈儿套装→绿宝石耳环与拍卖目录、满额赠品式的「限量珠宝」→只借不卖的 loan piece、医院走廊护士闲话→洗衣房与装卸口的男人、离婚协议→separation、七十二小时→三天、肯尼迪机场→不写机场名只写 chapel 与登机口、结尾的餐厅空位与男方视角→不换视角，改由女主在柜台被拦、新手机收到「Seat 14C」收束；必要骨架只保留「被未婚夫与另一个女人背叛 → 延迟的救治 → 无法再生育 → 被丈夫以怜悯娶下 → 认清后抹除身份离开」，未逐句对译、未搬运原句。原文只在 `F21393_work/` 独立目录内本地取用（`F21393_` 前缀，未用 `/tmp` 通用名），未抄录进仓库任何文件。仅改 `data/promo-map.json`（纯追加本条）、新增上述 story JSON 与封面、本文件本节一行；未跑 `build.py`、未部署、未出图、未调用任何付费接口，未改模板 / CSS / `config` / `scripts` / `dist` / `books.*.json` / `assets/covers/thumbs` / 任何 `originals/` 文件 / 未提交、未推送 / 已完成
+
+
 ## 8. 项目口径（来自推广后台，已脱敏；Trae 必须遵守）
 
 **归因结构**
@@ -874,87 +886,226 @@ Trae 已回填 `data/promo-map.json` 两条（76 → 78）：`The Day My Alpha L
 
 ---
 
-## 24. Trae 口令：二〇二七年一月一日可推（10 本新推广书）
+## 24. Trae 口令：二〇二七年一月一日交接对账与可推（index 87–96 十本新推广书）
 
-**编号说明**：原拟编号为「第 22 节」，因第 22 节（Marvis《The Woman They Buried Twice》重新上线回执）与第 23 节（GitHub 正文公开决策）已被占用，顺延为第 24 节，内容与用户交办一致；第 7 节末尾已加一行指针指向本节。
+**本节已重写（口令更新）**：上一版 §24 是 index 81–86 那批的口令，**已被本节取代，其全部预期数字作废、仅作历史**（见 24.6）。本节所有数字均为 2027-01-01 交接前对 `data/promo-map.json`、`data/`、`assets/covers/`、`dist/en/` **文件实物的只读实测**，未沿用任何旧口令里的数字。
 
-**性质**：给 Marvis 的发布口令。Trae 侧写本节只改 `COLLAB.md`，未跑 `build.py`、未提交、未推送、未出图、未动任何数据文件（核对阶段亦为只读）。
+**性质**：给 Marvis 的发布口令。Trae 侧写本节只改 `COLLAB.md`，未 build、未部署、未提交、未推送、未出图、未动 `data/`、未动 `assets/covers/`、未动 `build.py`/模板/config/scripts、未调用任何付费模型。
 
-### 24.1 核对结论（2027-01-01，只读）
+### 24.1 实物对账（2027-01-01，只读实测，以文件为准）
 
-2026-12-31 交办的 10 本已全部回填，**四项（promo-map `applied` 条目 / story JSON / 原图封面 / 第 7 节记录）逐本齐全，无缺项、无空章、不计越界**。`data/promo-map.json` 全表 **87 条，index 0–86 连续、无重复、无断号**（升序排列），`slug` / `code` / `content_id` 三者全表唯一（`code` 非空 41 条、`content_id` 非空 30 条，空值不算重复）。
+**① `data/promo-map.json`**
 
-| 序号 | code | index | slug | 书名 | applied | story JSON | 原图封面 | 第 7 节行 |
-|---|---|---|---|---|---|---|---|---|
-| 1 | F21247 | 82 | `fired-divorced-and-secretly-a-millionaire` | Fired, Divorced, and Secretly a Millionaire | ✅ | ✅ 1192 词 / 1 章 | ✅ 1024×1536 | 207 |
-| 2 | F79676 | 83 | `her-practice-case-was-my-familys-death-sentence` | Her Practice Case Was My Family's Death Sentence | ✅ | ✅ 1194 词 / 1 章 | ✅ 1024×1536 | 208 |
-| 3 | F76773 | 76 | `the-day-my-alpha-lost-his-secret-luna` | The Day My Alpha Lost His Secret Luna | ✅ | ✅ 1196 词 / 1 章 | ✅ 1024×1536 | 200 |
-| 4 | F21381 | 77 | `i-left-the-don-for-his-uncle` | I Left the Don for His Uncle | ✅ | ✅ 1198 词 / 1 章 | ✅ 1024×1536 | 201 |
-| 5 | F24050 | 79 | `til-arrest-do-us-part` | Til Arrest Do Us Part | ✅ | ✅ 1188 词 / 1 章 | ✅ 1024×1536 | 203 |
-| 6 | F11710 | 78 | `lets-trade-places-princess-see-how-you-survive` | Let's Trade Places, Princess. See How You Survive. | ✅ | ✅ 1130 词 / 1 章 | ✅ 1024×1536 | 202 |
-| 7 | G48861 | 81 | `my-vampire-lord-rigged-every-draw` | My Vampire Lord Rigged Every Draw | ✅ | ✅ 1197 词 / 1 章 | ✅ 1024×1536 | 206 |
-| 8 | F46592 | 84 | `i-wanted-to-get-canceled-not-crowned` | I Wanted to Get Canceled, Not Crowned | ✅ | ✅ 1188 词 / 1 章 | ✅ 1024×1536 | 209 |
-| 9 | F41041 | 85 | `who-is-the-father-in-my-sons-essay` | Who Is the Father in My Son's Essay? | ✅ | ✅ 1199 词 / 1 章 | ✅ 1024×1536 | 210 |
-| 10 | F22009 | 86 | `he-won-five-times-the-sixth-time-he-lost-me` | He Won Five Times. The Sixth Time, He Lost Me | ✅ | ✅ 1196 词 / 1 章 | ✅ 1024×1536 | 211 |
+| 项 | 实测值 |
+|---|---|
+| 条目总数 | **97 条** |
+| index 范围 | **0–96**，升序排列 |
+| 连续性 | **连续、无断号、无重复**（97 个 index 全唯一） |
+| `slug` / `title` | 各 97 个，全唯一 |
+| `apply_status` 分布 | `applied` **20**、`original` **2**、`removed` **31**、`pending` **44** |
+| `platform` 分布 | `goodnovel` 94、`original` 2、`novelmaster` 1 |
+| `code` 非空 | **51** 条（20 applied + 31 removed；44 pending 与 2 original 无口令） |
+| `content_id` 非空 | 40 条；`promo_url` 非空 50 条；`cover` 有值 53 条 |
 
-- 词数按 `wc -w` 口径（空白切分），章内正文 1130–1200 词，均落在 600–1200 内；`hook` 187–219 词，均落在 150–220 内；10 本 `title` 与 promo-map 逐字一致；`promo_url` 内 `code=` 与字段 `code` 逐本相等，域名未改、未加参数。
-- 封面 10 张均为 **JPEG 1024×1536（精确 2:3）**、`cover` 路径与 promo-map 一致；EXIF 标签 0 个、仅 JFIF 段（属自然干净，见 24.4）。
-- 正文与 hook 内口令、链接、平台名、作者名、评分 **零命中**。
+**会被建页的只有 `applied`（20）+ `original`（2）= 22 本**。`build.py` 第 231–247 行：`apply_status` 不是 `applied`/`original` 的直接跳过；平台书还要求 `code` 非空；`config/en.json` 的 `story_hold` 当前为 `[]`。**`pending` 44 本与 `removed` 31 本本就不建页，不算缺页。**
 
-**两点瑕疵（2027-01-01 均已处理完毕，保留原判据供复核）**：
+**② story JSON 与封面（文件实物计数）**
 
-1. **index 85 词数卡上限——已解决**：原记「`wc -w` 实测 **1200 词**，正好等于上限（未越界）；第 210 行写「1199 词」，与实物差 1 词」。2027-01-01 已删一词压到 **1199**：第 28 段 `He read that his father cracks pistachios open with his thumb and gives him the green ones.` 删去冗余补语 **open**（`cracks pistachios open with his thumb` → `cracks pistachios with his thumb`，剥开心果本身即「打开」，原意与语调不变），复测 `wc -w` = 1199。第 210 行与本表（第 897 行）现均记 1199，与实物一致，按「<1200」严格验收也不再判超限，本瑕疵关闭。
-2. **`cover` 字段书写不一致——已解决**：原记 index 76（`the-day-my-alpha-lost-his-secret-luna`）与 81（`my-vampire-lord-rigged-every-draw`）的 story JSON 写成 `/assets/covers/...`（带前导斜杠），其余 8 本为 `assets/covers/...`。2027-01-01 已把全部 story JSON 的 `cover` 去前导斜杠、统一为 `assets/covers/...`（含 index 76、81 与两本原创 0 / 80），只改该字段值，其余字段与顺序未动，逐本核对指向文件均存在。`build.py` 的 `cover_url()` 取 promo-map 的 `cover` 并 `lstrip("/")`，故构建本不受影响，此处仅为书写统一。
+| 项 | 实测值 |
+|---|---|
+| `data/story.*.en.json` | **22 份** |
+| 与 22 本可建页书对应 | **22/22 一一对应**；无孤儿文件（无 story 找不到 promo-map 条目）；`chapters` 均非空 |
+| `assets/covers/*.jpg` | **22 张** |
+| 封面尺寸 | **22/22 = 1024×1536（精确 2:3）** |
+| promo-map `cover` 路径指向的文件 | 22 本可建页书 **22/22 存在** |
+| `assets/covers/thumbs/*.jpg` | **6 张**（index 0、76、77、78、79、80） |
+| **缺缩略图** | **16 张：index 81–96 全部没有** |
 
-**另**：`assets/covers/thumbs/` 现有 **6 张**（The Cold Mark、index 76–80），**index 81–86 六本一张都没有**——见 24.3 第 1 步。
+**③ 站上现状 vs 本次构建后应有**
 
-### 24.2 本次要推的范围
+| 项 | 现在（本地 `dist/en`，建于 2027-01-01 20:44） | 构建后应有 |
+|---|---|---|
+| 书页 `dist/en/book/` | **15** | **22** |
+| `sitemap.xml` 条数 | **19**（4 静态 + 15 书页） | **26**（4 静态 + 22 书页） |
+| 首页书卡 | **15** | **22**（kicker 应为 `22 books · one code each`） |
+| `dist/en` 下 HTML 总数 | **21** | **28**（首页 + 22 书页 + `read.html` + about/disclosure/privacy + 404） |
 
-**① index 81–86 六本（本次新增，必须推）**
+**缺哪些页**：缺 **7 页**——index 90、91、92、93、94、95、96。该次构建只到 index 89，之后 90–96 七本的 story JSON 与封面才落盘。`dist/` 在 `.gitignore` 内，线上以最近一次部署为准，构建后按上表右列验收。
 
-| index | slug | 书名 | code |
-|---|---|---|---|
-| 81 | `my-vampire-lord-rigged-every-draw` | My Vampire Lord Rigged Every Draw | G48861 |
-| 82 | `fired-divorced-and-secretly-a-millionaire` | Fired, Divorced, and Secretly a Millionaire | F21247 |
-| 83 | `her-practice-case-was-my-familys-death-sentence` | Her Practice Case Was My Family's Death Sentence | F79676 |
-| 84 | `i-wanted-to-get-canceled-not-crowned` | I Wanted to Get Canceled, Not Crowned | F46592 |
-| 85 | `who-is-the-father-in-my-sons-essay` | Who Is the Father in My Son's Essay? | F41041 |
-| 86 | `he-won-five-times-the-sixth-time-he-lost-me` | He Won Five Times. The Sixth Time, He Lost Me | F22009 |
+**④ 三点非缺陷事实（避免误判成缺件）**
 
-**② index 76–79 四本：已上线，只复核、不重复建**。2026-12-31 随 `f242dcf` 上线（第 19 节回执），本地已构建、线上 200，本次**只复核**（书页在、口令对、封面与 thumbs 在），**不要重复建页、不要重出 thumbs**。
+- 31 条 `removed` 仍保留 `cover` 字段，但对应图片文件已不存在（31 条路径全部悬空）。这些条目不进书架、不建页，**不影响构建，不要回填图**。
+- 44 条 `pending` 无 `code`、无 story JSON、无 `cover` 字段，属「尚未申请」，不是缺件。
+- index 0 是全表唯一 `publish_date` 有值的条目（`2026-12-31`），不触发 `build.py` 的「未来发布日跳过」逻辑（比对的是 `> TODAY`）。
 
-**③ index 80《The Woman They Buried Twice》：已重新上线，只复核、不重复建**。2026-12-31 随 `cb24ac9` 重新上线（第 22 节回执）；Trae 已复核在位：`data/story.the-woman-they-buried-twice.en.json`（106,170 B，10 章，`wc -w` 19,330 词含 55 个 `---` 分隔段，`author` = Victory Hart，`status` = complete）与 `originals/the-woman-they-buried-twice/chapters/ch01.md`–`ch10.md` 十件均在位，`COPYRIGHT.md` 与 `manuscript.md` 同在。
+**⑤ 本批 10 本（index 87–96）逐本实测**
 
-**④ 现状（Trae 写本节时实测，供 Marvis 对齐）**：`dist/en/book/` 只有 **6 个书页**（`the-cold-mark`、76、77、78、79、80），`dist/en/sitemap.xml` **10 条**（4 静态 + 6 书页），首页 **6 张书卡**；构建产物时间 2026-12-31 16:52，早于本批 6 份 story JSON 落盘。**index 81–86 尚未构建**，本次构建后应为 **12 个书页 / 16 条 sitemap / 12 张书卡**。
+| index | code | slug | 书名 | 章 / 词（`wc -w` 口径） | hook 词 | 封面 | 第 7 节记录 |
+|---|---|---|---|---|---|---|---|
+| 87 | F14013 | `the-summit-selfie-that-cost-me-my-life` | The Summit Selfie That Cost Me My Life | 1 章 / 1180 | 197 | 1024×1536 | 有 |
+| 88 | F56850 | `they-burned-a-phoenix` | They Burned a Phoenix | 1 章 / 1186 | 193 | 1024×1536 | 有 |
+| 89 | F57353 | `busted-in-a-raid-by-my-ex` | Busted in a Raid by My Ex | 1 章 / 1199 | 217 | 1024×1536 | 有 |
+| 90 | F70035 | `her-double-life-a-wife-or-a-fiancee` | Her Double Life: A Wife or a Fiancée? | 1 章 / 1183 | 180 | 1024×1536 | 有 |
+| 91 | F80722 | `the-gold-digger-who-paid-with-her-life` | The Gold Digger Who Paid With Her Life | 1 章 / 1192 | 209 | 1024×1536 | 有 |
+| 92 | F85465 | `this-time-i-wont-make-him-love-me` | This Time, I Won’t Make Him Love Me | 1 章 / 1190 | 204 | 1024×1536 | 有 |
+| 93 | F71427 | `branded-a-pervert-for-saving-a-life` | Branded a Pervert for Saving a Life | 1 章 / 1197 | 214 | 1024×1536 | 有 |
+| 94 | F94508 | `he-faked-ruin-he-lost-me-forever` | He Faked Ruin, He Lost Me Forever | 1 章 / 1197 | 180 | 1024×1536 | 有 |
+| 95 | F43560 | `keep-your-favorite-twin-im-leaving` | Keep Your Favorite Twin. I’m Leaving | 1 章 / 1180 | 216 | 1024×1536 | 有 |
+| 96 | F21393 | `dinner-at-seven-my-flight-was-at-three` | Dinner at Seven. My Flight Was at Three | 1 章 / 1195 | 181 | 1024×1536 | 有 |
+
+- 词数区间 **1180–1199**，全在 600–1200 内；hook **180–217**，全在 150–220 内；10 本均单章。
+- 10 条 promo-map 均为 `apply_status` = `applied`、`apply_date` = `2027-01-01`、`platform` = `goodnovel`，`title` 与 story JSON 同名。
+- 10 张封面文件名与 `slug` 一致，全部 1024×1536 原图。
+
+**⑥ 历史瑕疵复核：《Busted in a Raid by My Ex》（index 89）三项语感指标略出区间**
+
+**第 7 节已如实记录，无需补记**。原文写明「语感（`EN_STYLE.md` 区间，如实记、未取整）」：句长均值 **12.6**（< 13.0）、≤5 词句 **28.4%**（> 26.0%）、>40 词句 **1.1%**（< 1.8%），并记「11 项中 8 项在区间，3 项略出」、原因（对白驱动轻喜剧、压进 1200 词后长句没有口水位、两轮合并仍差一点）、口径「不向上取整」。与本次复核值完全一致，未发现隐瞒或取整。
+
+### 24.2 本次范围：该建页的 / 只复核的
+
+**① 必须新建的 7 页（index 90–96，本地 `dist/en/book/` 里没有）**
+
+| index | code | slug |
+|---|---|---|
+| 90 | F70035 | `her-double-life-a-wife-or-a-fiancee` |
+| 91 | F80722 | `the-gold-digger-who-paid-with-her-life` |
+| 92 | F85465 | `this-time-i-wont-make-him-love-me` |
+| 93 | F71427 | `branded-a-pervert-for-saving-a-life` |
+| 94 | F94508 | `he-faked-ruin-he-lost-me-forever` |
+| 95 | F43560 | `keep-your-favorite-twin-im-leaving` |
+| 96 | F21393 | `dinner-at-seven-my-flight-was-at-three` |
+
+**② 已有页、只复核（index 76–89，共 14 本，不要重复建页）**：76–79 随 2026-12-31 上线（§19 回执）；80 随 `cb24ac9` 重新上线（§22 回执）；81–86 由上一版 §24 口令构建（本地 20:44 产物已含）；87–89 本地也已建。**这 14 本只核页面在、口令对、封面在，不重建、不改动。**
+
+**③ 缩略图必须补 16 张（index 81–96）**：`assets/covers/thumbs/` 现有 6 张只覆盖 0、76–80；81–96 一张都没有。
 
 ### 24.3 请 Marvis 按顺序做
 
-1. **出 thumbs**：给 index 81–86 六本各生成 `assets/covers/thumbs/<slug>.jpg`（**600×900、≤80KB**，原图 1024×1536 **不动、不重采样、不改名**）。76–80 的 thumbs 已在，不重出。
-2. **构建**：`python3 build.py --lang en`。
-3. **闸门**：`bash scripts/precommit-check.sh` **三项全绿**（含 `[4b]` 图片生成标识、`[5]` 原文查重），有红先报用户、不要绕过。
-4. **本地 commit**，信息前缀按第 4 节区分：`[content]` = Trae 侧内容（`data/story.*.json`、`data/promo-map.json`、`assets/covers/`）；`[site]` = 站点侧（`build.py`/模板/`config`/`COLLAB.md`/`scripts`）。**内容与站点分开提交**。
-5. **push**（`git pull --rebase origin main` 后推，禁止 `--force`）。
-6. **确认**：GitHub Actions 绿、`https://novel.shenlijun.cn` 上线。
+1. **出 thumbs（16 张，index 81–96）**：`assets/covers/thumbs/<slug>.jpg`，**600×900、≤80KB**，等比缩放、无裁切、无文字水印；原图 `assets/covers/*.jpg` **不动、不重采样、不转码、不改名、不覆盖**。0 与 76–80 的 6 张已在，**不要重出**。
+2. **构建**：`python3 build.py --lang en`（会清空并重建 `dist/en`，并把 `assets/covers/` 含 `thumbs/` 递归复制进去）。
+3. **闸门**：`bash scripts/precommit-check.sh` 三项全绿（含 `[4b]` 图片生成标识、`[5]` 原文查重）；有红先报用户，**不要绕过**。另：`[3]` 项仍只 `grep G19088`、注释还写「站上仅原创」，与本批在架的 20 本平台书不符——**不会误红**，是否恢复成「书页口令必须与 promo-map 一致」的检查由 Marvis 定（上一版 §24 已提过，至今未改）。
+4. **本地 commit**，按第 4 节区分前缀，**内容与站点分开提交**：`[content]` = `data/promo-map.json`、`data/story.*.en.json`、`assets/covers/`（含新 thumbs）；`[site]` = `build.py`/模板/`config`/`scripts`/`COLLAB.md`。
+5. **push**：先 `git pull --rebase origin main`，再推；**禁止 `--force`**。
+6. **确认**：GitHub Actions 绿、`https://novel.shenlijun.cn` 在线。
 
-**待提交清单（Trae 侧写本节时未提交）**：`git status` 显示 6 份 story JSON（index 81–86）与 6 张原图封面为 untracked，`data/promo-map.json`、`COLLAB.md` 为已修改；index 76–79 的正文与封面已随 `f242dcf` 提交，index 80 随 `cb24ac9` 提交。
+**待提交清单（Trae 写本节时实测）**：untracked **20 个**——10 份 `data/story.<slug>.en.json`（87–96）+ 10 张 `assets/covers/<slug>.jpg`；已修改 **2 个**——`data/promo-map.json`（纯追加 10 条）、`COLLAB.md`（本节）。最近一次提交 `bf1fe14`（2027-01-01 14:51，其 `promo-map` 已含 index 0–86 共 87 条），**本批 87–96 十本一律未提交、未推送**。
 
-**一处口径提醒（供 Marvis 判断，不改代码）**：`scripts/precommit-check.sh` 的 `[3]` 项仍按「站点自 2026-12-31 起仅原创、书页不得带平台口令」写，且只 `grep G19088`。本次站上重新有 10 本平台书，该项**不会误红**，但注释与实际不符；是否恢复为「书页口令必须与 promo-map 一致」的检查，由 Marvis 定。
+### 24.4 Marvis 不该动的
 
-### 24.4 口径
+- **`data/promo-map.json`**：全表 97 条已定稿、index 0–96 连续。**不要重排、不要增删、不要改任何 `apply_status` / `code` / `promo_url`**；真发现重复或断号，先报用户，不自行处理。
+- **`data/story.*.en.json`**：正文属 Trae 侧。要改先在 `COLLAB.md` 提「页面/文本：…，问题：…，期望：…」，由 Trae 改。
+- **`assets/covers/` 的 22 张成品原图**：不重采样、不转码、不改名、不覆盖，**不洗元数据**（Exif / comment 原样保留）。本次只允许往 `thumbs/` 里加文件。
+- **不新增书目、不写新正文、不调用付费模型 / 出图接口**；新增书一律等下一份口令。
 
-- **封面归 Marvis**：thumbs 由 Marvis 出图，Trae 侧不碰 `assets/covers/`、不出图、不调用任何付费接口。
-- **元数据不要清洗**：**Exif / comment 一律保留，不加也不删**（用户 2027-01-01 口径）。与第 19.1 节的接续：若某张素材本身带 19.1 三类生成式标注，仍按 19.1 **不入库、直接换素材**，`[4b]` 闸门会拦；当前这 10 张 EXIF 为空、仅 JFIF 段，属自然干净，无需处理。
-- **正文与 story JSON 属 Trae 侧**：任何改动先在 `COLLAB.md` 提出，由 Trae 执行，Marvis 不要直接改。
-- 推送前若发现 `promo-map` 的 index 或 slug 有重复，**先报用户再动，不自行重排序号**。
+### 24.5 验收点（以 `promo-map.json` 实物为准，不要照旧口令的预期数）
 
-### 24.5 完成后在本节下方回报
+1. **书页数 22**：`find dist/en/book -mindepth 1 -maxdepth 1 -type d | wc -l` = 22（缺一本就是 21，先查该本 story JSON 是否被误动）。
+2. **首页书卡 22**，且 `dist/en/index.html` 的 kicker 为 `22 books · one code each`。
+3. **`sitemap.xml` 26 条**：4 静态（`/`、`about.html`、`disclosure.html`、`privacy.html`）+ 22 书页。
+4. **每页口令与 promo-map 的 `code` 一致**：本批 87–96 = F14013 / F56850 / F57353 / F70035 / F80722 / F85465 / F71427 / F94508 / F43560 / F21393；另复核 76–86 共 11 本未被改动。
+5. **thumbs 22 张**（6 旧 + 16 新），且 `dist/en/assets/covers/thumbs/` 里同名齐备。
+6. **375 与 1280 两档横向溢出为 0**。
+7. **红线**：不要拿「12 书页 / 16 条 sitemap / 12 张卡」「promo-map 87 条、index 0–86」这类数字验收——那是 81–86 那批的旧目标，见 24.6。
 
-1. **新增书页数**（预期 +6，总 12）。
-2. **首页卡片数**（预期 12）。
-3. **sitemap 条数**（预期 16）。
-4. **每页口令与 `code` 是否一致**：G48861 / F21247 / F79676 / F46592 / F41041 / F22009 逐页核对，另复核 76–80 未被改动。
-5. **横向溢出**：375 与 1280 两档各页零溢出。
+### 24.6 已被取代，仅作历史
+
+- 上一版 §24（「二〇二七年一月一日可推（10 本新推广书）」，实指 index 81–86）的全部预期数字——**「promo-map 87 条、index 0–86」「本次构建后 12 个书页 / 16 条 sitemap / 12 张书卡」「index 81–86 六本一张 thumbs 都没有」——均已作废，仅作历史**。
+- 那版记的两点瑕疵已在当时处理完毕，事实留在第 7 节对应行（index 85 词数由 1200 压到 1199；全部 story JSON 的 `cover` 去前导斜杠统一为 `assets/covers/...`），本节不复述。
+- **第 7 节末尾那行「发布口令指针」写的是「本批 10 本（index 76–79、81–86）…详见第 24 节」**，指向的是旧版本节；按「只改 §24、其余章节一字不动」的边界，那行未改，**以本节为准**。
+
+### 24.7 完成后在本节下方回报
+
+1. **新增书页数**（预期 +7，总 22）。
+2. **新增 thumbs 张数**（预期 +16，总 22）。
+3. **sitemap 条数**（预期 26）。
+4. **口令一致性**：87–96 十个 code 逐页核对，76–86 复核未变。
+5. **横向溢出**：375 / 1280 两档各页 0。
+
+**回执（Marvis 填）**：
+
+**2027-01-01 / Marvis / §24 执行完毕（按 24.3 六步顺序做完，未越 24.4 边界）**
+
+| 验收项 | 口令预期 | 实测 | 结论 |
+|---|---|---|---|
+| 书页数 | 22 | **22** | 一致 |
+| 首页书卡 | 22 | **22**（`href="/book/…/"` 去重计数） | 一致 |
+| 首页 kicker | `22 books · one code each` | **`22 books · one code each`** | 一致 |
+| `sitemap.xml` | 26 | **26**（4 静态 + 22 书页） | 一致 |
+| thumbs | 22（6 旧 + 16 新） | **22**，`dist/en/assets/covers/thumbs/` 同名齐备 | 一致 |
+| 口令一致性 | 87–96 十个 code 逐页对 | **22/22 页命中**（含 76–86 复核未变） | 一致 |
+| 横向溢出 | 375 / 1280 各页 0 | **23 页 × 2 档 = 46 次检查，0** | 一致 |
+| `dist/en` HTML 总数 | 28 | **28** | 一致 |
+
+**逐项交代**：
+
+1. **thumbs（16 张，index 81–96）**：`assets/covers/thumbs/<slug>.jpg`，全部 **600×900**、**≤80KB**（实测 75,931–80,498 字节），等比缩放、无裁切、无文字水印；原图 `assets/covers/*.jpg` 未动、未重采样、未转码、未改名、未覆盖；0 与 76–80 的 6 张未重出。生成方式为 PIL LANCZOS 缩放 + JPEG 质量自适应（q 48–80、4:2:0），逐张校验尺寸与体积。
+2. **构建**：`python3 build.py --lang en` → `28 HTML pages`，`dist/en` 已清空重建。
+3. **闸门** `bash scripts/precommit-check.sh`：`[2]` / `[2b]` clean；`[3]` 书页带口令 0（该检查只 grep `G19088`，本批口令不在其列，未误红）；`[4]` 无音频；`[4b]` **OK 88 images, no AIGC / generative mark**；`[5]` **OK 20 / WARN 0 / FAIL 0 / SKIP 2**（SKIP 为 `the-cold-mark`、`the-woman-they-buried-twice` 无本地源文本，属既有情况）。`[1]` 有 grep 命中，全部落在 `COLLAB.md` 历史记录行（Trae 自述里的「AIGC 标注」字样），非新增内容、非图片元数据，未阻断。**无红、未绕过。**
+4. **提交（内容与站点分开）**：`[content]` = `1e980c4`（`data/promo-map.json` 追加 87–96、10 份 story JSON、10 张封面原图、16 张 thumbs）；`[site]` = 本节回执所在提交（仅 `COLLAB.md`）。
+5. **push**：`git pull --rebase origin main` 后推送，未用 `--force`。
+6. **确认**：GitHub Actions 与 `https://novel.shenlijun.cn` 在线状态见下方追加行。
+
+**未动清单（对照 24.4）**：`promo-map.json` 未重排、未增删、未改任何 `apply_status` / `code` / `promo_url`；`data/story.*.en.json` 正文一字未改；22 张成品原图未重采样 / 未转码 / 未改名 / 未覆盖 / 未洗元数据；未新增书目、未写新正文、未调用付费模型或出图接口。
+
+**一处提请注意（不自行处理）**：`[3]` 项仍只 `grep G19088`、注释写「站上仅原创」，与本批在架的 20 本平台书不符——不会误红，但已失去「书页口令必须与 promo-map 一致」的校验能力。本次口令一致性由我另跑脚本核对（22/22 命中）。是否恢复该检查，等你定。
+
+
+
+## 25. 新内容线试点：series-04「狐狸缘」改编（Trae 侧，2027-01-01）
+
+**性质**：新内容线试点。第一次把「公版底本改编」放进连载产线：以清代《狐狸緣全傳》（Project Gutenberg 25323）的人物关系、九尾狐与人的纠葛、道术与因果为骨架，重写成英文网文，不是翻译。类型落在英文站的契约内：shifter / alpha，单一感情主线，不写一夫多妻式团圆，不靠宿命论收尾。
+
+**落点**：全部在 `novel-originals` 仓库，新增 `series-04-fox-spirit/`（`chapters/` 三章 + `bible/premise.md`、`bible/continuity.md`）。**`novel-hub` 本轮零改动**：未动模板、`config`、`build.py`、`scripts`、`assets/`；**未执行 build、未部署、未出图、未调用任何出图或付费接口**。
+
+**三章（一章一文件、一章一提交，未 amend、未 rebase、未改时间）**：
+
+| 章 | 文件 | 章名 | 字数（`wc -w`，含文件头注释） | 提交 |
+|---|---|---|---|---|
+| 1 | `series-04-fox-spirit/chapters/ch01.md` | The Blank Line | 1,592 | `2add6ab` |
+| 2 | `series-04-fox-spirit/chapters/ch02.md` | The Tally | 1,585 | `ab1eddc` |
+| 3 | `series-04-fox-spirit/chapters/ch03.md` | Nine Nights | 1,537 | `71aabc2` |
+| — | `series-04-fox-spirit/bible/` | premise + continuity | — | `84ff4e9` |
+
+合计 **4,714 词**，三章均在 1,300–1,600 区间内；`EN_STYLE.md` §1 九项 + 句长标准差 + 标签项全过（逐章实测数值写在每章提交信息和 `bible/continuity.md` 里，未向上取整）。
+
+**主线一句话**：一座每任守山人要付出生命末端若干年的山，继承人须在初霜前把年份刻进界石；而替他守了九百年山的九尾狐，需要他刻、又不愿他刻，且不被叫名字就跨不过他的门槛。
+
+**底本遗留项**：底本用了 `/home/debian/book/cn-commercial-safe/multilang-txt/pg25323.txt`（PG 25323《狐狸緣全傳》，作者署名 Zuiyueshanren）。它是**现代标点转录本，无校勘，不是刻本**；每章文件头与 `bible/continuity.md` 都已标 **「底本待换刻本」**。若日后要挂「据刻本整理」一类口径，必须先换底本，换底本那次提交同时清文件头标记。
+
+**上线缺口（需要别人接手）**：**这批内容上线还需要封面图**。封面由 **Marvis** 负责；Trae 侧不做封面、不出图、不调用任何出图或付费模型，也不碰 `novel-hub/assets/covers/`。
+
+**待定（等用户口径，本轮不自行决定）**：novel-hub 是否收录这条线、用哪个 slug / 目录、走不走原有 story JSON 流程。本轮不在本仓库建目录、不改 `config`、不改站点模板。
+
+**本条目只在文件末尾追加，前面各节未改动、未重排。**
 
 **回执（Marvis 填）**：
 
 
+
+## 26. 新内容线试点：series-03「聊齋」改编（Trae 侧，2027-01-01）
+
+**性质**：新内容线试点，与第 25 节（series-04「狐狸缘」）并行试的两条线之一。做法相同：以公版底本的情节骨架重写成英文短篇，**不是翻译**——叙述、对白、心理全部重写，不逐句对译、不留译文腔句式。
+
+**落点**：全部在 `novel-originals` 仓库，新增目录 `series-03-cn-classics/chapters/`。**`novel-hub` 本轮零改动**：未动模板、`config`、`build.py`、`scripts`、`assets/`；**未执行 build、未部署、未生成或处理封面、未调用任何出图或付费模型**。
+
+**三篇（一篇一文件、一章一提交，未 amend、未 rebase、未改时间）**：
+
+| 章 | 文件 | 篇名 | 对应原作 | 字数（`wc -w`，含文件头注释） | 提交 |
+|---|---|---|---|---|---|
+| 1 | `series-03-cn-classics/chapters/ch01.md` | The Woman Opposite | 侠女 | 2,186 | `4ab21c4` |
+| 2 | `series-03-cn-classics/chapters/ch02.md` | The Girl in the North Court | 聂小倩 | 2,196 | `7a55de4` |
+| 3 | `series-03-cn-classics/chapters/ch03.md` | The Girl Who Laughed | 婴宁 | 2,199 | `c0d3d98` |
+
+合计 **6,581 词**；三篇均在 1,500–2,200 区间（纯正文计 2,152 / 2,157 / 2,159）。`EN_STYLE.md` §1 九项 + 句长标准差 + 标签项全过，逐章实测数值写在每章提交信息与文件头，未向上取整。
+
+**选篇理由**：三篇对准英文网文的三类硬需求，且互相不撞型——侠女＝复仇＋身份反转（冷面女侠，女性视角贯穿全篇）；聂小倩＝人鬼恋＋志怪规则（阴司规矩、夜叉索命）；婴宁＝人狐恋＋喜剧（笑到不能再笑为止）。三篇里两篇是女性主角，一篇直接走女方视角。
+
+**底本遗留项**：底本用 `/home/debian/book/cn-public-domain/raw/聊齋志異.md`（该集合 README 自述「阅读级，非底本级」，取自 GitHub `heavenlover/book`，转录底本未标）。它是**现代标点转录本，无校勘，不是刻本**；三个文件头都已标 **「底本待换刻本」**。日后若要挂「据刻本整理」口径，必须先换 1911 年前刻本，并在换底本那次提交里同时清文件头标记。
+
+**口径提示（供后续判断，本轮未自行改规范）**：README 规则 3 与 `EN_STYLE.md` §7 写的是 1,200–1,600 词/章，本轮按用户本次口径写 1,500–2,200 词/章，故三篇都超出旧区间。是否把 series-03 的字数区间写进 README，由用户定。
+
+**待定**：novel-hub 是否收录这条线、用什么 slug / 目录、走不走原有 story JSON 流程；封面仍归 Marvis。本轮不在本仓库建目录、不改配置。
+
+**本条目只在文件末尾追加，前面各节（含第 25 节）未改动、未重排。**
+
+**回执（Marvis 填）**：
