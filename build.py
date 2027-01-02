@@ -453,11 +453,19 @@ def index_page():
 <div class="books{" single" if len(READY)==1 else ""}">{ready_cards}</div>
 </div></section>"""
     elif READY:
-        kicker = f"{len(READY)} book{'' if len(READY) == 1 else 's'} · one code each"
-        hero_h1 = "Read the opening. Continue in the app."
-        hook = (f"Every book below is free to open here. To keep reading, install {esc(HOME_BRAND)} "
-                "and search the code shown on that book's page. Each book has its own code, so the app "
-                "opens exactly the one you picked — never a different story.")
+        originals = [e for e in READY if is_original(e["meta"])]
+        coded = len(READY) - len(originals)
+        parts = []
+        if originals:
+            parts.append(f"{len(originals)} original stor{'y' if len(originals) == 1 else 'ies'} free in full")
+        if coded:
+            parts.append(f"{coded} book{'' if coded == 1 else 's'} with a code")
+        kicker = f"{len(READY)} books · " + " · ".join(parts)
+        hero_h1 = "Read the opening here. Finish the originals here too."
+        hook = (f"The originals on this shelf are written for this site and published in full, chapter by "
+                f"chapter, with nothing locked and no app needed. The licensed titles open free here as well; "
+                f"to keep reading one of those, install {esc(HOME_BRAND)} and search the code printed on its page — "
+                "each title has its own code, so the app opens exactly the one you picked.")
         shelf_block = f"""
 <section class="section"><div class="wrap">
 <h2>Available now</h2>

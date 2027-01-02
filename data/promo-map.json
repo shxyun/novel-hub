@@ -1743,7 +1743,7 @@
     "genre_guess": "Shifter Romance",
     "cover": "assets/covers/the-blank-line.jpg",
     "cover_source": "2027-01-02 本地生成（PIL 纯脚本绘制，1024×1536 JPEG），非抓取素材；缩略图 assets/covers/thumbs/ 600×900。无 EXIF / comment / 生成式标注。",
-    "notes": "原创英文改编连载（series-04「狐狸缘」），3 章 4,714 词，正文 data/story.the-blank-line.en.json。底本 Project Gutenberg ebook 25323《狐狸緣全傳》现代标点转录，非刻本，底本待换刻本。无平台、无 code、无推广链接。署名 Victory Hart。状态 ongoing，后续章节续更。"
+    "notes": "原创英文改编连载（series-04「狐狸缘」），4 章 6,077 词，正文 data/story.the-blank-line.en.json。底本 Project Gutenberg ebook 25323《狐狸緣全傳》现代标点转录，非刻本，底本待换刻本。无平台、无 code、无推广链接。署名 Victory Hart。状态 ongoing，后续章节续更。"
    },
    {
     "index": 98,
@@ -1763,7 +1763,7 @@
     "genre_guess": "Classic Retelling",
     "cover": "assets/covers/the-woman-opposite.jpg",
     "cover_source": "2027-01-02 本地生成（PIL 纯脚本绘制，1024×1536 JPEG），非抓取素材；缩略图 assets/covers/thumbs/ 600×900。无 EXIF / comment / 生成式标注。",
-    "notes": "原创英文改编短篇选集（series-03「聊齋」），3 篇 6,581 词，一篇一章，正文 data/story.the-woman-opposite.en.json。底本 /home/debian/book/cn-public-domain/raw/聊齋志異.md 现代标点阅读文本，非校勘印本，底本待换刻本；new English telling from plot skeleton, not a translation。无平台、无 code、无推广链接。署名 Victory Hart。后续新篇往同一页加。"
+    "notes": "原创英文改编短篇选集（series-03「聊齋」），4 篇 8,645 词，一篇一章，正文 data/story.the-woman-opposite.en.json。底本 /home/debian/book/cn-public-domain/raw/聊齋志異.md 现代标点阅读文本，非校勘印本，底本待换刻本；new English telling from plot skeleton, not a translation。无平台、无 code、无推广链接。署名 Victory Hart。后续新篇往同一页加。"
    }
  ],
  "first_batch_note": {
