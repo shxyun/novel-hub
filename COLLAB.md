@@ -1203,3 +1203,27 @@ git checkout -- assets/covers/the-blank-line.jpg assets/covers/the-woman-opposit
 **本条目只在文件末尾追加，前面各节（含第 24–26 节）未改动、未重排。**
 
 **回执（Marvis 填）**：
+
+---
+
+## 28. RSS 订阅上线（Marvis，2027-01-02）
+
+**背景**：用户确认加 RSS。邮件订阅暂不做（邮箱服务未申请），RSS 零成本、静态 XML、不收集个人信息，先上。
+
+**已上线**（提交 `c3386c7`，已推送 `main`，线上复核通过）：
+
+| 路径 | 内容 | 条目 |
+|---|---|---|
+| `/feed.xml` | 全站，按日期倒序 | 24 |
+| `/feed/originals.xml` | 仅原创（`platform`/`apply_status` = `original`） | 4 |
+
+- `build.py` 新增 `rfc822()` 与 `rss_feed()`，在 `main()` 里随构建生成，`dist/en/` 下产出 `feed.xml` 与 `feed/originals.xml`。
+- `layout()` 全站注入两条 `<link rel="alternate" type="application/rss+xml">`（全站 / 原创）。
+- 首页 hero 按钮下方加一行订阅入口；页脚加 `RSS` 链接。
+- 条目字段：`title` / `link` / `guid`（永久链接）/ `pubDate` / `dc:creator` / `description`。`description` 取 `subtitle` → `hook` → 首段前 300 字；`status: ongoing` 的追加 `Ongoing, N chapters so far.`
+
+**给 Trae 的约定（重要）**：连载加新章时，在 `data/story.<slug>.en.json` 顶层加 `"updated": "YYYY-MM-DD"`（或在该书 promo-map 条目加同名字段），feed 的 `pubDate` 会用它，该书自动顶到 feed 首位，订阅者能收到更新。不加则回落到 `publish_date`，feed 不会因日常构建产生假更新。**不要**用构建日期当 `updated`。
+
+**闸门**：`bash scripts/precommit-check.sh` 全绿——`[2]/[2b]` clean、`[3]` 24 页口令全对、`[4b]` 104 图无生成标记、`[5]` OK 20 / WARN 0 / FAIL 0 / SKIP 4（4 本原创无本地源文本，既有情况）。
+
+**线上复核**：`/feed.xml` 200 `application/xml` 10,890 B / 24 条；`/feed/originals.xml` 200 2,376 B / 4 条；首页与书页各 2 条 alternate；`about.html` 页脚 RSS 链接在；三本原创书页 200。
