@@ -112,9 +112,9 @@ nav a:hover{color:var(--ink)}
 .sticky .copy,.sticky .btn{white-space:nowrap;flex:0 0 auto}
 .sticky .lbl b{color:#fff;letter-spacing:.12em;font-family:ui-monospace,Menlo,monospace}
 @media(max-width:480px){.sticky .lbl-brand{display:none}}
-.sticky .copy{color:#cfd3da;border-color:rgba(255,255,255,.26);padding:8px 12px;font-size:13px}
+.sticky .copy{color:#cfd3da;border-color:rgba(255,255,255,.26);padding:10px 14px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}
 .sticky .copy:hover{color:#fff;border-color:#fff}
-.sticky .btn{padding:9px 16px;font-size:14px}
+.sticky .btn{padding:10px 18px;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
 .books{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px;margin-top:6px}
 .books.single{grid-template-columns:minmax(0,300px)}
 .book{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
@@ -522,21 +522,16 @@ def index_page():
                   image=home_img, og_type="website")
 
 
+def chapter_path(slug, cid):
+    return f"/book/{slug}/{cid}/"
+
+
 def original_book_page(entry):
-    """Full original story, read in the browser. No code, no app, no affiliate link."""
+    """Original story landing page: cover, contents, about. Chapters get their own pages."""
     m, st = entry["meta"], entry["story"]
     chs = st["chapters"]
     chapter_label = chapters_label(len(chs))
     status_label = serial_label(st, m)
-    parts = []
-    for idx, c in enumerate(chs):
-        paras = "".join(f"<p>{esc(x)}</p>" for x in c["paragraphs"])
-        parts.append(f"""
-<section class="chapter" id="{esc(c['id'])}"><div class="wrap prose">
-<h2>{esc(c['title'])}</h2>
-<div class="paras">{paras}</div>
-</div></section>""")
-    chapters_html = "".join(parts)
     by = story_author(m, st)
     byline_html = f'<p class="byline">by {esc(by)}</p>' if by else ""
     credit = f'{esc(by)}' if by else esc(SITE_NAME)
@@ -556,6 +551,11 @@ def original_book_page(entry):
         f'<img class="head-cover" src="{esc(cu)}" alt="{esc(m["title"])} cover" '
         'width="600" height="900" loading="eager" fetchpriority="high">'
     ) if cu else ""
+    toc = "".join(
+        f'<a href="{esc(chapter_path(m["slug"], c["id"]))}"><b>{esc(c["title"])}</b>'
+        f'<span>{len(c["paragraphs"])} paragraphs</span></a>' for c in chs
+    )
+    first = chapter_path(m["slug"], chs[0]["id"])
     body = f"""
 <section class="article-head"><div class="wrap"><div class="head-grid">
 {cover_html}
@@ -566,11 +566,14 @@ def original_book_page(entry):
 <p style="color:var(--muted);max-width:700px;margin:0 0 14px">{esc(st.get('subtitle',''))}</p>
 <div class="meta"><span>{chapter_label}</span><span>{status_label}</span><span>Updated {TODAY}</span></div>
 <div class="actions" style="margin-top:18px">
-<a class="btn" href="#{esc(chs[0]['id'])}">Start reading</a>
+<a class="btn" href="{esc(first)}">Start reading</a>
 </div>
 </div>
 </div></div></section>
-{chapters_html}
+<section class="section"><div class="wrap">
+<h2>Contents</h2><p class="sub">Every chapter, free to read in the browser.</p>
+<div class="also">{toc}</div>
+</div></section>
 {also_block}
 <section class="section"><div class="wrap prose">
 <h2>About this story</h2>
@@ -591,12 +594,66 @@ def original_book_page(entry):
         "url": SITE + book_path(m["slug"]),
         "author": ({"@type": "Person", "name": by} if by
                    else {"@type": "Organization", "name": SITE_NAME}),
-        "hasPart": [{"@type": "Chapter", "name": c["title"],
-                     "url": SITE + book_path(m["slug"]) + "#" + c["id"]} for c in chs],
+        "numberOfPages": len(chs),
+        "hasPart": [{"@type": "Chapter", "name": c["title"], "position": i + 1,
+                     "url": SITE + chapter_path(m["slug"], c["id"])}
+                    for i, c in enumerate(chs)],
     }
     desc = clip(st.get("hook") or st.get("subtitle") or m["title"], 155)
-    return layout(f"{m['title']} — Read the Full Story", desc, book_path(m["slug"]), body, jsonld,
+    return layout(f"{m['title']} — {chapter_label}, read free in full", desc,
+                  book_path(m["slug"]), body, jsonld,
                   image=(SITE + cu) if cu else None, author=by or None)
+
+
+def original_chapter_page(entry, idx):
+    """One chapter on its own URL, with prev/next and a way back to the contents."""
+    m, st = entry["meta"], entry["story"]
+    chs = st["chapters"]
+    c = chs[idx]
+    by = story_author(m, st)
+    credit = f'{esc(by)}' if by else esc(SITE_NAME)
+    paras = "".join(f"<p>{esc(x)}</p>" for x in c["paragraphs"])
+    path = chapter_path(m["slug"], c["id"])
+    prev_c = chs[idx - 1] if idx > 0 else None
+    next_c = chs[idx + 1] if idx + 1 < len(chs) else None
+    nav = []
+    if prev_c:
+        nav.append(f'<a class="btn ghost" href="{esc(chapter_path(m["slug"], prev_c["id"]))}">'
+                   f'Previous</a>')
+    nav.append(f'<a class="btn ghost" href="{esc(book_path(m["slug"]))}">Contents</a>')
+    if next_c:
+        nav.append(f'<a class="btn" href="{esc(chapter_path(m["slug"], next_c["id"]))}">'
+                   f'Next chapter</a>')
+    else:
+        nav.append(f'<a class="btn" href="{esc(book_path(m["slug"]))}">Back to contents</a>')
+    nav_html = "".join(nav)
+    body = f"""
+<section class="article-head"><div class="wrap prose">
+<p class="kicker"><a href="{esc(book_path(m["slug"]))}">{esc(m['title'])}</a> · Chapter {idx + 1} of {len(chs)}</p>
+<h1>{esc(c['title'])}</h1>
+</div></section>
+<section class="chapter" id="{esc(c['id'])}"><div class="wrap prose">
+<div class="paras">{paras}</div>
+</div></section>
+<section class="section"><div class="wrap prose">
+<div class="actions">{nav_html}</div>
+<div class="note">Original fiction. © {YEAR} {credit}. All rights reserved.</div>
+</div></section>
+"""
+    jsonld = {
+        "@context": "https://schema.org",
+        "@type": "Chapter",
+        "name": c["title"],
+        "position": idx + 1,
+        "url": SITE + path,
+        "inLanguage": CFG["lang"],
+        "isPartOf": {"@type": "Book", "name": m["title"], "url": SITE + book_path(m["slug"])},
+        "author": ({"@type": "Person", "name": by} if by
+                   else {"@type": "Organization", "name": SITE_NAME}),
+    }
+    desc = clip(" ".join(c["paragraphs"][:2]) or c["title"], 155)
+    return layout(f"{c['title']} — {m['title']} (Chapter {idx + 1})", desc, path, body, jsonld,
+                  author=by or None)
 
 
 def book_page(entry):
@@ -845,8 +902,14 @@ def main():
                 shutil.copyfile(img, dest)
 
     write("index.html", index_page())
+    chapter_urls = []
     for e in READY:
         write("book/" + e["meta"]["slug"] + "/index.html", book_page(e))
+        if is_original(e["meta"]):
+            for i, c in enumerate(e["story"]["chapters"]):
+                write("book/" + e["meta"]["slug"] + "/" + c["id"] + "/index.html",
+                      original_chapter_page(e, i))
+                chapter_urls.append(chapter_path(e["meta"]["slug"], c["id"]))
     write("read.html", read_redirect())
     write("about.html", static_page("about", "About", about))
     write("disclosure.html", static_page("disclosure", "Affiliate Disclosure", disclosure))
@@ -855,7 +918,8 @@ def main():
                              '<section class="article-head"><div class="wrap"><h1>Page not found</h1>'
                              '<p><a class="btn" href="/">Back to the story</a></p></div></section>', noindex=True))
 
-    pages = ["/", "/about.html", "/disclosure.html", "/privacy.html"] + [book_path(e["meta"]["slug"]) for e in READY]
+    pages = (["/", "/about.html", "/disclosure.html", "/privacy.html"]
+             + [book_path(e["meta"]["slug"]) for e in READY] + chapter_urls)
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     write("sitemap.xml", sitemap(pages))
 
