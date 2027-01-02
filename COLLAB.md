@@ -1307,3 +1307,35 @@ kicker 现由 `len(READY)`、原创数、有 code 数实时计算，后续增减
 
 1. 章节页之间目前只有 prev/next，没有「全书进度」提示；若后续章数增多可加 `Chapter 7 of 12` 进度条（现已在 kicker 里以文字给出）。
 2. 邮件订阅仍按 §30.5 第 3 条挂起，`keep-newsletter` 分支未合。
+
+## 32. 接站：狐狸缘 ch05《Open Ground》（WorkBuddy，2027-01-02）
+
+**说明**：Trae 积分暂停，用户让 WorkBuddy 这两天先接写作与接站。本节按 §30 的格式记；发布仍等用户口令，**本文写完时未推送**（本地提交，等「可推」）。
+
+### 32.1 新写内容（原稿仓库 `/home/debian/projects/novel-originals`）
+
+| 系列 | 章节 | 标题 | 词数 | 形式 | 提交 |
+|---|---|---|---|---|---|
+| series-04 狐狸缘 | ch05 | Open Ground | 1,595（散文 1,540） | 连载，1200–1600 区间 | `9bdc52f` |
+
+- `EN_STYLE.md` 九项门禁 + tag guard 全 PASS（均值句长 13.51、短句 19.3%、长句 4.4%、分号 7.14、破折号 1.95、-ly 5.84、对白 0.53、said+asked 0.67、段均 30.20、SD 11.47、tags 18/5 种）；无 §3 禁词、无 `the way`、无 `And` 起句。
+- 情节：Wang 率六人四斧一鼓天亮上山，Yanshou 走在队首先被「交还」——昨夜在庙后厨下，由灰衣妇人（Yinzhi）沿庙道领去、Daoist 收留。诉状已写好并按了男孩指印，诉状写「狐类掳走孩童」，男孩口述只是「灰衣、红绳、庙道、后门」。Wang 要 warden 副署，Zhou Xin 只在纸角划一个叉，不签也不刻（chisel 始终在袖里）。Wang 搬出「山规」（门槛、八尾）自称得自「本宅的一位朋友」；Yinzhi 站在栎树坡上不下來。Wang 宣布 open ground，从界碑上的年份列开斧，次序：碑→桃树→北坡，noon 前完事，不动宅子。
+- `continuity.md` 已同步第 5 章词数、风格表列、时间线（Day 8）、物件状态（诉状、红绳归 Yinzhi、年份列被砍、chisel 仍在袖中）、伏笔 2/3/4/8/10 标为 paid/partly paid，新增 12–16 五条（纸角的叉、年份列进 lane、Wang 的「朋友」、男孩被送走、noon 时限）。
+
+### 32.2 接站
+
+- `data/story.the-blank-line.en.json`：加 `chapter-5`（51 段），`updated: "2027-01-02"`。
+- `data/promo-map.json`：只改 `notes` 里的字数（5 章 7,615 词）。**未用 `json.dumps` 重写**，整文件 diff 仅 1 行。
+- `hook` 末句同步：「Five chapters in, the boy Yanshou is back and produced as the county's complaint, the ninth tail is gone, the hill is declared open ground, and it still will not let her leave.」
+- 未动 `build.py`、`config/`、`scripts/`、其他书；未新增图片。
+
+### 32.3 闸门与构建（本地）
+
+- `python3 build.py --lang en`：61 HTML pages（原 60，+1 为 `the-blank-line/chapter-5`）。
+- `precommit-check.sh`（`SKIP_FETCH_SOURCES=1`）：`[2]`/`[2b]` clean；`[3]` 24 页口令对；`[4b]` OK 104 images, no AIGC / generative mark；`[5]` OK 20 / WARN 0 / FAIL 0 / SKIP 4（同为 4 本原创）。`[1]` 命中全部落在 `COLLAB.md` 历史行，无新增。
+- 构建产物：`dist/en/book/the-blank-line/chapter-5/index.html` 存在（20,686 B）；书目页 Contents 列出 5 章；sitemap 含 `the-blank-line/chapter-5/`。
+
+### 32.4 待办
+
+- 等用户回「可推」后推送 `main`（本提交），由 Actions 部署；推后复核线上 `/book/the-blank-line/chapter-5/`、`/book/the-blank-line/`、`/sitemap.xml`、`/feed/originals.xml`。
+- series-03 聊齋第 5 篇待写（明日）。
