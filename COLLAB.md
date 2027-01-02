@@ -1227,3 +1227,50 @@ git checkout -- assets/covers/the-blank-line.jpg assets/covers/the-woman-opposit
 **闸门**：`bash scripts/precommit-check.sh` 全绿——`[2]/[2b]` clean、`[3]` 24 页口令全对、`[4b]` 104 图无生成标记、`[5]` OK 20 / WARN 0 / FAIL 0 / SKIP 4（4 本原创无本地源文本，既有情况）。
 
 **线上复核**：`/feed.xml` 200 `application/xml` 10,890 B / 24 条；`/feed/originals.xml` 200 2,376 B / 4 条；首页与书页各 2 条 alternate；`about.html` 页脚 RSS 链接在；三本原创书页 200。
+
+## 30. 内容自写与首页文案修正（Marvis，2027-01-02）
+
+**编号说明**：§29 留给邮件订阅那节（代码已完成，因 FormSubmit 未激活、`NEWSLETTER_PASS` 未配置，提交挂在本地 `keep-newsletter` 分支 `e3b872a`，尚未推送）。本节事项与该分支无交集，取 §30 以免撞号。
+
+**背景**：用户决定今天的内容由本 Agent 自己写，不等 Trae。
+
+### 30.1 新写内容（原稿仓库 `/home/debian/projects/novel-originals`）
+
+| 系列 | 章节 | 标题 | 词数 | 形式 | 提交 |
+|---|---|---|---|---|---|
+| series-04 狐狸缘 | ch04 | The Word in the Notch | 1,596（散文 1,532） | 连载，1200–1600 区间 | `2e6ecaa` |
+| series-03 聊齋 | 第 4 篇 | The Borrowed Face | 2,198（散文 2,160） | 短篇选集，1500–2200 区间 | `c9c8c4c` |
+
+- 两篇均按 `EN_STYLE.md` 九项门禁 + tag guard 全 PASS；`continuity.md` 已同步第 4 章词数、风格表、时间线（Day 8）、物件状态（tally bone notch 划销、红绳为 hill knot、chisel 仍在袖中、九尾→八尾）、伏笔 5/9 标为 paid，新增 10/11 两条持续约束。
+- 狐狸缘第 4 章：初霜提前使 wardenship 失效，Wang 的「十一天」变成死算法；Yunxiang 在 Cuoya Cave 众狐前以第九尾偿还 Zhou Xin 名下无字 notch，Yinzhi 划交叉，八尾且不能离山；收在 Wang 的灯笼与鼓提前上山。
+- 聊齋第 4 篇取《画皮》骨架：Chen 夜见西屋有物画脸，东门道人给白马尾拂尘，鬼撕拂尘破门剖胸，道人收鬼，Chen 用乞丐掌心物换回丈夫的心。底本注记与前 3 篇一致（现代标点阅读文本、非校勘印本、new English telling from plot skeleton, not a translation）。
+
+### 30.2 接站
+
+- `data/story.the-blank-line.en.json`：加 `chapter-4`（52 段），`updated: "2027-01-02"`。
+- `data/story.the-woman-opposite.en.json`：加 `chapter-4`（71 段），`updated: "2027-01-02"`。
+- `data/promo-map.json`：只改两条 `notes` 里的字数（4 章 6,077 词 / 4 篇 8,645 词）。**未用 `json.dumps` 重写**，避免整文件 diff 放大。
+- 两个 `hook` 同步：狐狸缘改「四章之后第九尾在洞底、山不放她走」；聊齋加入第四篇画皮的描述句。
+
+### 30.3 首页两处错误文案修正
+
+| 问题 | 原状 | 现改 |
+|---|---|---|
+| kicker 计数错 | `24 books · one code each`（4 本原创无 code） | `24 books · 4 original stories free in full · 20 books with a code` |
+| hero 自相矛盾 | h1「Read the opening. Continue in the app.」+ hook「Every book below is free to open here」+「install and search the code」三句互斥 | h1「Read the opening here. Finish the originals here too.」；hook 明确区分：原创全书站内免费读完、联盟书开篇免费续读需 app 搜 code |
+
+kicker 现由 `len(READY)`、原创数、有 code 数实时计算，后续增减书目不会再写死。
+
+### 30.4 闸门与线上复核（提交 `c183eff`，推送 `main`）
+
+- `gate-code.py`：24 页口令全对（原创 code 为空也过）。
+- `[4b]`：OK 104 image(s), no AIGC / generative mark（本次未新增图片）。
+- `[5]`：OK 20 / WARN 0 / FAIL 0 / SKIP 4；`[2]`/`[2b]` clean。
+- 构建 30 HTML 页、首页 24 张卡、sitemap 28 条。
+- 线上：`/` 200（30,086 B，24 卡，kicker 与 h1 已生效）、`/book/the-blank-line/` 200（4 个 chapter section，含 Chapter Four）、`/book/the-woman-opposite/` 200（4 个，含 The Borrowed Face）、`/feed.xml` 200 10,890 B、`/feed/originals.xml` 200 2,376 B 且两条原创为 `Ongoing, 4 chapters so far`、`/sitemap.xml` 200 28 条。线上首页 `formsubmit` 计数 0，确认邮件订阅未随本次上线。
+
+### 30.5 仍待处理
+
+1. **The Cold Mark 拆章**：12 章仍在单页，移动端 92,300px，`original_book_page` 需支持 per-chapter 路由与 prev/next。
+2. **copy 按钮 33px** 触控区偏小。
+3. 邮件订阅两件前置（企业邮客户端专用密码 + FormSubmit 激活信）完成后，合并 `keep-newsletter` 分支再推。
