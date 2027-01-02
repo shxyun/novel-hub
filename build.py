@@ -62,6 +62,8 @@ nav a:hover{color:var(--ink)}
 .hero .hook{font-size:16px;color:#2c3038;max-width:700px;margin:0 0 24px}
 @media(max-width:640px){.hero .hook{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:18px}}
 .actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.feednote{margin:16px 0 0;font-size:14px;color:var(--muted)}
+.feednote a{color:var(--accent);text-decoration:underline}
 .btn{display:inline-block;background:var(--accent);color:#fff;padding:12px 22px;border-radius:7px;font-size:15px;font-weight:600;border:0}
 .btn:hover{background:var(--accent-2)}
 .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
@@ -352,6 +354,8 @@ def layout(title, desc, path, body, jsonld=None, code=None, download=None, noind
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{esc(canonical)}">
+<link rel="alternate" type="application/rss+xml" title="{esc(SITE_NAME)} — all stories" href="/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="{esc(SITE_NAME)} — original fiction" href="/feed/originals.xml">
 {robots}{bing}{by_meta}
 <meta property="og:type" content="{esc(og_type)}">
 <meta property="og:title" content="{esc(title)}">
@@ -373,7 +377,7 @@ def layout(title, desc, path, body, jsonld=None, code=None, download=None, noind
 {body}
 <footer class="footer"><div class="wrap">
 <div>© {YEAR} {esc(SITE_NAME)}. {esc(FOOTER_NOTE)}</div>
-<div><a href="/about.html">About</a><a href="/disclosure.html">Disclosure</a><a href="/privacy.html">Privacy</a></div>
+<div><a href="/about.html">About</a><a href="/disclosure.html">Disclosure</a><a href="/privacy.html">Privacy</a><a href="/feed.xml">RSS</a></div>
 </div></footer>
 {sticky}
 <script>
@@ -476,6 +480,7 @@ def index_page():
 {start_btn}
 <a class="btn ghost big" href="/about.html">How it works</a>
 </div>
+<p class="feednote">Follow new chapters by RSS: <a href="/feed.xml">all stories</a> · <a href="/feed/originals.xml">original fiction</a></p>
 </div></section>
 {shelf_block}
 {soon_block}
@@ -716,6 +721,60 @@ def static_page(slug, title, paragraphs):
     return layout(f"{title} — {SITE_NAME}", clip(paragraphs[0], 150), f"/{slug}.html", body)
 
 
+def rfc822(d):
+    """RFC 822 date for RSS pubDate, pinned to Asia/Shanghai."""
+    try:
+        dt = datetime.strptime(d, "%Y-%m-%d").replace(tzinfo=CST)
+    except Exception:
+        dt = _NOW
+    return dt.strftime("%a, %d %b %Y %H:%M:%S %z")
+
+
+def rss_feed(entries, title, desc, self_path):
+    items = []
+    for e in entries:
+        m = e["meta"]
+        st = e.get("story") or {}
+        link = SITE + book_path(m["slug"])
+        summary = (st.get("subtitle") or st.get("hook") or "").strip()
+        if not summary:
+            chs = st.get("chapters") or []
+            if chs and chs[0].get("paragraphs"):
+                summary = clip(chs[0]["paragraphs"][0], 300)
+        if not summary:
+            summary = m.get("title") or ""
+        chs = st.get("chapters") or []
+        if st.get("status") == "ongoing" and chs:
+            summary = f"{summary} Ongoing, {len(chs)} chapters so far."
+        author = story_author(m, st) or SITE_NAME
+        # `updated` in the story JSON (or promo-map entry) moves the item to the top
+        # of the feed when new chapters land; falls back to the publish date.
+        pub = st.get("updated") or m.get("updated") or m.get("publish_date") or TODAY
+        items.append(
+            "<item>"
+            f"<title>{esc(m['title'])}</title>"
+            f"<link>{esc(link)}</link>"
+            f'<guid isPermaLink="true">{esc(link)}</guid>'
+            f"<pubDate>{rfc822(pub)}</pubDate>"
+            f"<dc:creator>{esc(author)}</dc:creator>"
+            f"<description>{esc(summary)}</description>"
+            "</item>"
+        )
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" '
+        'xmlns:dc="http://purl.org/dc/elements/1.1/">\n<channel>'
+        f"<title>{esc(title)}</title>"
+        f"<link>{esc(SITE + '/')}</link>"
+        f"<description>{esc(desc)}</description>"
+        "<language>en</language>"
+        f"<lastBuildDate>{rfc822(TODAY)}</lastBuildDate>"
+        f'<atom:link href="{esc(SITE + self_path)}" rel="self" type="application/rss+xml"/>'
+        + "".join(items)
+        + "</channel>\n</rss>\n"
+    )
+
+
 def sitemap(paths):
     urls = "".join(
         f"<url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod><changefreq>weekly</changefreq></url>" for p in paths
@@ -791,6 +850,19 @@ def main():
     pages = ["/", "/about.html", "/disclosure.html", "/privacy.html"] + [book_path(e["meta"]["slug"]) for e in READY]
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     write("sitemap.xml", sitemap(pages))
+
+    feed_entries = sorted(READY, key=lambda e: (e["meta"].get("publish_date") or ""), reverse=True)
+    write("feed.xml", rss_feed(
+        feed_entries,
+        f"{SITE_NAME} — all stories",
+        f"Every story on {SITE_NAME}, newest first. Original fiction, published here in full.",
+        "/feed.xml"))
+    orig_entries = [e for e in feed_entries if is_original(e["meta"])]
+    write("feed/originals.xml", rss_feed(
+        orig_entries,
+        f"{SITE_NAME} — original fiction",
+        f"Original serial fiction written for {SITE_NAME}. New chapters as they are published.",
+        "/feed/originals.xml"))
     if CFG.get("cname"):
         write("CNAME", CFG["cname"].strip() + "\n")
     write("_headers", "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n")
