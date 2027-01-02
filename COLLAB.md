@@ -1274,3 +1274,36 @@ kicker 现由 `len(READY)`、原创数、有 code 数实时计算，后续增减
 1. **The Cold Mark 拆章**：12 章仍在单页，移动端 92,300px，`original_book_page` 需支持 per-chapter 路由与 prev/next。
 2. **copy 按钮 33px** 触控区偏小。
 3. 邮件订阅两件前置（企业邮客户端专用密码 + FormSubmit 激活信）完成后，合并 `keep-newsletter` 分支再推。
+
+## 31. 原创书拆章与触控区修正（Marvis，2027-01-02）
+
+§30.5 的两条待办一次做完，提交 `89bb82d`，已推送 `main`。
+
+### 31.1 结构变化：原创书从「单页全文」改为「目录页 + 每章独立 URL」
+
+| 项 | 改前 | 改后 |
+|---|---|---|
+| 书页 | `/book/<slug>/` 内含全书章节 | `/book/<slug>/` 只放封面、书目信息、Contents 列表、About |
+| 章节 | 页内锚点 `#chapter-1` | `/book/<slug>/<cid>/` 独立页，如 `/book/the-cold-mark/chapter-7/` |
+| 导航 | 首页一个 Start reading 锚点 | 章节页底部 Previous / Contents / Next chapter；最后一章为 Back to contents |
+| JSON-LD | Book.hasPart 指向 `/#chapter-N` | Book.hasPart 指向章节 URL 并带 `position`；章节页输出 `@type: Chapter` + `isPartOf: Book` |
+| sitemap | 28 条 | **58 条**（4 静态 + 24 书 + 30 章） |
+
+影响面：4 本原创共 30 章全部拆出，`the-cold-mark` 单页 92,300px 的问题消失（目录页 20KB，单章 24KB）。联盟书 20 页未动，仍是单页 + 锚点，其 JSON-LD 指向的 `#chapter-1` 在同页内有效。旧外链 `/book/<slug>/` 全部仍 200，只是变成目录页，不产生 404；站内已无任何指向 `#chapter-N` 的 href（构建产物全量扫描：**broken internal links 0**）。
+
+构建产出由 30 页增至 **60 页**。
+
+### 31.2 触控区
+
+`.sticky .copy` 由 `padding:8px 12px`（实测约 33px 高）改为 `padding:10px 14px; min-height:44px` 并转 inline-flex 居中；`.sticky .btn` 同步到 `min-height:44px`（`padding:10px 18px`），底栏高度 64px 容得下。
+
+### 31.3 闸门与线上复核（提交 `89bb82d`，推送 `main`）
+
+- `[2]` / `[2b]` clean；`[3]` `OK: every rendered code matches promo-map.json`（24 页）；`[4b]` OK 104 image(s), no AIGC / generative mark；`[5]` OK 20 / WARN 0 / FAIL 0 / SKIP 4。
+- `[1]` 命中仍全部落在本文件历史行，无新增。
+- 线上：`/` 200 30,198 B；`/book/the-cold-mark/` 200 17,593 B，Contents 列出 12 章；`/chapter-1/` 200 21,186 B（Contents + Next chapter）、`/chapter-12/` 200 21,322 B（Previous + Contents，无 Next）；`/sitemap.xml` 200 58 条；`/feed.xml`、`/feed/originals.xml` 未受结构影响。
+
+### 31.4 仍待处理
+
+1. 章节页之间目前只有 prev/next，没有「全书进度」提示；若后续章数增多可加 `Chapter 7 of 12` 进度条（现已在 kicker 里以文字给出）。
+2. 邮件订阅仍按 §30.5 第 3 条挂起，`keep-newsletter` 分支未合。
